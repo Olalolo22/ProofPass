@@ -387,7 +387,7 @@
             <button class="pp-btn" onClick="{{ sku.buy }}" disabled="{{ m3Disabled }}">Buy</button>
           </div>
         </sc-for>
-        <sc-if value="{{ hasOrder }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2C6B44;background:#EEF3EF;border:1px solid #CBE0D1;border-radius:6px;padding:8px 12px;">Receipt #{{ orderId }}: {{ orderText }}</div></sc-if>
+        <sc-if value="{{ hasOrder }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2C6B44;background:#EEF3EF;border:1px solid #CBE0D1;border-radius:6px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;"><span>Receipt #{{ orderId }}: {{ orderText }}</span><sc-if value="{{ hasOrderLink }}" hint-placeholder-val="{{ false }}"><a href="{{ orderLink }}" target="_blank" rel="noopener" style="color:#B14728;text-decoration:underline;white-space:nowrap;">View tx &#8599;</a></sc-if></div></sc-if>
         </div>
         
       </div>
@@ -790,6 +790,7 @@ class Component extends DCLogic {
       m2DepositDisabled: s.actionBusy || !act(1), apyText: apy,
       m3Badge: b3.t, m3BadgeBg: b3.bg, m3BadgeCol: b3.c, m3Locked: !act(2), m3Disabled: s.actionBusy || !act(2),
       skuRows, hasOrder: !!lo, orderId: lo ? lo.order_id : '', orderText: lo ? (lo.quantity + ' x ' + lo.label + ' for ' + fmt(lo.total, 0) + ' USDC') : '',
+      hasOrderLink: !!(lo && lo.explorerUrl), orderLink: (lo && lo.explorerUrl) ? lo.explorerUrl : '#',
       ...mv('m1', 1), ...mv('m2', 1), ...mv('m3', 2),
       // proof handoff + step 3 extras
       proveCmd: this._proveCmd(), copyLabel: s.copied ? 'Copied' : 'Copy', copyCmd: this.copyCmd,

@@ -788,17 +788,20 @@ export const markets = {
       const total = sku.unit_price * quantity;
       if (total > world.usdc) demoFail('Not enough USDC in the demo wallet.', null, 'checkout');
       world.usdc -= total; world.stock[skuId] -= quantity;
-      const order = { order_id: world.orders.length + 1, label: sku.label, quantity, total };
+      const tx = fakeTx();
+      const order = { order_id: world.orders.length + 1, label: sku.label, quantity, total, explorerUrl: tx.explorerUrl };
       world.orders.push(order);
       onStatus('verified');
-      return { ...fakeTx(), order };
+      return { ...tx, order };
     }
     requireLive();
     const S = await getStellarSdk();
     try {
       const r = await writeCall(config.market3CheckoutId, 'purchase',
         [addr(S, address), u32(S, skuId), u32(S, quantity)], address, onStatus);
-      return { ...r, order: { order_id: '—', label: (SKUS[skuId] || {}).label, quantity, total: (SKUS[skuId] || { unit_price: 0 }).unit_price * quantity } };
+      let orderId = '\u2014';
+      try { if (r.returnValue) orderId = String(S.scValToNative(r.returnValue)); } catch (e) { /* keep dash */ }
+      return { ...r, order: { order_id: orderId, label: (SKUS[skuId] || {}).label, quantity, total: (SKUS[skuId] || { unit_price: 0 }).unit_price * quantity, explorerUrl: r.explorerUrl } };
     } catch (e) { throw decodeError(e, 'checkout'); }
   },
 };
