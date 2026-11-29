@@ -6,7 +6,8 @@ Stablecoin apps across Nigeria, Ghana, and emerging markets can already move USD
 
 Most ZK compliance demos prove that a user clicked a self-reported checkbox. **ProofPass proves something stronger:** that a real, cryptographically signed PDF — issued by a trusted authority and chained back to a recognized certificate root — contains the required statutory credential language, is within its validity window, and is bound to the submitting Stellar wallet. The document never leaves the user's device.
 
-- 🌐 **Live App (Testnet + Demo Mode):** [proof-pass-roan.vercel.app](https://proof-pass-roan.vercel.app) (`/app` for the interactive multi-pass & 3-market console)
+- 🌐 **Live App (Testnet + Demo Mode):** [proof-pass-roan.vercel.app](https://proof-pass-roan.vercel.app) ([`/app`](https://proof-pass-roan.vercel.app/app) interactive multi-pass & 3-market console)
+- 📚 **Documentation Site:** [proof-pass-roan.vercel.app/docs](https://proof-pass-roan.vercel.app/docs/) (API reference, trust model, security limits & developer guides)
 - 📋 **Detailed Status & Architecture:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 - ⚡ **Proving Guide (GPU & CPU):** [PROOF_GENERATION.md](PROOF_GENERATION.md)
 - 📄 **Whitepaper (v1 foundation):** [ProofPass White Paper.pdf](https://github.com/Olalolo22/ProofPass/raw/main/ProofPass%20White%20Paper.pdf)
@@ -46,7 +47,23 @@ Every market calls `ZkInvestorGate::is_authorized(wallet, policy_id)` **live on 
 | **`sTBILL` SAC (`AUTH_REQUIRED` + `AUTH_REVOCABLE`)** | [`CAABDRDLOY6QFON2D5HE3EN6WEM5TCTHVYGLEXIM7OC7H52DWF6B3MK5`](https://stellar.expert/explorer/testnet/contract/CAABDRDLOY6QFON2D5HE3EN6WEM5TCTHVYGLEXIM7OC7H52DWF6B3MK5) | Administered by `ZkInvestorGate` v2 for automatic trustline authorization & revocation |
 | **v2 Program VKey Update Tx** | [`a27396f86c06c741...6cb091a5a`](https://stellar.expert/explorer/testnet/tx/a27396f86c06c741764721dc80afff5e3dbbea285cc06132490c86d6cb091a5a) | Locks the frozen v2 multi-policy SP1 guest (`0x00ab001b...72a66`) on-chain |
 
-*(All 4 freshly generated v2 Groth16 proofs — Investor + 3 Pharmacist fixtures — have been independently verified by SP1's verifier and dry-run verified against the live Testnet gate above.)*
+### Live End-to-End Testnet Verification Trail (Nov 29, 2026 — 10/10 Confirmed)
+
+Every step below ran live on Stellar Testnet from `/app` using real offline-generated SP1 v6 Groth16 proofs bound to wallet `GBRX...DXYW`:
+
+| Step | Action Verified On-Chain | Stellar Expert Tx |
+|---|---|---|
+| **1. Pass #2 Verify** | Real SP1 v6 Licensed Pharmacist proof verified on Protocol 26 → expires `25 Nov 2027` | [`574f9b6d...2465fd62`](https://stellar.expert/explorer/testnet/tx/574f9b6d8aebeda7a4742c12228220d11d4e3aa44bd806166cf78db12455fd62) |
+| **2. Market 3 Order #1** | Purchased 1 × Cold-Chain Insulin Pen Pack (`120 USDC`) while Markets 1 & 2 stayed **locked** | [`cff22771...051c65c1`](https://stellar.expert/explorer/testnet/tx/cff22771b76707d1a9ebd057a158e77347bfb21d04c23979546e2791051c65c1) |
+| **3. Pass #1 Verify** | Real DocuSign CPA proof verified on Protocol 26 → expires `26 Jun 2027` + auto-authorized `sTBILL` trustline | [`781f358c...d7b775d99`](https://stellar.expert/explorer/testnet/tx/781f358cab4a8294dbf15b668a69e01cff9c75531b971dba6eb5125d7b775d99) |
+| **4. Market 1 Deposit** | Deposited `500 USDC` into `sTBILL` Treasury Vault → received `500 sTBILL` shares 1:1 | [`ee8474c9...c468c838`](https://stellar.expert/explorer/testnet/tx/ee8474c9b4021bec6960d0089322091ade6c7b284d8fe76773bc74b7c468c838) |
+| **5. Market 2 Deposit** | Deposited `1,000 USDC` into Cross-Border Yield Vault using the **same Pass #1** | [`3af71384...62162dc7`](https://stellar.expert/explorer/testnet/tx/3af71384c2dc00464ebf8bc675867d3e8ce46b24e6d3e6a4e000b68f62162dc7) |
+| **6. Market 2 Yield Claim** | Claimed live on-chain accrued yield from funded reserve | [`ddf13944...47110459`](https://stellar.expert/explorer/testnet/tx/ddf139445953d1687a0c1c3b00b5ec437d8e40e46054c4778783b0fb47110459) |
+| **7. Replay Attack** | Re-submitted `proof_investor.json` → **blocked on-chain** with `#1 NullifierAlreadyUsed` | Rejected pre-submission |
+| **8. Market 1 Redeem** | Redeemed `100 sTBILL` → `100 USDC` while trustline authorized | [`5ec66783...b3abfbf5`](https://stellar.expert/explorer/testnet/tx/5ec66783d2eb8e3fedc41926ec874499c540d9000dd92c5babbd9806b3abfbf5) |
+| **9. Admin Revoke Pass #1** | Revoked Policy 1 → froze `sTBILL` trustline (`is_authorized = false`) & locked Markets 1 & 2 | [`0daba618...2d9b2aa`](https://stellar.expert/explorer/testnet/tx/0daba61892b167ab7807cccbc4013c2bd49f51469dd5cb5c675d9c52a2d9b2aa) |
+| **10. Market 3 Order #2** | Purchased 1 × Artemether-Lumefantrine Case (`85 USDC`) **while Pass #1 revoked** (policy isolation) | [`f1e3ac0f...5917d6e0f`](https://stellar.expert/explorer/testnet/tx/f1e3ac0fc959f2117542d525f828c4ad224c37ec44b62d0791520505917d6e0f) |
+| **11. Market 2 Safe Exit** | Redeemed full `1,000 USDC` principal **while Pass #1 revoked** (funds never trapped) | [`288ac3bb...1a9a31620`](https://stellar.expert/explorer/testnet/tx/288ac3bb8ed788a62893ddb1bcedd15d0d8ba51d756d76e6f2ae9cb1a9a31620) |
 
 ---
 
@@ -59,7 +76,7 @@ For full transparency with judges and reviewers:
   - **In-guest ZK cryptographic hardening (`sp1-zk-accredited-investor/`):** Full `/ByteRange` SHA-256 + RSA PKCS#1 v1.5 signature + X.509 chain verification (including signing-date validity windows, CA `BasicConstraints`/`KeyUsage`, and `SubjectKeyIdentifier` lookup) inside the SP1 guest (using SP1 precompile patches), non-malleable nullifier derived from the deterministic RSA signature value, signed PKCS#7 `signingTime` (`doc_timestamp`) extraction, affirmative full-sentence policy checks (rejecting negated phrasing), signer identity commitment (`issuer_hash`), and multi-policy `policy_id` support.
   - **Multi-policy `ZkInvestorGate` v2 (`soroban-zk-investor-gate/`):** Atomic deploy-time `__constructor`, admin `update_program_vkey`, privacy-minimized storage (`(wallet, policy_id) -> { expires_at, revoked }`), approved issuer allowlists per `policy_id`, document-date-anchored expiry (`doc_timestamp + validity_secs`), `require_auth()` wallet binding, multi-asset policy registry with single-policy asset ownership, sticky `AUTH_REVOCABLE` revocation + `reinstate_credential`, safe `G...` account missing-trustline handling, permissionless `sync_authorization` to sweep expired trustlines, and 18/18 automated CI unit tests.
   - **Three Live Gated Market Contracts (`soroban-gated-markets/`):** Reusable `GatedRwaVault` (powering Markets 1 & 2) and `GatedMedicalCheckout` (powering Market 3), verified by 6/6 automated tests including a full 5-phase 3-market cross-contract E2E test against the real `ZkInvestorGate`.
-  - **Multi-Pass Frontend & One-Shot Testnet Deployment (`frontend/`, `scripts/`):** Upgraded `/app` console supporting Pass #1 & Pass #2 status cards, 1-click trustline setup, replay-attack demo, all 3 interactive markets, compliance revoke/reinstate/sync controls, full stateful Demo Mode, and automated Testnet deployment (`scripts/deploy-testnet.sh` + `scripts/vk_to_soroban_json.py`).
+  - **Multi-Pass Frontend, `/docs/` Site & Testnet Deployment (`frontend/`, `scripts/`):** Refreshed landing page, searchable `/docs/` developer portal, `/app` console supporting Varial (formerly Freighter) desktop extension + Mobile WalletConnect v2 (QR/deep link) + full stateful Demo Mode, Pass #1 & Pass #2 cards, 1-click trustline setup, replay-attack demo, all 3 interactive markets, compliance revoke/reinstate/sync controls, and automated Testnet deployment (`scripts/deploy-testnet.sh` + `scripts/vk_to_soroban_json.py`).
 
 ### Testnet vs. Production Issuer Trust Model & Known Limits
 - **Testnet stand-ins:** Policy 1 (`ACCREDITED_INVESTOR`) trusts DocuSign's real AATL seal (`CN=DocuSign, Inc.` under DigiCert Trusted Root G4) so anyone can test with real DocuSign-signed documents today. Policy 2 (`LICENSED_PHARMACIST`) uses a clearly labeled Testnet mock Pharmacy Board CA (`certs/testnet_mock_pharmacy_root.der`).
@@ -74,7 +91,7 @@ For full transparency with judges and reviewers:
 1. **Signed credential:** User holds a digitally signed PDF from a trusted issuer (e.g., a signed Pharmacy license or CPA attestation letter) carrying a PKCS#7/CMS signature chained to a recognized root CA.
 2. **Local ZK proof (SP1 zkVM):** The guest program verifies the PDF `/ByteRange` hash, RSA signature, full X.509 certificate chain, signing-date validity, affirmative policy wording, and wallet binding (`sha256(investor.to_xdr())`), outputting a non-malleable nullifier (`sha256(rsa_signature)`) and `doc_timestamp`.
 3. **Groth16 BN254 compression:** The STARK proof is wrapped into a ~256-byte Groth16 BN254 proof so Stellar Protocol 26's native pairing host functions can verify it on-chain cheaply.
-4. **On-chain verification (`ZkInvestorGate` v2):** User submits the proof via Freighter. The contract verifies the BN254 pairing, checks wallet auth, approved issuer, and document-date expiry (`doc_timestamp + 365 days`), burns the one-time nullifier, records `{ expires_at, revoked }`, and authorizes registered policy trustlines (`sTBILL`).
+4. **On-chain verification (`ZkInvestorGate` v2):** User submits the proof via Varial (desktop extension or mobile WalletConnect). The contract verifies the BN254 pairing, checks wallet auth, approved issuer, and document-date expiry (`doc_timestamp + 365 days`), burns the one-time nullifier, records `{ expires_at, revoked }`, and authorizes registered policy trustlines (`sTBILL`).
 5. **Live market gating & compliance controls:** Markets 1, 2, and 3 call `gate.is_authorized(wallet, policy_id)` on every action. Admins can instantly `revoke_credential` (locking trustlines and blocking future actions while keeping safe principal redemption open) or `reinstate_credential`; anyone can call `sync_authorization` to lock expired trustlines.
 
 ---
@@ -84,7 +101,7 @@ For full transparency with judges and reviewers:
 - **SP1 zkVM (Succinct v6.3.1)** — RISC-V guest with patched SHA-256 / RSA / BigInt precompiles verifying real PDF/CMS/X.509 signatures offline
 - **Groth16 BN254 + Stellar Protocol 26** — native on-chain BN254 pairing host functions (`ic.len() == 6` for SP1 v6 5-signal circuits)
 - **Soroban SDK 25** — `ZkInvestorGate` v2 + `GatedRwaVault` + `GatedMedicalCheckout` + Stellar Asset Contract (`AUTH_REQUIRED` / `AUTH_REVOCABLE`)
-- **Frontend (`frontend/`)** — zero-build static web app wired to Freighter + Soroban Testnet RPC with full stateful Demo Mode fallback
+- **Frontend & Docs (`frontend/`)** — zero-build static web app + searchable `/docs/` portal wired to Varial (formerly Freighter) desktop extension, Mobile WalletConnect v2, Soroban Testnet RPC, and full stateful Demo Mode
 
 ---
 
