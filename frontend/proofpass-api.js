@@ -40,6 +40,11 @@ export const config = {
   // Token decimals used by the SACs (Stellar default = 7).
   decimals: 7,
 
+  // Mobile wallet connection (WalletConnect v2 / Reown) — features Varial Mobile upfront.
+  walletConnectProjectId: '64b25680e65d31981aeaf0eccc9c683b',
+  walletConnectChain: 'stellar:testnet',
+  varialExplorerId: '997a355c8f682468706a76cff1b004a7115f505fb962dac54b6e9b442dd1c380',
+
   // Demo-mode knobs
   mockTiming: { connect: 400, pending: 700, verifying: 1800, tx: 600 },
   demoApyBps: 840,           // 8.4% APY shown for Market 2
@@ -328,22 +333,90 @@ async function readCall(contractId, method, args = []) {
   throw new Error(sim.error || 'Simulation failed');
 }
 
-async function signAndSend(StellarSdk, server, tx, address, onStatus) {
+// Active wallet transport: 'extension' (Varial/Freighter) | 'walletconnect' (Mobile QR / deep link)
+let activeTransport = 'extension';
+let wcProvider = null;
+let wcModal = null;
+
+async function initWalletConnect() {
+  if (!config.walletConnectProjectId) {
+    throw new Error('WalletConnect Project ID is not configured.');
+  }
+  if (!wcProvider || !wcModal) {
+    const [upMod, modalMod] = await Promise.all([
+      import('https://esm.sh/@walletconnect/universal-provider@2.20.0?bundle'),
+      import('https://esm.sh/@walletconnect/modal@2.7.0?bundle'),
+    ]);
+    const UniversalProvider = upMod.UniversalProvider || (upMod.default && upMod.default.UniversalProvider) || upMod.default;
+    const WalletConnectModal = modalMod.WalletConnectModal || (modalMod.default && modalMod.default.WalletConnectModal) || modalMod.default;
+    const origin = (typeof window !== 'undefined' && window.location && window.location.origin)
+      ? window.location.origin
+      : 'https://proof-pass-roan.vercel.app';
+    wcProvider = await UniversalProvider.init({
+      projectId: config.walletConnectProjectId,
+      metadata: {
+        name: 'ProofPass',
+        description: 'Privacy-preserving compliance passes on Stellar',
+        url: origin,
+        icons: [origin + '/icon-192.png'],
+      },
+    });
+    wcModal = new WalletConnectModal({
+      projectId: config.walletConnectProjectId,
+      chains: [config.walletConnectChain],
+      explorerRecommendedWalletIds: [config.varialExplorerId],
+      themeMode: 'light',
+    });
+  }
+  return { provider: wcProvider, modal: wcModal };
+}
+
+function extractWcStellarAddress(session) {
+  const accounts = session && session.namespaces && session.namespaces.stellar && session.namespaces.stellar.accounts;
+  if (!Array.isArray(accounts) || !accounts.length) return null;
+  const testnetAcc = accounts.find((a) => a.startsWith(config.walletConnectChain + ':')) || accounts[0];
+  const parts = String(testnetAcc).split(':');
+  return parts[2] || null;
+}
+
+async function signTxXdr(xdr, address) {
+  if (activeTransport === 'walletconnect') {
+    if (!wcProvider || !wcProvider.session) {
+      throw new Error('Mobile wallet session expired. Please reconnect via Connect Mobile (QR).');
+    }
+    const res = await wcProvider.request(
+      { method: 'stellar_signXDR', params: { xdr } },
+      config.walletConnectChain
+    );
+    const signedXdr = typeof res === 'string'
+      ? res
+      : (res && (res.signedXDR || res.signedTxXdr || res.xdr));
+    if (!signedXdr) throw new Error('Transaction signing was cancelled in mobile wallet.');
+    return signedXdr;
+  }
+
   const fa = await getFreighterApi();
   if (!fa || typeof fa.signTransaction !== 'function') {
-    throw new Error('Freighter wallet extension not found to sign the transaction.');
+    throw new Error('Varial / Freighter extension not found to sign. Connect Mobile (QR) or install Varial.');
   }
-  onStatus('pending');
-  const prepared = await server.prepareTransaction(tx);
-  const signedResult = await fa.signTransaction(prepared.toXDR(), {
+  const signedResult = await fa.signTransaction(xdr, {
     networkPassphrase: config.networkPassphrase,
     address,
   });
   if (signedResult && signedResult.error) {
     throw new Error(signedResult.error.message || String(signedResult.error));
   }
-  const signedXdr = typeof signedResult === 'string' ? signedResult : (signedResult && (signedResult.signedTxXdr || signedResult.xdr));
+  const signedXdr = typeof signedResult === 'string'
+    ? signedResult
+    : (signedResult && (signedResult.signedTxXdr || signedResult.xdr));
   if (!signedXdr) throw new Error('Transaction signing was cancelled by user.');
+  return signedXdr;
+}
+
+async function signAndSend(StellarSdk, server, tx, address, onStatus) {
+  onStatus('pending');
+  const prepared = await server.prepareTransaction(tx);
+  const signedXdr = await signTxXdr(prepared.toXDR(), address);
   const signedTx = StellarSdk.TransactionBuilder.fromXDR(signedXdr, config.networkPassphrase);
 
   onStatus('verifying');
@@ -398,11 +471,11 @@ export const wallet = {
   async connect() {
     if (config.USE_MOCK) {
       await delay(config.mockTiming.connect);
-      return { address: DEMO_ADDRESS, network: config.network };
+      return { address: DEMO_ADDRESS, network: config.network, transport: 'demo' };
     }
     const fa = await getFreighterApi();
     if (!fa) {
-      throw new Error('Freighter wallet extension not found in this browser. Install it from https://freighter.app, or tap "Demo Mode".');
+      throw new Error('Varial / Freighter extension not found in this browser. Tap "Connect Mobile (QR)" to pair with the Varial phone app, or try "Demo Mode".');
     }
     let address = null;
     let accessErr = null;
@@ -420,14 +493,82 @@ export const wallet = {
       } catch (e) { /* ignore */ }
     }
     if (!address) {
-      if (accessErr) throw new Error('Freighter: ' + accessErr);
-      throw new Error('Freighter not connected. Unlock the extension and approve access, or tap "Demo Mode".');
+      if (accessErr) throw new Error('Wallet: ' + accessErr);
+      throw new Error('Wallet not connected. Unlock Varial / Freighter and approve access, tap "Connect Mobile (QR)", or try "Demo Mode".');
     }
     let network = config.network;
     if (typeof fa.getNetworkDetails === 'function') {
       try { const n = await fa.getNetworkDetails(); if (n && n.network) network = n.network; } catch (e) { /* ignore */ }
     }
-    return { address, network };
+    activeTransport = 'extension';
+    return { address, network, transport: 'extension' };
+  },
+
+  async connectMobile() {
+    config.USE_MOCK = false;
+    const { provider, modal } = await initWalletConnect();
+
+    // Reuse an existing active Testnet session if present.
+    if (provider.session) {
+      const existing = extractWcStellarAddress(provider.session);
+      if (existing) {
+        activeTransport = 'walletconnect';
+        return { address: existing, network: config.network, transport: 'walletconnect' };
+      }
+      try { await provider.disconnect(); } catch (e) { /* ignore stale session */ }
+    }
+
+    let modalOpened = false;
+    let unsubModal = null;
+    const onDisplayUri = (uri) => {
+      modalOpened = true;
+      modal.openModal({ uri });
+    };
+
+    try {
+      provider.on('display_uri', onDisplayUri);
+      const session = await new Promise((resolve, reject) => {
+        if (typeof modal.subscribeModal === 'function') {
+          unsubModal = modal.subscribeModal((state) => {
+            if (modalOpened && state && state.open === false && !provider.session) {
+              reject(new Error('Mobile wallet pairing cancelled.'));
+            }
+          });
+        }
+        provider.connect({
+          namespaces: {
+            stellar: {
+              methods: ['stellar_signXDR', 'stellar_signAndSubmitXDR'],
+              chains: [config.walletConnectChain],
+              events: ['accountsChanged'],
+            },
+          },
+        }).then(resolve, reject);
+      });
+
+      const address = extractWcStellarAddress(session);
+      if (!address) {
+        throw new Error('Connected mobile wallet did not return a Stellar Testnet account. Switch Varial to Testnet and retry.');
+      }
+      activeTransport = 'walletconnect';
+      return { address, network: config.network, transport: 'walletconnect' };
+    } finally {
+      if (typeof provider.off === 'function') provider.off('display_uri', onDisplayUri);
+      else if (typeof provider.removeListener === 'function') provider.removeListener('display_uri', onDisplayUri);
+      if (typeof unsubModal === 'function') unsubModal();
+      try { modal.closeModal(); } catch (e) { /* ignore */ }
+    }
+  },
+
+  async disconnect() {
+    if (wcProvider && wcProvider.session) {
+      try { await wcProvider.disconnect(); } catch (e) { /* ignore */ }
+    }
+    activeTransport = 'extension';
+  },
+
+  getTransport() {
+    return config.USE_MOCK ? 'demo' : activeTransport;
   },
 };
 
@@ -537,11 +678,8 @@ export const gate = {
     }
     const tx = builder.setTimeout(120).build();
     try {
-      const fa = await getFreighterApi();
       onStatus('pending');
-      const signed = await fa.signTransaction(tx.toXDR(), { networkPassphrase: config.networkPassphrase, address });
-      const xdr = typeof signed === 'string' ? signed : (signed && (signed.signedTxXdr || signed.xdr));
-      if (!xdr) throw new Error('Transaction signing was cancelled by user.');
+      const xdr = await signTxXdr(tx.toXDR(), address);
       const signedTx = StellarSdk.TransactionBuilder.fromXDR(xdr, config.networkPassphrase);
       const sent = await server.sendTransaction(signedTx);
       if (sent.status === 'ERROR') throw new Error('Submission error: ' + JSON.stringify(sent));
