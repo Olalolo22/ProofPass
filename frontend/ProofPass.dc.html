@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProofPass: prove you qualify, keep the document</title>
-<meta name="description" content="Prove eligibility for regulated financial products on Stellar without handing over your documents. Zero-knowledge proofs, verified on-chain.">
+<meta name="description" content="Turn digitally signed licenses and attestations into reusable on-chain compliance passes for regulated B2B commerce and RWAs on Stellar — without uploading your PDF.">
 <link rel="canonical" href="https://proof-pass-roan.vercel.app/">
 <meta name="theme-color" content="#F3F1EA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProofPass">
 <meta property="og:title" content="ProofPass: prove you qualify, keep the document">
-<meta property="og:description" content="Prove eligibility for regulated financial products on Stellar without handing over your documents. Zero-knowledge proofs, verified on-chain.">
+<meta property="og:description" content="Turn digitally signed licenses and attestations into reusable on-chain compliance passes for regulated B2B commerce and RWAs on Stellar — without uploading your PDF.">
 <meta property="og:url" content="https://proof-pass-roan.vercel.app/">
 <meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ProofPass: prove you qualify, keep the document">
-<meta name="twitter:description" content="Prove eligibility for regulated financial products on Stellar without handing over your documents. Zero-knowledge proofs, verified on-chain.">
+<meta name="twitter:description" content="Turn digitally signed licenses and attestations into reusable on-chain compliance passes for regulated B2B commerce and RWAs on Stellar — without uploading your PDF.">
 <meta name="twitter:image" content="https://proof-pass-roan.vercel.app/og-image.png">
 <script src="./support.js"></script>
 </head>
@@ -117,14 +117,14 @@
   <header id="top" class="pp-hero" style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 40px 60px;">
     <div ref="{{ setHost }}" style="position:absolute;inset:0;z-index:0;"></div>
     <div style="position:relative;z-index:2;max-width:1300px;margin:0 auto;width:100%;pointer-events:none;">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#B14728;margin-bottom:28px;animation:ppfade .8s ease both;">Zero-knowledge compliance for real-world assets on Stellar</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#B14728;margin-bottom:28px;animation:ppfade .8s ease both;">Private compliance passes for regulated commerce &amp; RWAs on Stellar</div>
       <h1 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;line-height:0.94;letter-spacing:-0.02em;font-size:clamp(3.2rem,9.2vw,9.5rem);">
         <span style="display:block;animation:ppfade .9s ease both;">Prove you qualify.</span>
         <span style="display:block;text-align:right;font-style:italic;animation:ppfade .9s ease .12s both;">Keep the document.</span>
       </h1>
     </div>
     <div class="pp-hero-bottom" style="position:relative;z-index:2;max-width:1300px;margin:0 auto;width:100%;margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px;padding-top:56px;">
-      <p style="margin:0;max-width:460px;font-size:16px;line-height:1.6;color:#3B382E;animation:ppfade 1s ease .2s both;">ProofPass lets users prove eligibility for regulated financial products without revealing sensitive documents — using zero-knowledge proofs, verified on Stellar.</p>
+      <p style="margin:0;max-width:500px;font-size:16px;line-height:1.6;color:#3B382E;animation:ppfade 1s ease .2s both;">Order wholesale medicine as a licensed pharmacist in Nigeria or Ghana, or access tokenized T-bills and global yield &mdash; by proving a real signed credential on your own device without handing over the PDF.</p>
       <div class="pp-hero-btns" style="display:flex;gap:12px;flex-wrap:wrap;animation:ppfade 1s ease .3s both;pointer-events:auto;">
         <a href="ProofPassApp.dc.html" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#F8F4EC;background:#16140F;text-decoration:none;padding:16px 28px;border-radius:6px;border:1px solid #16140F;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;" style-hover="background:#C24E2C;border-color:#C24E2C;">Try Demo <span style="font-size:14px;">&#8594;</span></a>
         <a href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#16140F;background:transparent;text-decoration:none;padding:16px 28px;border-radius:6px;border:1px solid #C6C0B0;display:inline-flex;align-items:center;gap:8px;" style-hover="border-color:#16140F;">GitHub</a>
@@ -165,10 +165,10 @@
         <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.02;letter-spacing:-0.02em;">Eligibility shouldn&#39;t cost you your privacy.</h2>
       </div>
       <div style="display:flex;flex-direction:column;gap:28px;" data-reveal>
-        <p style="margin:0;font-size:17px;line-height:1.65;color:#3B382E;">Every day, financial institutions ask people to hand over their most sensitive documents — not because they want them, but because regulation requires proof of eligibility. The result is a compliance process built on paperwork and centralized databases full of sensitive information that become an attractive target for breach.</p>
-        <p style="margin:0;font-size:17px;line-height:1.65;color:#3B382E;">Under SEC Regulation D, Rule 501(a), only <em>accredited investors</em> — those with a net worth exceeding $1,000,000, excluding the value of their primary residence — may access certain private investment products, including tokenized RWAs. This is a hard legal gate, not an optional check.</p>
+        <p style="margin:0;font-size:17px;line-height:1.65;color:#3B382E;">Stablecoin apps across Nigeria, Ghana, and emerging markets can already move USDC in five seconds &mdash; until a real-world rule shows up. A wholesale medical supplier can only sell controlled insulin and antimalarials to licensed pharmacies; a tokenized treasury or equity platform can only onboard eligible investors.</p>
+        <p style="margin:0;font-size:17px;line-height:1.65;color:#3B382E;">Today, proving you qualify means emailing raw license PDFs, tax letters, and bank statements to every vendor or platform you touch &mdash; creating slow manual checks, rampant document forgery, and centralized databases full of sensitive files waiting to be breached.</p>
         <div style="border-top:1px solid #D6D0C0;padding-top:28px;margin-top:8px;">
-          <p style="margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.3;color:#16140F;">The settlement infrastructure exists. The compliant, privacy-preserving investor verification layer does not.</p>
+          <p style="margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.3;color:#16140F;">The settlement rail is already instant. The missing layer is proving a real license or attestation without surrendering the document.</p>
         </div>
       </div>
     </div>
@@ -190,7 +190,7 @@
         <div class="pp-diff-card" style="background:#16140F;border:1px solid #16140F;border-radius:4px;padding:40px;display:flex;flex-direction:column;gap:16px;color:#F3F1EA;" data-reveal>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#E8A07E;">ProofPass</div>
           <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1.2;">Proves a real, signed document contains the statutory language it claims.</h3>
-          <p style="margin:0;font-size:15px;line-height:1.6;color:#B8B2A0;">Issued by a licensed professional and chained back to a publicly recognized certificate authority. We don&#39;t ask &ldquo;do you say you&#39;re compliant.&rdquo; We ask &ldquo;can you prove a trusted third party already verified this&rdquo; — and check the cryptographic math ourselves.</p>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#B8B2A0;">Issued by a licensing council or licensed professional and chained back to a recognized certificate authority. We don&#39;t ask &ldquo;do you say you&#39;re compliant.&rdquo; We ask &ldquo;can you prove a trusted third party already verified this&rdquo; &mdash; and check the cryptographic math ourselves.</p>
         </div>
       </div>
     </div>
@@ -211,7 +211,7 @@
     </sc-for>
     <div style="border-top:1px solid #16140F;margin-top:0;padding-top:28px;display:flex;align-items:center;gap:12px;">
       <span style="width:8px;height:8px;background:#C24E2C;border-radius:50%;flex:none;"></span>
-      <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.01em;color:#16140F;">No documents change hands. No sensitive data is stored.</p>
+      <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.01em;color:#16140F;">No documents change hands. No personal data is stored on-chain.</p>
     </div>
   </section>
 
@@ -230,8 +230,8 @@
         </div>
         <div class="pp-why-card" style="background:#F6F3EB;padding:40px 32px;display:flex;flex-direction:column;gap:16px;min-height:250px;" data-reveal>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;">&#8594; 02</div>
-          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.14;letter-spacing:-0.01em;">Privacy by default</h3>
-          <p style="margin:auto 0 0;font-size:14px;line-height:1.6;color:#575346;">Zero-knowledge from the ground up. The chain learns only one bit: this wallet qualifies. Nothing about who, how much, or from where.</p>
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.14;letter-spacing:-0.01em;">Minimal on-chain footprint</h3>
+          <p style="margin:auto 0 0;font-size:14px;line-height:1.6;color:#575346;">Your PDF and personal details stay local. Contract storage keeps only an expiry date and a revoked flag per Pass &mdash; never the document itself.</p>
         </div>
         <div class="pp-why-card" style="background:#F6F3EB;padding:40px 32px;display:flex;flex-direction:column;gap:16px;min-height:250px;" data-reveal>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;">&#8594; 03</div>
@@ -240,8 +240,8 @@
         </div>
         <div class="pp-why-card" style="background:#F6F3EB;padding:40px 32px;display:flex;flex-direction:column;gap:16px;min-height:250px;" data-reveal>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;">&#8594; 04</div>
-          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.14;letter-spacing:-0.01em;">Built for regulated tokenized assets</h3>
-          <p style="margin:auto 0 0;font-size:14px;line-height:1.6;color:#575346;">Authorization flows natively into the Stellar Asset Contract&#39;s trustline model &mdash; the settlement rail RWAs already run on.</p>
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.14;letter-spacing:-0.01em;">Built for B2B commerce &amp; RWAs</h3>
+          <p style="margin:auto 0 0;font-size:14px;line-height:1.6;color:#575346;">Authorizes Stellar Asset Contract trustlines automatically and gates any Soroban vault or wholesale checkout with a single live check.</p>
         </div>
       </div>
     </div>
@@ -252,9 +252,9 @@
     <div class="pp-section-inner" style="max-width:1300px;margin:0 auto;padding:132px 40px;">
       <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#E8A07E;margin-bottom:60px;" data-reveal>05 &mdash; Trust model</div>
       <div style="max-width:1000px;margin:0 auto;text-align:center;" data-reveal>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;margin-bottom:32px;">The statutory anchor phrase</div>
-        <blockquote style="margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(2rem,5vw,4.4rem);line-height:1.12;letter-spacing:-0.015em;">&ldquo;&hellip;excluding the value of their primary&nbsp;residence.&rdquo;</blockquote>
-        <p style="margin:36px auto 0;max-width:620px;font-size:16px;line-height:1.65;color:#B8B2A0;">SEC Rule 501(a) mandates this exact exclusion. Every legitimate CPA attestation letter must contain it — CPAs do not get creative with this language. That makes it a reliable, legally-mandated anchor for the proof circuit to target.</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;margin-bottom:32px;">Standardized statutory wording</div>
+        <blockquote style="margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(2rem,5vw,4.4rem);line-height:1.12;letter-spacing:-0.015em;">&ldquo;&hellip;registered pharmacist in good standing&hellip;&rdquo;</blockquote>
+        <p style="margin:36px auto 0;max-width:660px;font-size:16px;line-height:1.65;color:#B8B2A0;">Regulated credentials use fixed legal language &mdash; whether a pharmacy council license for wholesale medical distribution or a DocuSign-signed CPA letter under SEC Rule 501(a) (&ldquo;excluding the value of their primary residence&rdquo;). Our verifier checks the full signature chain and affirmative sentence locally.</p>
       </div>
       <div class="pp-trust-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2A271F;border:1px solid #2A271F;border-radius:4px;margin-top:80px;overflow:hidden;">
         <sc-for list="{{ trust }}" as="t" hint-placeholder-count="3">
@@ -272,9 +272,9 @@
   <section id="vision" class="pp-section" style="max-width:1300px;margin:0 auto;padding:132px 40px;">
     <div class="pp-vision-layout" style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:80px;align-items:start;">
       <div class="pp-sticky-col" style="position:sticky;top:110px;" data-reveal>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#B14728;margin-bottom:24px;">06 &mdash; Vision</div>
-        <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.02;letter-spacing:-0.02em;">One primitive. Every &ldquo;can you prove&nbsp;this.&rdquo;</h2>
-        <p style="margin:28px 0 0;font-size:16px;line-height:1.65;color:#3B382E;max-width:400px;">The accredited-investor gate is ProofPass&#39;s first implementation, not its ceiling. Proving a signed document satisfies a policy — without revealing it — generalizes anywhere a system asks for proof.</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#B14728;margin-bottom:24px;">06 &mdash; Multi-policy rail</div>
+        <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.02;letter-spacing:-0.02em;">One gate. Every &ldquo;can you prove&nbsp;this.&rdquo;</h2>
+        <p style="margin:28px 0 0;font-size:16px;line-height:1.65;color:#3B382E;max-width:420px;">Two Passes and three gated markets are already live on Stellar Testnet today &mdash; wholesale pharmacy B2B checkout and permissioned RWA vaults. Supporting a new licensing body keeps the same gate contract and ships new wording as a program update.</p>
       </div>
       <div class="pp-vision-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#D6D0C0;border:1px solid #D6D0C0;border-radius:4px;overflow:hidden;" data-reveal>
         <sc-for list="{{ vision }}" as="v" hint-placeholder-count="6">
@@ -294,7 +294,7 @@
         <div class="pp-sticky-col" style="position:sticky;top:110px;" data-reveal>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#B14728;margin-bottom:24px;">07 &mdash; Tech stack</div>
           <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.02;letter-spacing:-0.02em;">Standard tools, wired for zero&#8209;knowledge.</h2>
-          <p style="margin:28px 0 0;font-size:16px;line-height:1.65;color:#3B382E;max-width:380px;">Nothing exotic. A proving stack the ZK community already trusts, settling on the network RWAs already use.</p>
+          <p style="margin:28px 0 0;font-size:16px;line-height:1.65;color:#3B382E;max-width:380px;">Nothing exotic. A proving stack the ZK community already trusts, settling on the network regulated assets already use.</p>
         </div>
         <div style="display:flex;flex-direction:column;" data-reveal>
           <sc-for list="{{ stack }}" as="s" hint-placeholder-count="5">
@@ -313,7 +313,7 @@
   <!-- FINAL CTA (dark) -->
   <section id="cta" style="background:#16140F;color:#F3F1EA;">
     <div class="pp-cta-inner" style="max-width:1300px;margin:0 auto;padding:152px 40px;text-align:center;">
-      <p style="margin:0 auto 40px;max-width:820px;font-family:'Newsreader',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.8rem);line-height:1.28;color:#D8D2C2;" data-reveal>The internet was built around sharing documents. Regulated finance should be built around sharing proofs.</p>
+      <p style="margin:0 auto 40px;max-width:820px;font-family:'Newsreader',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.8rem);line-height:1.28;color:#D8D2C2;" data-reveal>The internet was built around sharing documents. Regulated commerce should be built around sharing proofs.</p>
       <h2 style="margin:0 0 48px;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(3rem,8vw,7rem);line-height:0.96;letter-spacing:-0.02em;" data-reveal>Prove it.<span style="font-style:italic;"> Keep the document.</span></h2>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;" data-reveal>
         <a href="ProofPassApp.dc.html" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;background:#C24E2C;text-decoration:none;padding:16px 32px;border-radius:6px;border:1px solid #C24E2C;display:inline-flex;align-items:center;gap:8px;color:#F8F4EC;white-space:nowrap;" style-hover="background:#F3F1EA;color:#16140F;border-color:#F3F1EA;">Launch App <span style="font-size:14px;">&#8594;</span></a>
@@ -330,7 +330,7 @@
           <img src="logo-light.svg" width="24" height="24" alt="" style="display:block;flex:none;">
           <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;">proofpass</span>
         </div>
-        <p style="margin:0 0 20px;max-width:300px;font-size:14px;line-height:1.6;color:#9A9484;">Prove you qualify. Keep the document. A zero-knowledge compliance layer for real-world assets on Stellar.</p>
+        <p style="margin:0 0 20px;max-width:300px;font-size:14px;line-height:1.6;color:#9A9484;">Prove you qualify. Keep the document. Multi-policy compliance passes for regulated commerce and RWAs on Stellar.</p>
         <span style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#C4BEAE;"><i style="width:7px;height:7px;border-radius:50%;background:#3E8E5A;display:block;"></i>Live on Stellar Testnet</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -372,29 +372,29 @@ class Component extends DCLogic {
       phaseLabel: this.state.phaseLabel,
       setHost: this.setHost,
       steps: [
-        { num: '01', title: 'Sign the attestation', body: 'The investor obtains a DocuSign-signed CPA attestation letter — the standard proof of accredited-investor status — carrying a PKCS#7 digital signature chained to a publicly trusted certificate authority. The document never leaves their hands.' },
-        { num: '02', title: 'Prove with SP1 zkVM', body: 'An SP1 zkVM program verifies the signature, reads the signing date, matches the full statutory sentence (a negated statement fails), and derives a replay-proof tag — then compresses to a ~260-byte Groth16 proof over BN254. All computed locally; the document is never revealed.' },
-        { num: '03', title: 'Verify on Stellar & unlock', body: 'The proof and its public inputs (issuer fingerprint, one-time tag and document date) are submitted to the ZkInvestorGate Soroban contract, which checks the BN254 pairing on-chain, records the one-time tag, issues a Pass that expires one year after the document was signed, and unlocks the markets that Pass belongs to. One Pass can open several markets, a second Pass type (e.g. licensed pharmacist) opens a different one, and an admin can revoke any Pass at any time. The public inputs are visible on-chain; the document is not.' },
+        { num: '01', title: 'Start with a signed credential', body: 'A licensed pharmacist\u2019s certificate or a DocuSign-signed CPA attestation letter \u2014 carrying a real PKCS#7 digital signature chained to a recognized certificate authority. The PDF never leaves their device.' },
+        { num: '02', title: 'Prove locally with SP1 zkVM', body: 'A local SP1 program verifies the RSA signature and certificate chain, reads the signing date, checks the exact affirmative statutory sentence (negated phrasing fails), and derives a one-time replay tag \u2014 compressed into a 256-byte Groth16 proof.' },
+        { num: '03', title: 'Unlock regulated Stellar markets', body: 'Submit once to ZkInvestorGate on Stellar. A Pharmacist Pass unlocks wholesale B2B medical checkout; an Investor Pass unlocks both a permissioned sTBILL Treasury Vault and a Cross-Border Yield Vault \u2014 with strict policy isolation and instant admin revocation. Contract storage keeps only an expiry date and a revoked flag; public proof inputs remain visible in the transaction.' },
       ],
       trust: [
-        { tag: 'Trust anchor', title: 'DigiCert Trusted Root G4', body: 'The same class of publicly-recognized root certificate a browser uses to validate HTTPS — the chain DocuSign\u2019s eSignature platform signs with. Self-signed, expires 2038.' },
-        { tag: 'No middlemen', title: 'No notary, no relay', body: 'No notary network, no relay server, no third-party trust assumption beyond a certificate authority already trusted throughout the internet.' },
-        { tag: 'Native to Stellar', title: 'Authorization lives on-chain', body: 'ProofPass keeps no internal list of approved investors. Authorization state lives natively via the Stellar Asset Contract\u2019s trustline mechanism.' },
+        { tag: 'Trust anchors', title: 'Recognized PKI roots', body: 'Policy 1 anchors to DigiCert Trusted Root G4 (DocuSign\u2019s real AATL chain). Policy 2 uses a clearly labeled Testnet mock Pharmacy Board CA demonstrating how national licensing councils plug in.' },
+        { tag: 'No middlemen', title: 'No notary, no document server', body: 'No third-party KYC honeypot, no relay server, and no PDF uploads \u2014 verification runs locally on the user\u2019s machine and settles directly on Stellar.' },
+        { tag: 'Minimal on-chain state', title: 'Pass status + native trustlines', body: 'On-chain storage persists only an expiry date and a revoked flag per Pass, flipping Stellar Asset Contract trustlines and answering live market checks in one place.' },
       ],
       stack: [
-        { idx: '01', name: 'Stellar', role: 'Fast, low-cost settlement layer where $580M+ of tokenized real-world assets already live.' },
-        { idx: '02', name: 'Soroban', role: 'Stellar\u2019s smart-contract platform \u2014 hosts the ZkInvestorGate verifier and manages authorization state.' },
-        { idx: '03', name: 'SP1 zkVM', role: 'Succinct RISC-V zkVM runs the compliance program: signature check, document date, statutory phrase, replay tag.' },
-        { idx: '04', name: 'Groth16 / BN254', role: 'Compresses the proof to a constant ~260 bytes, verified on-chain via Protocol 26 native pairing.' },
-        { idx: '05', name: 'Freighter', role: 'Stellar wallet the investor signs the verify_and_authorize transaction with.' },
+        { idx: '01', name: 'Stellar', role: 'Fast, low-cost settlement rail for cross-border USDC commerce and tokenized real-world assets.' },
+        { idx: '02', name: 'Soroban', role: 'Hosts the multi-policy ZkInvestorGate verifier and the three live gated Testnet market contracts.' },
+        { idx: '03', name: 'SP1 zkVM', role: 'Succinct RISC-V zkVM runs full in-guest PDF signature, X.509 chain, signing-date, and statutory wording checks.' },
+        { idx: '04', name: 'Groth16 / BN254', role: 'Compresses the proof to 256 bytes, verified on-chain via Stellar Protocol 26 native pairing host functions.' },
+        { idx: '05', name: 'Varial (Freighter)', role: 'Desktop browser extension and Mobile WalletConnect v2 support for signing transactions on Stellar.' },
       ],
       vision: [
-        { num: '\u2192 01', label: 'AML & KYC verification' },
-        { num: '\u2192 02', label: 'Proof of residency or jurisdiction' },
-        { num: '\u2192 03', label: 'DAO & organizational membership' },
-        { num: '\u2192 04', label: 'Professional licensing verification' },
-        { num: '\u2192 05', label: 'Institutional compliance reporting' },
-        { num: '\u2192 06', label: 'Anywhere a system asks \u201Cprove it\u201D' },
+        { num: '\u2192 Live #1', label: 'Wholesale pharmacy B2B checkout (Nigeria & Ghana)' },
+        { num: '\u2192 Live #2', label: 'Tokenized T-bills & cross-border yield vaults' },
+        { num: '\u2192 Next 03', label: 'SEC Nigeria & CAC corporate onboarding' },
+        { num: '\u2192 Next 04', label: 'Cross-border trade & import permits' },
+        { num: '\u2192 Next 05', label: 'Institutional audit & solvency letters' },
+        { num: '\u2192 Next 06', label: 'Anywhere a regulated market asks \u201Cprove it\u201D' },
       ],
     };
   }
