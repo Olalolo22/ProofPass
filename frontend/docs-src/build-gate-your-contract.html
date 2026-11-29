@@ -1,0 +1,46 @@
+<p class="lead">To gate a contract on a Pass you make one cross-contract call to the gate.</p>
+
+<h2>The check</h2>
+<p>Declare the one gate function you need, then call it at the start of every action you want to restrict.</p>
+<pre><code>use soroban_sdk::{contractclient, panic_with_error, Address, Env};
+
+#[contractclient(name = "ProofPassGateClient")]
+pub trait ProofPassGateInterface {
+    fn is_authorized(env: Env, investor: Address, policy_id: u32) -> bool;
+}
+
+fn require_pass(env: &amp;Env, gate: &amp;Address, user: &amp;Address, policy_id: u32) {
+    let gate = ProofPassGateClient::new(env, gate);
+    if !gate.is_authorized(user, &amp;policy_id) {
+        panic_with_error!(env, MyError::NoPass);
+    }
+}</code></pre>
+<p><code>is_authorized</code> returns true only when the wallet holds a Pass for that policy that has not expired and has not been revoked.</p>
+
+<h2>Rules that matter</h2>
+<ul>
+<li><strong>Check on every gated action.</strong> Do not rely on a one-time check or a cached trustline. Expiry and revocation take effect at once only if you ask each time.</li>
+<li><strong>Call <code>user.require_auth()</code> too.</strong> The gate answers for any address. Your contract must make sure the caller owns it.</li>
+<li><strong>Fix the gate address and policy at deploy.</strong> The reference markets set both in the constructor so they cannot be swapped later.</li>
+<li><strong>Let people leave safely.</strong> The reference vault lets a depositor withdraw their own principal even after their Pass expires, so a lapsed Pass never traps funds. Gate entry and rewards, not exit.</li>
+</ul>
+
+<h2>Gating a Stellar asset</h2>
+<p>For an asset that needs authorization to hold, make it <code>AUTH_REQUIRED</code> and <code>AUTH_REVOCABLE</code> and make the gate its administrator. The gate's admin registers the asset against a policy with <code>set_policy_asset</code>. After that:</p>
+<ul>
+<li><code>verify_and_authorize</code> can authorize the wallet's trustline when it accepts a proof.</li>
+<li><code>authorize_asset</code> lets a wallet that already holds a Pass open another asset registered to the same policy, with no new proof.</li>
+<li><code>revoke_credential</code> removes authorization from every asset registered to the policy.</li>
+<li><code>sync_authorization</code> removes authorization after expiry. Anyone can call it.</li>
+</ul>
+
+<h2>Reference implementations</h2>
+<p>The <code>soroban-gated-markets</code> folder in the repository has two working contracts with real cross-contract tests:</p>
+<ul>
+<li><code>rwa-vault</code>: a deposit and yield vault gated on policy 1 (Markets 1 and 2).</li>
+<li><code>medical-checkout</code>: a checkout gated on policy 2 (Market 3).</li>
+</ul>
+<p>See <a href="/docs/reference/network/">Network and contracts</a> for the deployed addresses and <a href="/docs/reference/contract/">Gate contract API</a> for every function.</p>
+
+<h2>Running your own gate</h2>
+<p>You can deploy your own gate with your own policies and approved issuers. The repository's <code>scripts/deploy-testnet.sh</code> deploys the gate, sets two policies and issuer lists, and registers assets. Use it as a template.</p>

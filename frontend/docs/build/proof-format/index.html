@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof format · ProofPass Docs</title>
+<meta name="description" content="The proof JSON, the 108-byte public output, and how the contract checks them.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/build/proof-format/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="Proof format · ProofPass Docs">
+<meta property="og:description" content="The proof JSON, the 108-byte public output, and how the contract checks them.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/build/proof-format/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/" aria-current="page">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Build</p><h1>Proof format</h1>
+<div class="prose">
+<p class="lead">What a proof file contains and what the contract checks.</p>
+
+<h2 id="the-proof-file">The proof file<a class="a" href="#the-proof-file" aria-label="Link to this section">#</a></h2>
+<p>The prover writes a JSON file with these fields:</p>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>pi_a</code>, <code>pi_b</code>, <code>pi_c</code></td><td>The three Groth16 proof points on the BN254 curve (about 256 bytes in total: 64 for each of A and C, 128 for B).</td></tr>
+<tr><td><code>program_vkey_hash</code></td><td>The key of the program that made the proof.</td></tr>
+<tr><td><code>raw_sp1_proof_hex</code></td><td>The full SP1 proof in its original encoding.</td></tr>
+<tr><td><code>public_inputs</code></td><td>The five public values, below.</td></tr>
+</table></div></div>
+<pre><code>"public_inputs": {
+  "wallet_hash": "0x...",
+  "policy_id": 1,
+  "issuer_hash": "0x...",
+  "nullifier": "0x...",
+  "doc_timestamp": 1794333989
+}</code></pre>
+
+<h2 id="the-108-byte-public-output">The 108-byte public output<a class="a" href="#the-108-byte-public-output" aria-label="Link to this section">#</a></h2>
+<p>The program commits to these bytes. The gate rebuilds them from the transaction's arguments and checks the proof against them.</p>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Bytes</th><th>Field</th><th>How it is made</th></tr>
+<tr><td>0 to 32</td><td><code>wallet_hash</code></td><td>SHA-256 of the wallet address in Stellar's binary form</td></tr>
+<tr><td>32 to 36</td><td><code>policy_id</code></td><td>Number, little-endian</td></tr>
+<tr><td>36 to 68</td><td><code>issuer_hash</code></td><td>SHA-256 of the signer's certificate</td></tr>
+<tr><td>68 to 100</td><td><code>nullifier</code></td><td>SHA-256 of the document's RSA signature value</td></tr>
+<tr><td>100 to 108</td><td><code>doc_timestamp</code></td><td>Signing time from the signed data, in Unix seconds, little-endian</td></tr>
+</table></div></div>
+<p>The nullifier comes from the signature value, which is fixed once a document is signed. A signature cannot be altered to produce a different nullifier for the same document.</p>
+
+<h2 id="what-the-gate-checks-on-submit">What the gate checks on submit<a class="a" href="#what-the-gate-checks-on-submit" aria-label="Link to this section">#</a></h2>
+<p><code>verify_and_authorize</code> runs these checks in order. The first failure stops the transaction.</p>
+<ol>
+<li>The submitting wallet signed the transaction.</li>
+<li>The wallet hash in the proof matches the submitting wallet.</li>
+<li>The wallet's Pass for this policy is not revoked.</li>
+<li>The policy exists and is active.</li>
+<li>The issuer is on the policy's approved list.</li>
+<li>If an asset was named, it is registered to this policy.</li>
+<li>The nullifier has not been used.</li>
+<li>The signing date is not more than 5 minutes in the future, and the Pass has not already expired.</li>
+<li>The Groth16 proof verifies on the BN254 curve.</li>
+</ol>
+<p>On success it stores the nullifier and the Pass, optionally authorizes the trustline, and emits a <code>CredentialVerified</code> event.</p>
+
+<h2 id="how-the-proof-is-verified">How the proof is verified<a class="a" href="#how-the-proof-is-verified" aria-label="Link to this section">#</a></h2>
+<p>SP1 version 6 proofs use five public signals: the program key, a digest of the public output, the exit code, a version root and a nonce. The gate builds them from your public values and runs the pairing check using Stellar's native BN254 functions. Raw STARK proofs are too large for Soroban, which is why the prover wraps them in Groth16.</p>
+<div class="callout"><p>The gate also accepts the older SP1 version 5 layout with two public signals. New deployments should use version 6.</p></div>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/build/gate-your-contract/"><span>Previous</span>Gate your contract</a><a class="next" href="/docs/build/generate-a-proof/"><span>Next</span>Generate a proof</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/build-proof-format.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#the-proof-file">The proof file</a><a class="h2" href="#the-108-byte-public-output">The 108-byte public output</a><a class="h2" href="#what-the-gate-checks-on-submit">What the gate checks on submit</a><a class="h2" href="#how-the-proof-is-verified">How the proof is verified</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

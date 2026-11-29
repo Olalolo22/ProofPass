@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate contract API · ProofPass Docs</title>
+<meta name="description" content="Every function, event and error code of the ZkInvestorGate contract.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/reference/contract/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="Gate contract API · ProofPass Docs">
+<meta property="og:description" content="Every function, event and error code of the ZkInvestorGate contract.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/reference/contract/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/" aria-current="page">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Reference</p><h1>Gate contract API</h1>
+<div class="prose">
+<p class="lead">The public API of the <code>ZkInvestorGate</code> contract (version 2).</p>
+
+<h2 id="reading">Reading<a class="a" href="#reading" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Function</th><th>Returns</th></tr>
+<tr><td><code>is_authorized(investor, policy_id)</code></td><td>True if the wallet has a Pass for the policy that is not expired and not revoked. Use this in markets.</td></tr>
+<tr><td><code>get_credential(investor, policy_id)</code></td><td>The Pass: <code>expires_at</code> and <code>revoked</code>, or nothing.</td></tr>
+<tr><td><code>is_revoked(investor, policy_id)</code></td><td>Whether the Pass is revoked.</td></tr>
+<tr><td><code>get_policy(policy_id)</code></td><td><code>active</code> and <code>validity_secs</code>.</td></tr>
+<tr><td><code>is_issuer_approved(policy_id, issuer_hash)</code></td><td>Whether the issuer is on the policy's list.</td></tr>
+<tr><td><code>get_policy_assets(policy_id)</code></td><td>The assets registered to the policy.</td></tr>
+<tr><td><code>is_nullifier_used(nullifier)</code></td><td>Whether a document fingerprint has been used.</td></tr>
+<tr><td><code>compute_wallet_hash(investor)</code></td><td>The wallet hash a proof must contain for this address.</td></tr>
+<tr><td><code>admin()</code></td><td>The admin address.</td></tr>
+</table></div></div>
+
+<h2 id="wallet-actions">Wallet actions<a class="a" href="#wallet-actions" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>verify_and_authorize(proof, public_inputs, investor, rwa_asset_contract)</code></td><td>Checks a proof and issues a Pass. If an asset is given, authorizes the trustline. The wallet must sign.</td></tr>
+<tr><td><code>authorize_asset(investor, policy_id, asset)</code></td><td>Authorizes another asset registered to the policy for a wallet that already holds a Pass. The wallet must sign.</td></tr>
+<tr><td><code>sync_authorization(investor, policy_id)</code></td><td>Switches off authorization on the policy's assets if the Pass is expired or revoked. Anyone can call it. Returns how many assets changed.</td></tr>
+</table></div></div>
+
+<h2 id="admin-actions">Admin actions<a class="a" href="#admin-actions" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>set_policy(policy_id, active, validity_secs)</code></td><td>Creates or updates a policy. Validity is counted from the document's signing date.</td></tr>
+<tr><td><code>set_approved_issuer(policy_id, issuer_hash, approved)</code></td><td>Adds or removes an issuer for a policy.</td></tr>
+<tr><td><code>set_policy_asset(policy_id, asset, enabled)</code></td><td>Registers an asset to a policy. An asset can belong to only one policy.</td></tr>
+<tr><td><code>update_program_vkey(program_vkey_hash)</code></td><td>Changes the accepted program key.</td></tr>
+<tr><td><code>revoke_credential(investor, policy_id)</code></td><td>Revokes a Pass and switches off its assets.</td></tr>
+<tr><td><code>reinstate_credential(investor, policy_id)</code></td><td>Clears a revocation.</td></tr>
+</table></div></div>
+<p>The admin, the verifying key and the program key are set in the constructor at deploy, so there is no window to take over an uninitialised contract.</p>
+
+<h2 id="events">Events<a class="a" href="#events" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Event</th><th>Fields</th></tr>
+<tr><td><code>CredentialVerified</code></td><td>investor, policy_id, expires_at</td></tr>
+<tr><td><code>CredentialRevoked</code></td><td>investor, policy_id</td></tr>
+<tr><td><code>CredentialReinstated</code></td><td>investor, policy_id</td></tr>
+<tr><td><code>AuthorizationSynced</code></td><td>investor, policy_id, assets_deauthorized</td></tr>
+</table></div></div>
+
+<h2 id="errors">Errors<a class="a" href="#errors" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Code</th><th>Name</th><th>Meaning</th></tr>
+<tr><td>0</td><td>MalformedVerifyingKey</td><td>The stored verifying key is invalid.</td></tr>
+<tr><td>1</td><td>NullifierAlreadyUsed</td><td>This document was already used.</td></tr>
+<tr><td>2</td><td>DocumentExpired</td><td>Signing date plus validity is in the past.</td></tr>
+<tr><td>3</td><td>InvalidZKProof</td><td>The proof does not verify.</td></tr>
+<tr><td>4</td><td>ContractNotInitialized</td><td>The gate has no keys set.</td></tr>
+<tr><td>5</td><td>CredentialExpired</td><td>The wallet's Pass has expired.</td></tr>
+<tr><td>6</td><td>AlreadyInitialized</td><td>The gate is already set up.</td></tr>
+<tr><td>7</td><td>PolicyNotFound</td><td>Unknown policy ID.</td></tr>
+<tr><td>8</td><td>PolicyInactive</td><td>The policy is switched off.</td></tr>
+<tr><td>9</td><td>IssuerNotApproved</td><td>The signer is not on the policy's list.</td></tr>
+<tr><td>10</td><td>WalletMismatch</td><td>The proof was made for a different wallet.</td></tr>
+<tr><td>11</td><td>InvalidDocumentTimestamp</td><td>The signing date is too far in the future.</td></tr>
+<tr><td>12</td><td>AssetNotRegistered</td><td>The asset is not registered to this policy.</td></tr>
+<tr><td>13</td><td>CredentialRevoked</td><td>The Pass is revoked.</td></tr>
+<tr><td>14</td><td>NotAuthorized</td><td>The caller is not allowed to do this.</td></tr>
+<tr><td>15</td><td>AssetAlreadyAssigned</td><td>The asset belongs to a different policy.</td></tr>
+</table></div></div>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/reference/network/"><span>Previous</span>Network and contracts</a><a class="next" href="/docs/reference/security/"><span>Next</span>Security and limits</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/reference-contract.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#reading">Reading</a><a class="h2" href="#wallet-actions">Wallet actions</a><a class="h2" href="#admin-actions">Admin actions</a><a class="h2" href="#events">Events</a><a class="h2" href="#errors">Errors</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

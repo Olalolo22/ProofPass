@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a Pass · ProofPass Docs</title>
+<meta name="description" content="Step by step: generate a proof, connect Freighter, submit it, and use a gated market.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/using-proofpass/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="Get a Pass · ProofPass Docs">
+<meta property="og:description" content="Step by step: generate a proof, connect Freighter, submit it, and use a gated market.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/using-proofpass/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/" aria-current="page">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Use</p><h1>Get a Pass</h1>
+<div class="prose">
+<p class="lead">From a signed document to a working Pass on Stellar Testnet.</p>
+<div class="callout"><p><strong>Want to see it first?</strong> Open the app and press <strong>Demo Mode</strong>. It walks through every step with a simulated chain and needs no wallet or proof.</p></div>
+
+<h2 id="before-you-start">Before you start<a class="a" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A signed document that fits a policy. See <a href="/docs/passes/">The two Passes</a>.</li>
+<li>The <a href="https://www.freighter.app/" target="_blank" rel="noopener">Freighter</a> browser wallet, set to Testnet and funded with test XLM from the Stellar Testnet friendbot.</li>
+<li>The prover, built on your machine. See <a href="/docs/build/generate-a-proof/">Generate a proof</a>.</li>
+</ul>
+
+<h2 id="1-generate-your-proof">1. Generate your proof<a class="a" href="#1-generate-your-proof" aria-label="Link to this section">#</a></h2>
+<p>Run the prover with your document, the policy ID and <em>your own Freighter address</em>. The proof is tied to that address, so a proof made for another wallet will be rejected.</p>
+<pre><code>cargo run --release --bin prove --features sp1 -- \
+  --pdf attestation.pdf \
+  --policy-id 1 \
+  --wallet G... \
+  --out proof_investor.json</code></pre>
+<p>On an 8-core CPU this took about 12 to 13 minutes in our test. A GPU is faster. Your document is read locally and is not uploaded anywhere.</p>
+
+<h2 id="2-connect-your-wallet">2. Connect your wallet<a class="a" href="#2-connect-your-wallet" aria-label="Link to this section">#</a></h2>
+<p>Open the app and choose <strong>Connect Freighter</strong>.</p>
+
+<h2 id="3-choose-a-pass-and-load-the-proof">3. Choose a Pass and load the proof<a class="a" href="#3-choose-a-pass-and-load-the-proof" aria-label="Link to this section">#</a></h2>
+<p>Pick Pass #1 or Pass #2, then load your <code>proof.json</code> file. The app shows the public output so you can see exactly what goes on-chain before you sign.</p>
+
+<h2 id="4-submit-to-the-network">4. Submit to the network<a class="a" href="#4-submit-to-the-network" aria-label="Link to this section">#</a></h2>
+<p>Press submit and approve the transaction in Freighter. The contract checks the proof and records your Pass. The app shows the transaction link on the explorer.</p>
+
+<h2 id="5-use-a-market">5. Use a market<a class="a" href="#5-use-a-market" aria-label="Link to this section">#</a></h2>
+<p>With a Pass, the matching markets unlock. For the sTBILL vault you also need a trustline for the asset. The app has buttons to open and authorize it. Pass #1 opens Markets 1 and 2. Pass #2 opens Market 3.</p>
+
+<h2 id="if-something-fails">If something fails<a class="a" href="#if-something-fails" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Message means</th><th>What to do</th></tr>
+<tr><td>Wallet mismatch</td><td>The proof was made for a different address. Generate it again with the address you are connected with.</td></tr>
+<tr><td>Nullifier already used</td><td>This document already has a Pass somewhere. Use a different document.</td></tr>
+<tr><td>Document expired</td><td>The signing date plus the policy's validity period is in the past. Get a newer signed document.</td></tr>
+<tr><td>Issuer not approved</td><td>The signer is not on the policy's approved issuer list.</td></tr>
+<tr><td>Invalid proof</td><td>The proof does not verify, or it was made by a different version of the program than the gate expects. See <a href="/docs/build/generate-a-proof/#program-key">program key</a>.</td></tr>
+<tr><td>Credential revoked</td><td>The admin revoked this wallet's Pass for the policy.</td></tr>
+</table></div></div>
+<p>The full list is on the <a href="/docs/reference/contract/#errors">contract API</a> page.</p>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/trust-model/"><span>Previous</span>Trust model</a><a class="next" href="/docs/build/gate-your-contract/"><span>Next</span>Gate your contract</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/using-proofpass.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#before-you-start">Before you start</a><a class="h2" href="#1-generate-your-proof">1. Generate your proof</a><a class="h2" href="#2-connect-your-wallet">2. Connect your wallet</a><a class="h2" href="#3-choose-a-pass-and-load-the-proof">3. Choose a Pass and load the proof</a><a class="h2" href="#4-submit-to-the-network">4. Submit to the network</a><a class="h2" href="#5-use-a-market">5. Use a market</a><a class="h2" href="#if-something-fails">If something fails</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

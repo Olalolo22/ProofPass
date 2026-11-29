@@ -1,0 +1,19 @@
+<p class="lead">The words ProofPass uses, in plain English.</p>
+<div class="tbl"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><strong>Pass</strong></td><td>The record the gate keeps for one wallet and one policy: an expiry date and a revoked flag. Holding a Pass is what unlocks markets.</td></tr>
+<tr><td><strong>Policy</strong></td><td>A rule with a number. Policy 1 is Accredited Investor. Policy 2 is Licensed Pharmacist. Each policy has its own approved issuers, its own required sentence and its own validity period.</td></tr>
+<tr><td><strong>Issuer</strong></td><td>The party whose signature is on your document, such as a CPA firm or a pharmacy board.</td></tr>
+<tr><td><strong>Approved issuer list</strong></td><td>The list, kept per policy by the gate's admin, of issuer certificates that the gate will accept. A proof about a document signed by anyone else is rejected.</td></tr>
+<tr><td><strong>Proof</strong></td><td>A small cryptographic object (about 256 bytes) showing that the program ran correctly on your document. It reveals nothing about the document beyond the public output.</td></tr>
+<tr><td><strong>Public output</strong></td><td>The 108 bytes the program publishes: wallet hash, policy, issuer fingerprint, nullifier and signing date. See <a href="/docs/build/proof-format/">Proof format</a>.</td></tr>
+<tr><td><strong>Nullifier</strong></td><td>A one-time fingerprint derived from the document's signature. The gate remembers it, so the same document cannot be used twice.</td></tr>
+<tr><td><strong>Gate</strong></td><td>The <code>ZkInvestorGate</code> smart contract. It verifies proofs, stores Passes and answers "does this wallet hold a Pass for this policy?".</td></tr>
+<tr><td><strong>Gated market</strong></td><td>Any contract that asks the gate before it lets a wallet act. ProofPass ships three on Testnet.</td></tr>
+<tr><td><strong>Expiry</strong></td><td>A Pass lasts for a set time counted from the date the document was signed, not from the day you submit. The deploy script sets 365 days.</td></tr>
+<tr><td><strong>Revocation</strong></td><td>The admin can mark a Pass revoked. Markets stop accepting it immediately and the wallet cannot get it back with a new proof until the admin reinstates it.</td></tr>
+<tr><td><strong>Program key</strong></td><td>A fingerprint of the exact zero-knowledge program. The gate only accepts proofs made by the program whose key it holds.</td></tr>
+<tr><td><strong>Prover</strong></td><td>The command-line tool you run on your machine to turn a document into a proof.</td></tr>
+<tr><td><strong>Freighter</strong></td><td>The Stellar browser wallet used to sign transactions in the app.</td></tr>
+<tr><td><strong>Trustline</strong></td><td>A Stellar setting that lets a wallet hold an asset. For regulated assets the issuer must authorize it. The gate can do that for wallets that hold a Pass.</td></tr>
+</table></div>

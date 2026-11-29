@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts · ProofPass Docs</title>
+<meta name="description" content="A plain-English glossary: Pass, policy, issuer, proof, nullifier, gate and more.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/concepts/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="Concepts · ProofPass Docs">
+<meta property="og:description" content="A plain-English glossary: Pass, policy, issuer, proof, nullifier, gate and more.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/concepts/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/" aria-current="page">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Learn</p><h1>Concepts</h1>
+<div class="prose">
+<p class="lead">The words ProofPass uses, in plain English.</p>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><strong>Pass</strong></td><td>The record the gate keeps for one wallet and one policy: an expiry date and a revoked flag. Holding a Pass is what unlocks markets.</td></tr>
+<tr><td><strong>Policy</strong></td><td>A rule with a number. Policy 1 is Accredited Investor. Policy 2 is Licensed Pharmacist. Each policy has its own approved issuers, its own required sentence and its own validity period.</td></tr>
+<tr><td><strong>Issuer</strong></td><td>The party whose signature is on your document, such as a CPA firm or a pharmacy board.</td></tr>
+<tr><td><strong>Approved issuer list</strong></td><td>The list, kept per policy by the gate's admin, of issuer certificates that the gate will accept. A proof about a document signed by anyone else is rejected.</td></tr>
+<tr><td><strong>Proof</strong></td><td>A small cryptographic object (about 256 bytes) showing that the program ran correctly on your document. It reveals nothing about the document beyond the public output.</td></tr>
+<tr><td><strong>Public output</strong></td><td>The 108 bytes the program publishes: wallet hash, policy, issuer fingerprint, nullifier and signing date. See <a href="/docs/build/proof-format/">Proof format</a>.</td></tr>
+<tr><td><strong>Nullifier</strong></td><td>A one-time fingerprint derived from the document's signature. The gate remembers it, so the same document cannot be used twice.</td></tr>
+<tr><td><strong>Gate</strong></td><td>The <code>ZkInvestorGate</code> smart contract. It verifies proofs, stores Passes and answers "does this wallet hold a Pass for this policy?".</td></tr>
+<tr><td><strong>Gated market</strong></td><td>Any contract that asks the gate before it lets a wallet act. ProofPass ships three on Testnet.</td></tr>
+<tr><td><strong>Expiry</strong></td><td>A Pass lasts for a set time counted from the date the document was signed, not from the day you submit. The deploy script sets 365 days.</td></tr>
+<tr><td><strong>Revocation</strong></td><td>The admin can mark a Pass revoked. Markets stop accepting it immediately and the wallet cannot get it back with a new proof until the admin reinstates it.</td></tr>
+<tr><td><strong>Program key</strong></td><td>A fingerprint of the exact zero-knowledge program. The gate only accepts proofs made by the program whose key it holds.</td></tr>
+<tr><td><strong>Prover</strong></td><td>The command-line tool you run on your machine to turn a document into a proof.</td></tr>
+<tr><td><strong>Freighter</strong></td><td>The Stellar browser wallet used to sign transactions in the app.</td></tr>
+<tr><td><strong>Trustline</strong></td><td>A Stellar setting that lets a wallet hold an asset. For regulated assets the issuer must authorize it. The gate can do that for wallets that hold a Pass.</td></tr>
+</table></div></div>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/what-is-proofpass/"><span>Previous</span>What is ProofPass</a><a class="next" href="/docs/passes/"><span>Next</span>The two Passes</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/concepts.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

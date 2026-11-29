@@ -1,0 +1,49 @@
+<p class="lead">Who you trust, what a proof guarantees, and what it cannot do.</p>
+
+<h2>What you trust</h2>
+<ul>
+<li><strong>The issuer.</strong> If a licensed signer lies in a signed document, ProofPass cannot tell. It only proves the document says what it says and was signed by an approved party.</li>
+<li><strong>The gate admin.</strong> The admin sets policies, approved issuers and the program key, and can revoke or reinstate a Pass. On Testnet this is a single key.</li>
+<li><strong>The cryptography.</strong> SP1's zero-knowledge virtual machine, the Groth16 proof system, and Stellar's built-in BN254 pairing check (Protocol 26).</li>
+</ul>
+
+<h2>What you do not have to trust</h2>
+<ul>
+<li><strong>The market.</strong> It only ever asks the gate a yes or no question.</li>
+<li><strong>The prover.</strong> You run it on your own machine. A dishonest prover cannot make a proof the gate accepts for a document that fails the checks.</li>
+<li><strong>The app host.</strong> The app never receives your document. It loads a proof file and submits a transaction you sign.</li>
+</ul>
+
+<h2>What a proof guarantees</h2>
+<p>When the gate accepts a proof, it knows that a program with the expected key ran on a PDF and confirmed all of this:</p>
+<ul>
+<li>The PDF's signature is valid over its signed byte ranges (SHA-256 and RSA PKCS#1 v1.5).</li>
+<li>The signer's certificate chains to a trusted root, and every certificate was valid at the signing date. CA flags and key usage are checked on the chain.</li>
+<li>The document contains the policy's affirmative sentence.</li>
+<li>The signing date comes from the signed data, not from you.</li>
+<li>The proof names your wallet, and you authorized the transaction.</li>
+<li>The signer's certificate is on that policy's approved issuer list.</li>
+<li>The document's one-time fingerprint has not been used before.</li>
+</ul>
+
+<h2>What is visible on-chain</h2>
+<p>The transaction you submit contains the public output: a hash of your wallet, the policy ID, a fingerprint of the issuer's certificate, the nullifier and the signing date. Anyone can read these in the transaction.</p>
+<p>What the contract <em>keeps</em> is smaller: the Pass (expiry and revoked flag) and a marker that the nullifier has been used. Events carry the wallet, the policy and the expiry.</p>
+<div class="callout"><p><strong>In short.</strong> The document is hidden. The fact that your wallet holds a Pass for a policy is public. If you want those two things unlinked, use a wallet that is not tied to your identity.</p></div>
+
+<h2>Expiry, revocation and renewal</h2>
+<ul>
+<li><strong>Expiry:</strong> a Pass lasts until the document's signing date plus the policy's validity period. An old document therefore gives a short Pass or none.</li>
+<li><strong>Revocation:</strong> the admin can revoke a Pass. It stays revoked until the admin reinstates it, and proofs for that wallet and policy are rejected meanwhile.</li>
+<li><strong>Live checks:</strong> markets ask the gate on every action, so an expired or revoked wallet is blocked at once. Anyone can also call <code>sync_authorization</code> to switch off expired trustlines.</li>
+<li><strong>Renewal:</strong> get a newer signed document, generate a new proof and submit it.</li>
+</ul>
+
+<h2>Known limits</h2>
+<ul>
+<li><strong>One document, one Pass.</strong> The gate remembers each document's fingerprint, so the same document cannot be used twice. The checks do not tie a document to a named person, so whoever proves a document first gets the Pass.</li>
+<li><strong>Sentence matching is simple.</strong> The required sentence is found by text matching after whitespace is normalised. Extra qualifying clauses written after the sentence are not understood.</li>
+<li><strong>Extended key usage</strong> (document signing) on the signer's certificate is not checked separately. The approved issuer list covers it.</li>
+<li><strong>Policy 2 is a mock.</strong> It is there to show that policies are isolated.</li>
+<li><strong>Testnet only.</strong> See <a href="/docs/reference/security/">Security and limits</a>.</li>
+</ul>

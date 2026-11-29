@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network and contracts · ProofPass Docs</title>
+<meta name="description" content="Stellar Testnet details and every deployed ProofPass contract address.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/reference/network/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="Network and contracts · ProofPass Docs">
+<meta property="og:description" content="Stellar Testnet details and every deployed ProofPass contract address.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/reference/network/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/" aria-current="page">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Reference</p><h1>Network and contracts</h1>
+<div class="prose">
+<p class="lead">Everything you need to connect to the ProofPass contracts on Stellar Testnet.</p>
+<div class="callout warn"><p><strong>Testnet only.</strong> These contracts hold test assets with no real value. The Pharmacist policy uses a mock issuer.</p></div>
+
+<h2 id="network">Network<a class="a" href="#network" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Network</th><td>Stellar Testnet</td></tr>
+<tr><th>Passphrase</th><td><code>Test SDF Network ; September 2015</code></td></tr>
+<tr><th>Soroban RPC</th><td><code>https://soroban-testnet.stellar.org</code></td></tr>
+<tr><th>Explorer</th><td><a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener">stellar.expert/explorer/testnet</a></td></tr>
+</table></div></div>
+
+<h2 id="contracts">Contracts<a class="a" href="#contracts" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Contract</th><th>Policy</th><th>Address</th></tr>
+<tr><td>ZkInvestorGate (v2)</td><td>1 and 2</td><td><a href="https://stellar.expert/explorer/testnet/contract/CA2EX2NHHNZYLHCRYL5N7LLDMCPJGB2ERJ3XFTGVJNTACLLQ2GBXLSRS" target="_blank" rel="noopener"><code>CA2EX2NHHNZYLHCRYL5N7LLDMCPJGB2ERJ3XFTGVJNTACLLQ2GBXLSRS</code></a></td></tr>
+<tr><td>Market 1: sTBILL Treasury Vault</td><td>1</td><td><a href="https://stellar.expert/explorer/testnet/contract/CARQIVAXOS4RA2YIBHT6DPVECNZTXMJ7ZVFRUT2SYX2QB4VXVB5D6S37" target="_blank" rel="noopener"><code>CARQIVAXOS4RA2YIBHT6DPVECNZTXMJ7ZVFRUT2SYX2QB4VXVB5D6S37</code></a></td></tr>
+<tr><td>Market 2: Cross-Border Yield Vault</td><td>1</td><td><a href="https://stellar.expert/explorer/testnet/contract/CBH2KI7D7SP3YTRGF4LJFOFF7ASZSCXZECVE4PVESBMGSCGUTET6XNJX" target="_blank" rel="noopener"><code>CBH2KI7D7SP3YTRGF4LJFOFF7ASZSCXZECVE4PVESBMGSCGUTET6XNJX</code></a></td></tr>
+<tr><td>Market 3: Medical Supply Checkout</td><td>2</td><td><a href="https://stellar.expert/explorer/testnet/contract/CCDFM4P5CS56BAVXUFBPD6AC4B7IVMI7MX5SEXMWSZVAK2KOAZERNPHN" target="_blank" rel="noopener"><code>CCDFM4P5CS56BAVXUFBPD6AC4B7IVMI7MX5SEXMWSZVAK2KOAZERNPHN</code></a></td></tr>
+<tr><td>Demo USDC (Stellar asset)</td><td>1</td><td><a href="https://stellar.expert/explorer/testnet/contract/CCZ7OZ4IVSPIYEM4IBE2GF36HWZIZBLJCGLFK3WUUYUQL66EKGWEGUYQ" target="_blank" rel="noopener"><code>CCZ7OZ4IVSPIYEM4IBE2GF36HWZIZBLJCGLFK3WUUYUQL66EKGWEGUYQ</code></a></td></tr>
+<tr><td>sTBILL (Stellar asset)</td><td>1</td><td><a href="https://stellar.expert/explorer/testnet/contract/CAABDRDLOY6QFON2D5HE3EN6WEM5TCTHVYGLEXIM7OC7H52DWF6B3MK5" target="_blank" rel="noopener"><code>CAABDRDLOY6QFON2D5HE3EN6WEM5TCTHVYGLEXIM7OC7H52DWF6B3MK5</code></a></td></tr>
+</table></div></div>
+<p>These are the addresses the app uses, as set in <code>frontend/proofpass-api.js</code>.</p>
+
+<h2 id="cryptography">Cryptography<a class="a" href="#cryptography" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Proof system</th><td>SP1 version 6, Groth16 on BN254</td></tr>
+<tr><th>Version root</th><td><code>0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352</code></td></tr>
+<tr><th>Trusted root, policy 1</th><td>DigiCert Trusted Root G4</td></tr>
+<tr><th>Trusted roots, policy 2</th><td>DigiCert Trusted Root G4 and the Testnet mock Pharmacy Board root</td></tr>
+</table></div></div>
+
+<h2 id="issuer-fingerprints-approved-on-the-gate">Issuer fingerprints (approved on the gate)<a class="a" href="#issuer-fingerprints-approved-on-the-gate" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Policy</th><th>Issuer</th><th>Fingerprint</th></tr>
+<tr><td>1</td><td>DocuSign (Testnet stand-in)</td><td><code>3da288f764431cb9c5898ccf3028f5f295bfb5f1ee7045a1f42c7cecdcf09600</code></td></tr>
+<tr><td>2</td><td>Testnet mock Pharmacy Board</td><td><code>2bb2c46d57721e78fa8d87d74e7ce47b0a828753de6c17ae00b4b9b81491b6cc</code></td></tr>
+</table></div></div>
+
+<h2 id="earlier-deployment">Earlier deployment<a class="a" href="#earlier-deployment" aria-label="Link to this section">#</a></h2>
+<p>The first, single-policy version of the gate is at <a href="https://stellar.expert/explorer/testnet/contract/CB5MZKQG4KKAJS4HZTJNJE3FNAPHCVUR3QSN6QZMTPMMRRIKRW3FCYP7" target="_blank" rel="noopener"><code>CB5MZKQG4KKAJS4HZTJNJE3FNAPHCVUR3QSN6QZMTPMMRRIKRW3FCYP7</code></a>. It was the first to verify an SP1 Groth16 proof on Stellar Testnet. The app now uses the v2 gate above.</p>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/build/generate-a-proof/"><span>Previous</span>Generate a proof</a><a class="next" href="/docs/reference/contract/"><span>Next</span>Gate contract API</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/reference-network.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#network">Network</a><a class="h2" href="#contracts">Contracts</a><a class="h2" href="#cryptography">Cryptography</a><a class="h2" href="#issuer-fingerprints-approved-on-the-gate">Issuer fingerprints (approved on the gate)</a><a class="h2" href="#earlier-deployment">Earlier deployment</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>
