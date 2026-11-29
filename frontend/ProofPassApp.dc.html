@@ -750,9 +750,17 @@ class Component extends DCLogic {
       const expired = !!(p && p.expired);
       let text = need[id];
       if (key === 'm2' && !p) text = 'Needs Pass #1, the same Pass that opens the Treasury Vault. You do not prove again.';
-      if (revoked) text = 'Your Pass #' + id + ' was revoked by the compliance admin, so this market is closed.';
-      else if (expired) text = 'Your Pass #' + id + ' expired on ' + this._fmtDate(p.expiresAt) + '. Submit a proof from a newer document to reopen this market.';
+      if (revoked) {
+        text = key === 'm2'
+          ? 'Pass #' + id + ' was revoked — new deposits and yield claims are blocked, but you can still safely redeem your principal below.'
+          : 'Your Pass #' + id + ' was revoked by the compliance admin, so this market is closed.';
+      } else if (expired) {
+        text = key === 'm2'
+          ? 'Pass #' + id + ' expired on ' + this._fmtDate(p.expiresAt) + ' — new deposits and claims are blocked, but you can still redeem your principal below.'
+          : 'Your Pass #' + id + ' expired on ' + this._fmtDate(p.expiresAt) + '. Submit a proof from a newer document to reopen this market.';
+      }
       const cta = id === 1 ? this.getPass1 : this.getPass2;
+      const canSafeExit = key === 'm2' && Number(s.v2 && s.v2.principal) > 0;
       return {
         [key + 'LockText']: text,
         [key + 'ShowCta']: !revoked,
@@ -760,7 +768,7 @@ class Component extends DCLogic {
         [key + 'Cta']: cta,
         [key + 'Unlocked']: unlocked,
         [key + 'UnlockedText']: unlocked ? 'Unlocked by Pass #' + id + ' \u00b7 expires ' + this._fmtDate(p.expiresAt) : '',
-        [key + 'Dim']: unlocked ? '1' : '0.45',
+        [key + 'Dim']: (unlocked || canSafeExit) ? '1' : '0.45',
         [key + 'Border']: unlocked ? '#CBE0D1' : '#DFD9C9',
         [key + 'Anim']: (s.flashPolicy === id) ? 'ppunlock 1.4s cubic-bezier(0.22,1,0.36,1) 2' : 'none',
       };
