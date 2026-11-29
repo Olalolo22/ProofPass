@@ -174,15 +174,16 @@
         <div class="pp-step" style="display:grid;grid-template-columns:38px 1fr;gap:16px;padding:32px 0 28px;border-bottom:1px solid #E7E1D2;">
           <div ref="{{ setStep1 }}" style="width:30px;height:30px;border-radius:50%;border:1.5px solid #C6C0B0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;transition:background-color .3s cubic-bezier(0.22,1,0.36,1),border-color .3s cubic-bezier(0.22,1,0.36,1),color .3s cubic-bezier(0.22,1,0.36,1),opacity .3s cubic-bezier(0.22,1,0.36,1),transform .3s cubic-bezier(0.22,1,0.36,1);">1</div>
           <div>
-            <div style="font-family:'Newsreader',Georgia,serif;font-size:1.35rem;line-height:1.15;margin-bottom:4px;">Connect Freighter</div>
-            <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#6E6A5A;">Your Stellar wallet signs the transactions.</p>
+            <div style="font-family:'Newsreader',Georgia,serif;font-size:1.35rem;line-height:1.15;margin-bottom:4px;">Connect wallet</div>
+            <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#6E6A5A;">Sign Testnet transactions with Varial (formerly Freighter) on desktop or mobile.</p>
             <sc-if value="{{ notConnected }}" hint-placeholder-val="{{ true }}">
-              <div class="pp-connect-btns" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-                <button onClick="{{ connect }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#F8F4EC;background:#16140F;border:1px solid #16140F;padding:12px 20px;border-radius:6px;cursor:pointer;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1),opacity .2s cubic-bezier(0.22,1,0.36,1),transform .2s cubic-bezier(0.22,1,0.36,1);" style-hover="background:#C24E2C;border-color:#C24E2C;">Connect Freighter</button>
-                <button onClick="{{ enableMock }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;background:transparent;border:1px dashed #C6C0B0;padding:12px 16px;border-radius:6px;cursor:pointer;" style-hover="border-color:#C24E2C;color:#B14728;">Demo Mode</button>
+              <div class="pp-connect-btns" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <button onClick="{{ connect }}" disabled="{{ busy }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#F8F4EC;background:#16140F;border:1px solid #16140F;padding:12px 18px;border-radius:6px;cursor:pointer;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1),opacity .2s cubic-bezier(0.22,1,0.36,1),transform .2s cubic-bezier(0.22,1,0.36,1);" style-hover="background:#C24E2C;border-color:#C24E2C;">Connect Varial / Freighter</button>
+                <button onClick="{{ connectMobile }}" disabled="{{ busy }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#16140F;background:transparent;border:1px solid #16140F;padding:12px 16px;border-radius:6px;cursor:pointer;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1);" style-hover="border-color:#C24E2C;color:#B14728;">Connect Mobile (QR)</button>
+                <button onClick="{{ enableMock }}" disabled="{{ busy }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;background:transparent;border:1px dashed #C6C0B0;padding:12px 16px;border-radius:6px;cursor:pointer;" style-hover="border-color:#C24E2C;color:#B14728;">Demo Mode</button>
               </div>
               <div style="margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;line-height:1.45;">
-                <span style="color:#B14728;">&#9679;</span> On mobile or without Freighter? Tap <strong>Demo Mode</strong> to walk through everything instantly.
+                <span style="color:#B14728;">&#9679;</span> Using the Varial phone app or a Chromebook? Tap <strong>Connect Mobile (QR)</strong> to pair via WalletConnect, or try <strong>Demo Mode</strong> instantly.
               </div>
             </sc-if>
             <sc-if value="{{ wallet }}" hint-placeholder-val="{{ false }}">
@@ -191,7 +192,9 @@
                   <span style="width:8px;height:8px;border-radius:50%;background:#3E8E5A;"></span>
                   <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#2C6B44;">{{ walletShort }}</span>
                 </div>
+                <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2C6B44;border:1px solid #CBE0D1;border-radius:999px;padding:8px 12px;">mobile &middot; WalletConnect</span></sc-if>
                 <sc-if value="{{ isDemo }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;border:1px dashed #E3B9A8;border-radius:999px;padding:8px 12px;">demo mode &middot; simulated chain</span></sc-if>
+                <a onClick="{{ disconnect }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;cursor:pointer;text-decoration:underline;margin-left:4px;">disconnect</a>
               </div>
             </sc-if>
           </div>
@@ -474,23 +477,57 @@ class Component extends DCLogic {
     const api = this._api();
     if (!api) { this.setState({ notice: { kind: 'err', text: 'Adapter still loading... please try again.' } }); return; }
     if (this.state.busy) return;
-    this.setState({ busy: true, notice: null });
+    if (api.config) api.config.USE_MOCK = false;
+    this.setState({ busy: true, notice: null, mock: false, mobile: false });
     try {
       const { address } = await api.wallet.connect();
-      this.setState({ wallet: address, busy: false });
+      this.setState({ wallet: address, busy: false, mock: false, mobile: false });
       this._refresh();
     } catch (e) {
       this.setState({ busy: false, notice: { kind: 'err', text: this._msg(e) } });
     }
   };
 
+  connectMobile = async () => {
+    const api = this._api();
+    if (!api) { this.setState({ notice: { kind: 'err', text: 'Adapter still loading... please try again.' } }); return; }
+    if (this.state.busy) return;
+    if (api.config) api.config.USE_MOCK = false;
+    this.setState({ busy: true, notice: null, mock: false });
+    try {
+      const { address } = await api.wallet.connectMobile();
+      this.setState({ wallet: address, busy: false, mock: false, mobile: true });
+      this._refresh();
+    } catch (e) {
+      this.setState({ busy: false, mobile: false, notice: { kind: 'err', text: this._msg(e) } });
+    }
+  };
+
+  disconnect = async () => {
+    const api = this._api();
+    if (api && api.wallet && typeof api.wallet.disconnect === 'function') {
+      try { await api.wallet.disconnect(); } catch (e) { /* ignore */ }
+    }
+    if (api && api.config) api.config.USE_MOCK = false;
+    this._orb = 'idle';
+    this._lastSig = null;
+    this._warned = false;
+    this.setState({
+      wallet: null, mock: false, mobile: false, proof: null, status: 'idle', busy: false,
+      txHash: null, explorerUrl: null, errorMsg: null, errorHint: '',
+      passes: { 1: null, 2: null }, trust: { open: false, authorized: false },
+      bal: { usdc: 0, stbill: 0 }, v1: { principal: 0 }, v2: { principal: 0, accruedYield: 0, apyPct: 0 },
+      lastOrder: null, notice: null,
+    });
+  };
+
   enableMock = async () => {
     const api = this._api();
     if (api && api.config) api.config.USE_MOCK = true;
-    this.setState({ busy: true, notice: null, mock: true });
+    this.setState({ busy: true, notice: null, mock: true, mobile: false });
     let address = 'GBRXZQGGINSVW3LKSUFJWGQE534V5F47QONOXVSRI3RC3DIEF5I5DXYW';
     try { if (api) address = (await api.wallet.connect()).address; } catch (e) { /* keep default */ }
-    this.setState({ wallet: address, busy: false });
+    this.setState({ wallet: address, busy: false, mobile: false });
     this._refresh();
   };
 
@@ -777,7 +814,7 @@ class Component extends DCLogic {
     const lo = s.lastOrder;
 
     return {
-      wallet: s.wallet, notConnected: !s.wallet, walletShort, isDemo: !!s.mock,
+      wallet: s.wallet, notConnected: !s.wallet, walletShort, isDemo: !!s.mock, isMobile: !!s.mobile,
       proof: !!proof, noProof: !proof, proofSize: proof ? '1.2 KB' : '', signals,
       busy: s.busy, actionBusy: s.actionBusy,
       submitDisabled: !s.wallet || !proof || s.busy || s.status === 'verified',
@@ -822,7 +859,7 @@ class Component extends DCLogic {
       setAfterCard: this.setAfterCard, setAfterVal: this.setAfterVal,
       setTxRow: this.setTxRow, setTxHash: this.setTxHashEl, setTxLink: this.setTxLink, setResetRow: this.setResetRow,
       setErrBox: this.setErrBox, setErrText: this.setErrText, m1AmtVal: s.m1Amt, m2AmtVal: s.m2Amt, qtyVal: s.qty, onM1Amt: this.onM1Amt, onM2Amt: this.onM2Amt, onQty: this.onQty,
-      connect: this.connect, enableMock: this.enableMock, onFile: this.onFile, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop,
+      connect: this.connect, connectMobile: this.connectMobile, disconnect: this.disconnect, enableMock: this.enableMock, onFile: this.onFile, onDragOver: this.onDragOver, onDragLeave: this.onDragLeave, onDrop: this.onDrop,
       loadSample: this.loadSample, clearProof: this.clearProof, submit: this.submit, reset: this.reset,
       pickPolicy1: this.pickPolicy1, pickPolicy2: this.pickPolicy2, replay: this.replay, nextPass: this.nextPass,
       openTrustline: this.openTrustline, authorizeTrustline: this.authorizeTrustline, syncMine: this.syncMine,
