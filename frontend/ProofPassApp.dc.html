@@ -96,10 +96,12 @@
   .pp-menu .x{display:none;}
   .pp-menu[open] .x{display:block;} .pp-menu[open] .b{display:none;}
   .pp-menu-panel{position:absolute;right:0;top:48px;min-width:220px;background:#F8F5EE;border:1px solid #DFD9C9;border-radius:6px;padding:8px;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(22,20,15,0.12);}
+  .pp-toast{position:fixed;right:24px;bottom:24px;z-index:80;max-width:440px;width:calc(100% - 32px);box-shadow:0 14px 36px rgba(22,20,15,0.16);}
   @media (max-width: 860px){
     .pp-navbar-inner{padding:12px 20px;gap:12px;}
     .pp-links,.pp-tag{display:none;}
     .pp-menu{display:block;}
+    .pp-toast{right:16px;left:16px;bottom:16px;width:auto;max-width:none;}
   }
 </style>
 </helmet>
@@ -125,14 +127,14 @@
       <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#575346;max-width:640px;">One proof, one Pass. Each Pass unlocks only the markets it belongs to. Your document is checked on your own machine and never reaches this page. The chain keeps only an expiry date and a revoked flag.</p>
     </div>
 
-    <!-- NOTICE -->
+    <!-- NOTICE (floating toast so market tx links stay visible while scrolled) -->
     <sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:24px;padding:12px 16px;border-radius:6px;border:1px solid {{ noticeBorder }};background:{{ noticeBg }};animation:ppfade .3s ease both;">
+      <div class="pp-toast" style="display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:8px;border:1px solid {{ noticeBorder }};background:{{ noticeBg }};animation:ppfade .25s ease both;">
         <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:{{ noticeCol }};flex:none;">{{ noticeIcon }}</span>
         <div style="flex:1;font-size:13.5px;line-height:1.5;color:#2B281F;">{{ noticeText }}
-          <sc-if value="{{ hasNoticeLink }}" hint-placeholder-val="{{ false }}"><a href="{{ noticeLink }}" target="_blank" rel="noopener" style="margin-left:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;text-decoration:underline;">view tx &#8599;</a></sc-if>
+          <sc-if value="{{ hasNoticeLink }}" hint-placeholder-val="{{ false }}"><a href="{{ noticeLink }}" target="_blank" rel="noopener" style="margin-left:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;text-decoration:underline;white-space:nowrap;">view tx &#8599;</a></sc-if>
         </div>
-        <a onClick="{{ dismissNotice }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;cursor:pointer;">dismiss</a>
+        <a onClick="{{ dismissNotice }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;cursor:pointer;flex:none;">dismiss</a>
       </div>
     </sc-if>
 
@@ -153,7 +155,7 @@
 
     <sc-if value="{{ wallet }}" hint-placeholder-val="{{ false }}">
       <div class="pp-card" style="padding:12px 20px;margin-bottom:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#514D42;">sTBILL trustline: <strong style="color:{{ trustCol }};">{{ trustText }}</strong> &middot; demo USDC: <strong>{{ usdcText }}</strong> &middot; sTBILL: <strong>{{ stbillText }}</strong></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#514D42;">sTBILL trustline: <strong style="color:{{ trustCol }};">{{ trustText }}</strong> &middot; {{ usdcLabel }}: <strong>{{ usdcText }}</strong> &middot; sTBILL: <strong>{{ stbillText }}</strong></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <sc-if value="{{ needTrustline }}" hint-placeholder-val="{{ false }}"><button class="pp-btn" onClick="{{ openTrustline }}" disabled="{{ actionBusy }}">Open trustlines</button></sc-if>
           <sc-if value="{{ canAuthorize }}" hint-placeholder-val="{{ false }}"><button class="pp-btn" onClick="{{ authorizeTrustline }}" disabled="{{ actionBusy }}">Authorize trustline</button></sc-if>
@@ -665,7 +667,10 @@ class Component extends DCLogic {
     this._refreshing = false;
   }
 
-  _fmtDate(ts) { return ts ? new Date(ts * 1000).toISOString().slice(0, 10) : ''; }
+  _fmtDate(ts) {
+    if (!ts) return '';
+    return new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
 
   renderVals() {
     const s = this.state;
@@ -760,7 +765,7 @@ class Component extends DCLogic {
         [key + 'Anim']: (s.flashPolicy === id) ? 'ppunlock 1.4s cubic-bezier(0.22,1,0.36,1) 2' : 'none',
       };
     };
-    const apy = s.v2 && s.v2.apyPct ? '\u00b7 ' + s.v2.apyPct.toFixed(1) + '% APY' : '';
+    const apy = s.v2 && s.v2.apyPct ? '\u00b7 ' + s.v2.apyPct.toFixed(1) + '% illustrative APY' : '';
     const lo = s.lastOrder;
 
     return {
@@ -781,12 +786,12 @@ class Component extends DCLogic {
       tab2Bg: s.policy === 2 ? '#16140F' : 'transparent', tab2Col: s.policy === 2 ? '#F8F4EC' : '#514D42', tab2Border: s.policy === 2 ? '#16140F' : '#C6C0B0',
       policyShort, policyNote,
       // trustline strip
-      trustText, trustCol, usdcText: fmt(s.bal.usdc), stbillText: fmt(s.bal.stbill),
+      trustText, trustCol, usdcLabel: s.mock ? 'demo USDC' : 'Testnet USDC', usdcText: fmt(s.bal.usdc), stbillText: fmt(s.bal.stbill),
       needTrustline: !trust.open, canAuthorize: !!(trust.open && !trust.authorized && act(1)),
       // markets
       m1Badge: b1.t, m1BadgeBg: b1.bg, m1BadgeCol: b1.c, m1Locked: !act(1), m1Principal: fmt(s.v1.principal),
       m1DepositDisabled: s.actionBusy || !act(1),
-      m2Badge: b2.t, m2BadgeBg: b2.bg, m2BadgeCol: b2.c, m2Locked: !act(1), m2Principal: fmt(s.v2.principal), m2Yield: fmt(s.v2.accruedYield, 4),
+      m2Badge: b2.t, m2BadgeBg: b2.bg, m2BadgeCol: b2.c, m2Locked: !act(1), m2Principal: fmt(s.v2.principal), m2Yield: fmt(s.v2.accruedYield, 6),
       m2DepositDisabled: s.actionBusy || !act(1), apyText: apy,
       m3Badge: b3.t, m3BadgeBg: b3.bg, m3BadgeCol: b3.c, m3Locked: !act(2), m3Disabled: s.actionBusy || !act(2),
       skuRows, hasOrder: !!lo, orderId: lo ? lo.order_id : '', orderText: lo ? (lo.quantity + ' x ' + lo.label + ' for ' + fmt(lo.total, 0) + ' USDC') : '',
