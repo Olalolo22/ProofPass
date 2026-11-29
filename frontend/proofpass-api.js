@@ -383,7 +383,7 @@ const addr = (S, a) => new S.Address(a).toScVal();
 const u32 = (S, n) => S.nativeToScVal(n, { type: 'u32' });
 const i128 = (S, n) => S.nativeToScVal(n, { type: 'i128' });
 
-function bytesScVal(S, hex) { return S.xdr.ScVal.scvBytes(Buffer.from(hexToBytes(hex))); }
+function bytesScVal(S, hex) { return S.nativeToScVal(hexToBytes(hex), { type: 'bytes' }); }
 
 // Struct -> ScMap with alphabetically sorted symbol keys (Soroban requirement).
 function structScVal(S, fields) {
