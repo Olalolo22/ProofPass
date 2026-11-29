@@ -493,12 +493,17 @@ class Component extends DCLogic {
   };
 
   // ---------------- proof ----------------
+  _freshIfDone() {
+    const done = this.state.status === 'verified' || this.state.status === 'error';
+    if (done) this._orb = 'idle';
+    return done ? { status: 'idle', busy: false, txHash: null, explorerUrl: null, errorMsg: null, errorHint: '' } : {};
+  }
   _parse = async (input) => {
     const api = this._api();
     if (!api) return;
     try {
       const proof = await api.proof.parse(input);
-      this.setState({ proof, policy: proof.policyId === 2 ? 2 : 1, notice: null });
+      this.setState({ proof, policy: proof.policyId === 2 ? 2 : 1, notice: null, ...this._freshIfDone() });
     } catch (e) {
       this.setState({ notice: { kind: 'err', text: 'Could not read proof.json: ' + this._msg(e) } });
     }
@@ -513,7 +518,7 @@ class Component extends DCLogic {
     if (f) this._parse(f);
   };
   loadSample = () => { const api = this._api(); if (api) this._parse(api.sampleProof(this.state.policy)); };
-  clearProof = () => this.setState({ proof: null });
+  clearProof = () => this.setState({ proof: null, ...this._freshIfDone() });
 
   _scrollTo(el) {
     if (!el) return;
@@ -531,16 +536,14 @@ class Component extends DCLogic {
   _getPass(policy) {
     const s = this.state;
     if (!s.wallet) { this._scrollTo(this.step1); return; }
-    const fresh = s.status === 'verified' || s.status === 'error';
-    this._orb = fresh ? 'idle' : this._orb;
-    this.setState({ policy, proof: null, ...(fresh ? { status: 'idle', busy: false, txHash: null, explorerUrl: null, errorMsg: null, errorHint: '' } : {}) });
+    this.setState({ policy, proof: null, ...this._freshIfDone() });
     setTimeout(() => this._scrollTo(this.step2), 60);
   }
   getPass1 = () => this._getPass(1);
   getPass2 = () => this._getPass(2);
   goMarkets = () => { const el = document.getElementById('markets'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  pickPolicy1 = () => this.setState({ policy: 1, proof: null });
-  pickPolicy2 = () => this.setState({ policy: 2, proof: null });
+  pickPolicy1 = () => this.setState({ policy: 1, proof: null, ...this._freshIfDone() });
+  pickPolicy2 = () => this.setState({ policy: 2, proof: null, ...this._freshIfDone() });
 
   // ---------------- verify ----------------
   submit = async () => {
