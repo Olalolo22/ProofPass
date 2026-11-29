@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · ProofPass Docs</title>
+<meta name="description" content="Short answers to the questions people ask most.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/faq/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="FAQ · ProofPass Docs">
+<meta property="og:description" content="Short answers to the questions people ask most.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/faq/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/" aria-current="page">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Reference</p><h1>FAQ</h1>
+<div class="prose">
+<h2 id="does-proofpass-see-my-document">Does ProofPass see my document?<a class="a" href="#does-proofpass-see-my-document" aria-label="Link to this section">#</a></h2>
+<p>No. The proof is made on your machine. The app, the contract and the markets only receive the proof and its public values.</p>
+
+<h2 id="is-it-private-if-my-wallet-address-is-public">Is it private if my wallet address is public?<a class="a" href="#is-it-private-if-my-wallet-address-is-public" aria-label="Link to this section">#</a></h2>
+<p>The document is private. The fact that your wallet holds a Pass for a policy is public. Use a wallet that is not linked to your identity if that matters to you.</p>
+
+<h2 id="why-does-proving-take-about-12-minutes">Why does proving take about 12 minutes?<a class="a" href="#why-does-proving-take-about-12-minutes" aria-label="Link to this section">#</a></h2>
+<p>The prover checks a full RSA signature and certificate chain inside a zero-knowledge machine, then compresses the result into a small proof. A GPU is faster. You only do it once per document.</p>
+
+<h2 id="can-i-use-the-same-document-twice">Can I use the same document twice?<a class="a" href="#can-i-use-the-same-document-twice" aria-label="Link to this section">#</a></h2>
+<p>No. Each document has a one-time fingerprint that the gate remembers.</p>
+
+<h2 id="how-long-does-a-pass-last">How long does a Pass last?<a class="a" href="#how-long-does-a-pass-last" aria-label="Link to this section">#</a></h2>
+<p>The validity period counted from the date the document was signed. The deploy script sets 365 days for both policies. An older document gives a shorter Pass.</p>
+
+<h2 id="what-if-the-issuer-loses-their-licence-or-i-stop-qualifying">What if the issuer loses their licence or I stop qualifying?<a class="a" href="#what-if-the-issuer-loses-their-licence-or-i-stop-qualifying" aria-label="Link to this section">#</a></h2>
+<p>The admin can revoke a Pass and markets stop accepting it at once. There is no automatic check against the issuer, so someone has to notice and act.</p>
+
+<h2 id="is-this-real-money">Is this real money?<a class="a" href="#is-this-real-money" aria-label="Link to this section">#</a></h2>
+<p>No. Everything is on Stellar Testnet with test assets.</p>
+
+<h2 id="who-can-approve-new-issuers-or-policies">Who can approve new issuers or policies?<a class="a" href="#who-can-approve-new-issuers-or-policies" aria-label="Link to this section">#</a></h2>
+<p>Only the gate's admin. Adding a new type of document also needs a new version of the program. See <a href="/docs/passes/#adding-a-new-pass">Adding a new Pass</a>.</p>
+
+<h2 id="can-i-use-proofpass-for-something-other-than-investors">Can I use ProofPass for something other than investors?<a class="a" href="#can-i-use-proofpass-for-something-other-than-investors" aria-label="Link to this section">#</a></h2>
+<p>Yes, that is what policies are for. Policy 2 (pharmacist) shows a second use. Any signed document with a standard sentence could become a policy.</p>
+
+<h2 id="where-is-the-code">Where is the code?<a class="a" href="#where-is-the-code" aria-label="Link to this section">#</a></h2>
+<p><a href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">github.com/Olalolo22/ProofPass</a>. The whitepaper is in the repository root.</p>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/reference/security/"><span>Previous</span>Security and limits</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/faq.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#does-proofpass-see-my-document">Does ProofPass see my document?</a><a class="h2" href="#is-it-private-if-my-wallet-address-is-public">Is it private if my wallet address is public?</a><a class="h2" href="#why-does-proving-take-about-12-minutes">Why does proving take about 12 minutes?</a><a class="h2" href="#can-i-use-the-same-document-twice">Can I use the same document twice?</a><a class="h2" href="#how-long-does-a-pass-last">How long does a Pass last?</a><a class="h2" href="#what-if-the-issuer-loses-their-licence-or-i-stop-qualifying">What if the issuer loses their licence or I stop qualifying?</a><a class="h2" href="#is-this-real-money">Is this real money?</a><a class="h2" href="#who-can-approve-new-issuers-or-policies">Who can approve new issuers or policies?</a><a class="h2" href="#can-i-use-proofpass-for-something-other-than-investors">Can I use ProofPass for something other than investors?</a><a class="h2" href="#where-is-the-code">Where is the code?</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

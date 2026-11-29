@@ -1,0 +1,46 @@
+<p class="lead">Build the program once, then generate a proof for each document you want to use.</p>
+
+<h2>Prerequisites</h2>
+<ul>
+<li>Rust and Cargo (stable).</li>
+<li>The SP1 version 6 toolchain.</li>
+<li>Docker, for the Groth16 step on CPU. A GPU with CUDA drivers can skip Docker.</li>
+<li>The repository, cloned from <a href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>.</li>
+</ul>
+<pre><code>curl -L https://sp1up.succinct.xyz | bash
+source ~/.bashrc
+sp1up
+cargo prove --version</code></pre>
+
+<h2>1. Build the program</h2>
+<pre><code>cd sp1-zk-accredited-investor/program
+cargo prove build
+cd ../script</code></pre>
+
+<h2>2. Check it runs (seconds)</h2>
+<p>A dry run executes the program without making a proof. It confirms the document passes and shows the cycle count.</p>
+<pre><code>cargo run --release --bin prove --features sp1 -- \
+  --execute-only \
+  --pdf attestation.pdf \
+  --policy-id 1 \
+  --wallet G...</code></pre>
+
+<h2>3. Make the proof</h2>
+<p><strong>CPU</strong> (needs Docker running; about 12 to 13 minutes per proof on 8 cores in our test):</p>
+<pre><code>cargo run --release --bin prove --features sp1 -- \
+  --pdf attestation.pdf --policy-id 1 \
+  --wallet G... --out proof_investor.json</code></pre>
+<p><strong>GPU:</strong></p>
+<pre><code>SP1_PROVER=cuda cargo run --release --bin prove --features cuda -- \
+  --pdf attestation.pdf --policy-id 1 \
+  --wallet G... --out proof_investor.json</code></pre>
+<p>For Pass #2 use <code>--policy-id 2</code> and a pharmacist document. The repository includes mock documents in <code>sp1-zk-accredited-investor/script/</code>.</p>
+<p>Each document can be used once. Keep spare documents if you plan to record a demo.</p>
+
+<h2 id="program-key">The program key</h2>
+<p>The prover prints a <code>program_vkey_hash</code>. It identifies the exact program you built. The gate only accepts proofs from the program whose key it holds.</p>
+<p>If your key differs from the one set on the gate, proofs fail as invalid. The gate admin updates it with <code>update_program_vkey</code>. The key changes whenever the program, its trusted certificates or the build toolchain changes.</p>
+<div class="callout"><p><strong>Example.</strong> Building the repository at commit <code>4063566</code> with SP1 6.3.1 on CPU gave <code>0x00ab001bab34c8d8f24efa0a05d6d633db29310ef8a6888cc24123ceb5c72a66</code>. The older placeholder in the repository's status file is different. Check the gate's key before relying on either.</p></div>
+
+<h2>Keep proofs out of git</h2>
+<p>Proof files are single-use and tied to a wallet. Do not commit them.</p>

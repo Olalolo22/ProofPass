@@ -1,0 +1,48 @@
+<p class="lead">ProofPass ships two Passes. They share one gate and one program but never unlock each other's markets.</p>
+
+<h2>Pass #1: Accredited Investor</h2>
+<p><strong>Policy ID:</strong> <code>1</code></p>
+<h3>What it accepts</h3>
+<p>A PDF with a valid digital signature. On Testnet, the gate trusts DocuSign's signing certificate (<code>CN=DocuSign, Inc.</code>), which chains to the DigiCert Trusted Root G4 certificate authority. Anyone with a real DocuSign-signed document can try it.</p>
+<h3>What it proves</h3>
+<ul>
+<li>The signature on the PDF is valid over the whole file.</li>
+<li>The signer's certificate chains to the trusted root and was valid when it signed.</li>
+<li>The document contains the affirmative sentence: <em>"I confirm that the investor has an individual net worth in excess of $1,000,000, excluding the value of their primary residence."</em> A negative statement such as "does not have a net worth exceeding..." is rejected.</li>
+<li>The document has not already been used (nullifier) and its signing date is not in the future.</li>
+<li>The proof is bound to the wallet you named when you generated it.</li>
+</ul>
+<h3>What it unlocks</h3>
+<ul>
+<li>Market 1: sTBILL Treasury Vault</li>
+<li>Market 2: Cross-Border Yield Vault</li>
+</ul>
+<p>One Pass opens both. You do not prove again.</p>
+
+<h2>Pass #2: Licensed Pharmacist</h2>
+<p><strong>Policy ID:</strong> <code>2</code></p>
+<div class="callout warn"><p><strong>Testnet mock.</strong> Policy 2 uses a clearly labelled mock pharmacy board certificate authority made for the demo. It is not a real licensing body and is not for production.</p></div>
+<h3>What it accepts</h3>
+<p>A PDF signed under the Testnet mock Pharmacy Board CA. In production, each policy would list real issuers, such as a national pharmacy board.</p>
+<h3>What it proves</h3>
+<ul>
+<li>The same signature, certificate chain, date and single-use checks as Pass #1.</li>
+<li>The document contains: <em>"certifies that the bearer is a licensed pharmacist currently registered and in good standing."</em></li>
+</ul>
+<h3>What it unlocks</h3>
+<ul><li>Market 3: Regulated Medical Supply Checkout</li></ul>
+<p>Pass #1 does not open Market 3, and Pass #2 does not open Markets 1 and 2. The gate keeps each policy separate.</p>
+
+<h2>Side by side</h2>
+<div class="tbl"><table>
+<tr><th></th><th>Pass #1</th><th>Pass #2</th></tr>
+<tr><td>Policy ID</td><td>1</td><td>2</td></tr>
+<tr><td>Subject</td><td>Accredited investor (SEC Rule 501(a) net worth)</td><td>Licensed pharmacist</td></tr>
+<tr><td>Issuer on Testnet</td><td>DocuSign (real)</td><td>Mock Pharmacy Board (labelled mock)</td></tr>
+<tr><td>Valid for</td><td>365 days from signing</td><td>365 days from signing</td></tr>
+<tr><td>Markets</td><td>1 and 2</td><td>3</td></tr>
+</table></div>
+<p>The validity period is set per policy by the gate's admin. 365 days is what the deploy script sets.</p>
+
+<h2>Adding a new Pass</h2>
+<p>A new Pass is a new policy. The admin turns it on with <code>set_policy</code> and lists approved issuers with <code>set_approved_issuer</code>. The required sentence and trusted root live in the zero-knowledge program, so a new document type means a new program version and a new program key. See the <a href="/docs/reference/contract/">contract API</a>.</p>

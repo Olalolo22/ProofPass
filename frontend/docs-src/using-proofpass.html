@@ -1,0 +1,42 @@
+<p class="lead">From a signed document to a working Pass on Stellar Testnet.</p>
+<div class="callout"><p><strong>Want to see it first?</strong> Open the app and press <strong>Demo Mode</strong>. It walks through every step with a simulated chain and needs no wallet or proof.</p></div>
+
+<h2>Before you start</h2>
+<ul>
+<li>A signed document that fits a policy. See <a href="/docs/passes/">The two Passes</a>.</li>
+<li>The <a href="https://www.freighter.app/" target="_blank" rel="noopener">Freighter</a> browser wallet, set to Testnet and funded with test XLM from the Stellar Testnet friendbot.</li>
+<li>The prover, built on your machine. See <a href="/docs/build/generate-a-proof/">Generate a proof</a>.</li>
+</ul>
+
+<h2>1. Generate your proof</h2>
+<p>Run the prover with your document, the policy ID and <em>your own Freighter address</em>. The proof is tied to that address, so a proof made for another wallet will be rejected.</p>
+<pre><code>cargo run --release --bin prove --features sp1 -- \
+  --pdf attestation.pdf \
+  --policy-id 1 \
+  --wallet G... \
+  --out proof_investor.json</code></pre>
+<p>On an 8-core CPU this took about 12 to 13 minutes in our test. A GPU is faster. Your document is read locally and is not uploaded anywhere.</p>
+
+<h2>2. Connect your wallet</h2>
+<p>Open the app and choose <strong>Connect Freighter</strong>.</p>
+
+<h2>3. Choose a Pass and load the proof</h2>
+<p>Pick Pass #1 or Pass #2, then load your <code>proof.json</code> file. The app shows the public output so you can see exactly what goes on-chain before you sign.</p>
+
+<h2>4. Submit to the network</h2>
+<p>Press submit and approve the transaction in Freighter. The contract checks the proof and records your Pass. The app shows the transaction link on the explorer.</p>
+
+<h2>5. Use a market</h2>
+<p>With a Pass, the matching markets unlock. For the sTBILL vault you also need a trustline for the asset. The app has buttons to open and authorize it. Pass #1 opens Markets 1 and 2. Pass #2 opens Market 3.</p>
+
+<h2>If something fails</h2>
+<div class="tbl"><table>
+<tr><th>Message means</th><th>What to do</th></tr>
+<tr><td>Wallet mismatch</td><td>The proof was made for a different address. Generate it again with the address you are connected with.</td></tr>
+<tr><td>Nullifier already used</td><td>This document already has a Pass somewhere. Use a different document.</td></tr>
+<tr><td>Document expired</td><td>The signing date plus the policy's validity period is in the past. Get a newer signed document.</td></tr>
+<tr><td>Issuer not approved</td><td>The signer is not on the policy's approved issuer list.</td></tr>
+<tr><td>Invalid proof</td><td>The proof does not verify, or it was made by a different version of the program than the gate expects. See <a href="/docs/build/generate-a-proof/#program-key">program key</a>.</td></tr>
+<tr><td>Credential revoked</td><td>The admin revoked this wallet's Pass for the policy.</td></tr>
+</table></div>
+<p>The full list is on the <a href="/docs/reference/contract/#errors">contract API</a> page.</p>

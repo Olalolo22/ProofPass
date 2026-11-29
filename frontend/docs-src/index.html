@@ -1,0 +1,37 @@
+<h1>Prove you qualify. Keep the document.</h1>
+<p class="lead">ProofPass lets someone show a regulated market that their signed document says what it needs to say, without handing the document over. The market sees a small proof and an expiry date. Nothing else.</p>
+<div class="cta-row"><a class="btn primary" href="/docs/using-proofpass/">Get a Pass</a><a class="btn" href="/docs/build/gate-your-contract/">Gate your contract</a></div>
+
+<h2>What do you want to do?</h2>
+<div class="cards">
+<a class="card" href="/docs/what-is-proofpass/"><b>Learn</b><span>What ProofPass is, the two Passes, and exactly what stays private.</span></a>
+<a class="card" href="/docs/using-proofpass/"><b>Use</b><span>Generate a proof, connect your wallet and unlock a gated market.</span></a>
+<a class="card" href="/docs/build/gate-your-contract/"><b>Build</b><span>Check for a Pass inside your own Soroban contract.</span></a>
+<a class="card" href="/docs/reference/network/"><b>Reference</b><span>Contract addresses, the gate API, error codes and known limits.</span></a>
+</div>
+
+<h2>How one Pass is issued</h2>
+<ol class="steps">
+<li><div><b>You hold a signed document.</b><span>For example a CPA letter signed through DocuSign. It stays on your machine.</span></div></li>
+<li><div><b>You generate a proof locally.</b><span>A zero-knowledge program checks the signature, the certificate chain, the date and the required sentence.</span></div></li>
+<li><div><b>You submit the proof from your wallet.</b><span>The proof is about 256 bytes. The Stellar network checks it on-chain.</span></div></li>
+<li><div><b>The gate records a Pass.</b><span>For your wallet and one policy, it stores an expiry date and a revoked flag. No document, no name.</span></div></li>
+<li><div><b>Markets check the Pass live.</b><span>Every gated action asks the gate whether your wallet still holds an active Pass.</span></div></li>
+</ol>
+
+<h2>Network details</h2>
+<div class="tbl"><table>
+<tr><th>Network</th><td>Stellar Testnet</td></tr>
+<tr><th>RPC</th><td><code>https://soroban-testnet.stellar.org</code></td></tr>
+<tr><th>Explorer</th><td><a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener">stellar.expert/explorer/testnet</a></td></tr>
+<tr><th>Gate contract</th><td><a href="https://stellar.expert/explorer/testnet/contract/CA2EX2NHHNZYLHCRYL5N7LLDMCPJGB2ERJ3XFTGVJNTACLLQ2GBXLSRS" target="_blank" rel="noopener"><code>CA2EX2NHHNZYLHCRYL5N7LLDMCPJGB2ERJ3XFTGVJNTACLLQ2GBXLSRS</code></a></td></tr>
+</table></div>
+<p>All markets, assets and the full list are on <a href="/docs/reference/network/">Network and contracts</a>.</p>
+
+<h2>Quick start for developers</h2>
+<p>Ask the gate whether a wallet holds an active Pass for a policy. This is the only call your contract needs.</p>
+<pre><code>let gate = ProofPassGateClient::new(&amp;env, &amp;gate_contract);
+if !gate.is_authorized(&amp;user, &amp;POLICY_ID) {
+    panic_with_error!(&amp;env, MyError::NoPass);
+}</code></pre>
+<p><a href="/docs/build/gate-your-contract/">Read the full guide</a>.</p>

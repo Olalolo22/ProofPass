@@ -1,0 +1,23 @@
+# ProofPass
+
+> ProofPass lets someone prove to a regulated market that their signed document says what it needs to say, without handing the document over. Zero-knowledge proofs on Stellar (Soroban). Testnet only.
+
+## Docs
+
+- [Documentation](https://proof-pass-roan.vercel.app/docs/): Prove you qualify, keep the document. Documentation for ProofPass, a zero-knowledge compliance layer on Stellar.
+- [What is ProofPass](https://proof-pass-roan.vercel.app/docs/what-is-proofpass/): What ProofPass does, who it is for, and what stays private, explained with one worked example.
+- [Concepts](https://proof-pass-roan.vercel.app/docs/concepts/): A plain-English glossary: Pass, policy, issuer, proof, nullifier, gate and more.
+- [The two Passes](https://proof-pass-roan.vercel.app/docs/passes/): The Accredited Investor Pass and the Licensed Pharmacist Pass: what each accepts, proves and unlocks.
+- [Trust model](https://proof-pass-roan.vercel.app/docs/trust-model/): Who and what you have to trust, what a proof guarantees, and what it cannot.
+- [Get a Pass](https://proof-pass-roan.vercel.app/docs/using-proofpass/): Step by step: generate a proof, connect Freighter, submit it, and use a gated market.
+- [Gate your contract](https://proof-pass-roan.vercel.app/docs/build/gate-your-contract/): Add a ProofPass check to your own Soroban contract with one cross-contract call.
+- [Proof format](https://proof-pass-roan.vercel.app/docs/build/proof-format/): The proof JSON, the 108-byte public output, and how the contract checks them.
+- [Generate a proof](https://proof-pass-roan.vercel.app/docs/build/generate-a-proof/): Build the SP1 program and generate Groth16 proofs on CPU or GPU.
+- [Network and contracts](https://proof-pass-roan.vercel.app/docs/reference/network/): Stellar Testnet details and every deployed ProofPass contract address.
+- [Gate contract API](https://proof-pass-roan.vercel.app/docs/reference/contract/): Every function, event and error code of the ZkInvestorGate contract.
+- [Security and limits](https://proof-pass-roan.vercel.app/docs/reference/security/): Current status, known limits, and how to report a problem.
+- [FAQ](https://proof-pass-roan.vercel.app/docs/faq/): Short answers to the questions people ask most.
+
+## Source
+
+- [GitHub repository](https://github.com/Olalolo22/ProofPass)

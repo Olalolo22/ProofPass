@@ -1,0 +1,49 @@
+<p class="lead">What a proof file contains and what the contract checks.</p>
+
+<h2>The proof file</h2>
+<p>The prover writes a JSON file with these fields:</p>
+<div class="tbl"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>pi_a</code>, <code>pi_b</code>, <code>pi_c</code></td><td>The three Groth16 proof points on the BN254 curve (about 256 bytes in total: 64 for each of A and C, 128 for B).</td></tr>
+<tr><td><code>program_vkey_hash</code></td><td>The key of the program that made the proof.</td></tr>
+<tr><td><code>raw_sp1_proof_hex</code></td><td>The full SP1 proof in its original encoding.</td></tr>
+<tr><td><code>public_inputs</code></td><td>The five public values, below.</td></tr>
+</table></div>
+<pre><code>"public_inputs": {
+  "wallet_hash": "0x...",
+  "policy_id": 1,
+  "issuer_hash": "0x...",
+  "nullifier": "0x...",
+  "doc_timestamp": 1794333989
+}</code></pre>
+
+<h2>The 108-byte public output</h2>
+<p>The program commits to these bytes. The gate rebuilds them from the transaction's arguments and checks the proof against them.</p>
+<div class="tbl"><table>
+<tr><th>Bytes</th><th>Field</th><th>How it is made</th></tr>
+<tr><td>0 to 32</td><td><code>wallet_hash</code></td><td>SHA-256 of the wallet address in Stellar's binary form</td></tr>
+<tr><td>32 to 36</td><td><code>policy_id</code></td><td>Number, little-endian</td></tr>
+<tr><td>36 to 68</td><td><code>issuer_hash</code></td><td>SHA-256 of the signer's certificate</td></tr>
+<tr><td>68 to 100</td><td><code>nullifier</code></td><td>SHA-256 of the document's RSA signature value</td></tr>
+<tr><td>100 to 108</td><td><code>doc_timestamp</code></td><td>Signing time from the signed data, in Unix seconds, little-endian</td></tr>
+</table></div>
+<p>The nullifier comes from the signature value, which is fixed once a document is signed. A signature cannot be altered to produce a different nullifier for the same document.</p>
+
+<h2>What the gate checks on submit</h2>
+<p><code>verify_and_authorize</code> runs these checks in order. The first failure stops the transaction.</p>
+<ol>
+<li>The submitting wallet signed the transaction.</li>
+<li>The wallet hash in the proof matches the submitting wallet.</li>
+<li>The wallet's Pass for this policy is not revoked.</li>
+<li>The policy exists and is active.</li>
+<li>The issuer is on the policy's approved list.</li>
+<li>If an asset was named, it is registered to this policy.</li>
+<li>The nullifier has not been used.</li>
+<li>The signing date is not more than 5 minutes in the future, and the Pass has not already expired.</li>
+<li>The Groth16 proof verifies on the BN254 curve.</li>
+</ol>
+<p>On success it stores the nullifier and the Pass, optionally authorizes the trustline, and emits a <code>CredentialVerified</code> event.</p>
+
+<h2>How the proof is verified</h2>
+<p>SP1 version 6 proofs use five public signals: the program key, a digest of the public output, the exit code, a version root and a nonce. The gate builds them from your public values and runs the pairing check using Stellar's native BN254 functions. Raw STARK proofs are too large for Soroban, which is why the prover wraps them in Groth16.</p>
+<div class="callout"><p>The gate also accepts the older SP1 version 5 layout with two public signals. New deployments should use version 6.</p></div>

@@ -1,0 +1,41 @@
+<p class="lead">ProofPass lets a person prove that a signed document says what a regulated market needs it to say, without sending that document to the market.</p>
+
+<h2>The problem</h2>
+<p>Regulated markets need to know who qualifies. Today that usually means sending a passport, a licence or an accountant's letter to every platform. Each platform keeps a copy. Every copy is a leak waiting to happen, and every new platform starts the process again.</p>
+<p>Many on-chain "compliance" tools only move the problem. They ask you to tick a box and wrap the box in cryptography. Nobody trusted vouched for the claim.</p>
+
+<h2>The idea</h2>
+<p>ProofPass checks the real document, on your own machine, inside a zero-knowledge program. The program confirms the document was signed by an approved issuer, is still within its date window, and contains the required sentence. It then produces a small proof.</p>
+<p>The Stellar network verifies the proof and records a <strong>Pass</strong>: for your wallet and one policy, an expiry date and a revoked flag. That is all the chain keeps. Markets ask the gate whether your wallet holds a Pass. They never see the document.</p>
+
+<h2>A worked example</h2>
+<p>Ada wants to deposit into a tokenized treasury-bill vault that is open only to accredited investors.</p>
+<ol>
+<li>Her CPA signs a letter through DocuSign. The letter says she has a net worth above $1,000,000, excluding her primary residence.</li>
+<li>Ada runs the ProofPass prover on her laptop with her Stellar wallet address and the letter. This takes about 12 minutes on an 8-core CPU, or less with a GPU.</li>
+<li>She opens the app, connects Freighter and submits the proof.</li>
+<li>The gate verifies the proof and issues Ada a Pass #1. It is valid for 365 days from the date the letter was signed.</li>
+<li>The vault asks the gate whether Ada holds Pass #1 each time she acts. It does, so she can deposit.</li>
+</ol>
+<p>The vault never saw the letter. It does not know who Ada's accountant is.</p>
+
+<h2>What stays private and what is public</h2>
+<div class="tbl"><table>
+<tr><th>Item</th><th>Who can see it</th></tr>
+<tr><td>The document and everything in it</td><td>Only you. It never leaves your machine.</td></tr>
+<tr><td>Your wallet address</td><td>Everyone. It is a normal Stellar transaction.</td></tr>
+<tr><td>Which policy you proved (for example "accredited investor")</td><td>Everyone.</td></tr>
+<tr><td>A fingerprint of the issuer's certificate, a one-time document fingerprint (the nullifier) and the document's signing date</td><td>Visible in the transaction you submit. The contract does not keep the issuer fingerprint or signing date afterwards.</td></tr>
+<tr><td>Pass expiry and revoked flag</td><td>Everyone, through the contract.</td></tr>
+</table></div>
+<div class="callout"><p><strong>Be precise about "private".</strong> ProofPass hides the document. It does not hide that your wallet holds a Pass. See the <a href="/docs/trust-model/">trust model</a> for details.</p></div>
+
+<h2>Why this is different from a checkbox</h2>
+<p>The proof covers a real signed document, checked back to a trusted certificate authority. The question changes from "do you say you qualify?" to "can you show that a trusted party already vouched for this?", and the cryptography answers it.</p>
+
+<h2>Next</h2>
+<ul>
+<li><a href="/docs/passes/">The two Passes</a>: what each accepts and unlocks.</li>
+<li><a href="/docs/using-proofpass/">Get a Pass</a>: do it yourself on Testnet.</li>
+<li><a href="/docs/trust-model/">Trust model</a>: what you are trusting.</li>
+</ul>

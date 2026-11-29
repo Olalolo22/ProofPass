@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate your contract · ProofPass Docs</title>
+<meta name="description" content="Add a ProofPass check to your own Soroban contract with one cross-contract call.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/build/gate-your-contract/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="Gate your contract · ProofPass Docs">
+<meta property="og:description" content="Add a ProofPass check to your own Soroban contract with one cross-contract call.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/build/gate-your-contract/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/" aria-current="page">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Build</p><h1>Gate your contract</h1>
+<div class="prose">
+<p class="lead">To gate a contract on a Pass you make one cross-contract call to the gate.</p>
+
+<h2 id="the-check">The check<a class="a" href="#the-check" aria-label="Link to this section">#</a></h2>
+<p>Declare the one gate function you need, then call it at the start of every action you want to restrict.</p>
+<pre><code>use soroban_sdk::{contractclient, panic_with_error, Address, Env};
+
+#[contractclient(name = "ProofPassGateClient")]
+pub trait ProofPassGateInterface {
+    fn is_authorized(env: Env, investor: Address, policy_id: u32) -> bool;
+}
+
+fn require_pass(env: &amp;Env, gate: &amp;Address, user: &amp;Address, policy_id: u32) {
+    let gate = ProofPassGateClient::new(env, gate);
+    if !gate.is_authorized(user, &amp;policy_id) {
+        panic_with_error!(env, MyError::NoPass);
+    }
+}</code></pre>
+<p><code>is_authorized</code> returns true only when the wallet holds a Pass for that policy that has not expired and has not been revoked.</p>
+
+<h2 id="rules-that-matter">Rules that matter<a class="a" href="#rules-that-matter" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Check on every gated action.</strong> Do not rely on a one-time check or a cached trustline. Expiry and revocation take effect at once only if you ask each time.</li>
+<li><strong>Call <code>user.require_auth()</code> too.</strong> The gate answers for any address. Your contract must make sure the caller owns it.</li>
+<li><strong>Fix the gate address and policy at deploy.</strong> The reference markets set both in the constructor so they cannot be swapped later.</li>
+<li><strong>Let people leave safely.</strong> The reference vault lets a depositor withdraw their own principal even after their Pass expires, so a lapsed Pass never traps funds. Gate entry and rewards, not exit.</li>
+</ul>
+
+<h2 id="gating-a-stellar-asset">Gating a Stellar asset<a class="a" href="#gating-a-stellar-asset" aria-label="Link to this section">#</a></h2>
+<p>For an asset that needs authorization to hold, make it <code>AUTH_REQUIRED</code> and <code>AUTH_REVOCABLE</code> and make the gate its administrator. The gate's admin registers the asset against a policy with <code>set_policy_asset</code>. After that:</p>
+<ul>
+<li><code>verify_and_authorize</code> can authorize the wallet's trustline when it accepts a proof.</li>
+<li><code>authorize_asset</code> lets a wallet that already holds a Pass open another asset registered to the same policy, with no new proof.</li>
+<li><code>revoke_credential</code> removes authorization from every asset registered to the policy.</li>
+<li><code>sync_authorization</code> removes authorization after expiry. Anyone can call it.</li>
+</ul>
+
+<h2 id="reference-implementations">Reference implementations<a class="a" href="#reference-implementations" aria-label="Link to this section">#</a></h2>
+<p>The <code>soroban-gated-markets</code> folder in the repository has two working contracts with real cross-contract tests:</p>
+<ul>
+<li><code>rwa-vault</code>: a deposit and yield vault gated on policy 1 (Markets 1 and 2).</li>
+<li><code>medical-checkout</code>: a checkout gated on policy 2 (Market 3).</li>
+</ul>
+<p>See <a href="/docs/reference/network/">Network and contracts</a> for the deployed addresses and <a href="/docs/reference/contract/">Gate contract API</a> for every function.</p>
+
+<h2 id="running-your-own-gate">Running your own gate<a class="a" href="#running-your-own-gate" aria-label="Link to this section">#</a></h2>
+<p>You can deploy your own gate with your own policies and approved issuers. The repository's <code>scripts/deploy-testnet.sh</code> deploys the gate, sets two policies and issuer lists, and registers assets. Use it as a template.</p>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/using-proofpass/"><span>Previous</span>Get a Pass</a><a class="next" href="/docs/build/proof-format/"><span>Next</span>Proof format</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/build-gate-your-contract.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#the-check">The check</a><a class="h2" href="#rules-that-matter">Rules that matter</a><a class="h2" href="#gating-a-stellar-asset">Gating a Stellar asset</a><a class="h2" href="#reference-implementations">Reference implementations</a><a class="h2" href="#running-your-own-gate">Running your own gate</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

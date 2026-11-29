@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://proof-pass-roan.vercel.app/sitemap.xml

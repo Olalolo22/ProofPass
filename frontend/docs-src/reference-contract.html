@@ -1,0 +1,65 @@
+<p class="lead">The public API of the <code>ZkInvestorGate</code> contract (version 2).</p>
+
+<h2>Reading</h2>
+<div class="tbl"><table>
+<tr><th>Function</th><th>Returns</th></tr>
+<tr><td><code>is_authorized(investor, policy_id)</code></td><td>True if the wallet has a Pass for the policy that is not expired and not revoked. Use this in markets.</td></tr>
+<tr><td><code>get_credential(investor, policy_id)</code></td><td>The Pass: <code>expires_at</code> and <code>revoked</code>, or nothing.</td></tr>
+<tr><td><code>is_revoked(investor, policy_id)</code></td><td>Whether the Pass is revoked.</td></tr>
+<tr><td><code>get_policy(policy_id)</code></td><td><code>active</code> and <code>validity_secs</code>.</td></tr>
+<tr><td><code>is_issuer_approved(policy_id, issuer_hash)</code></td><td>Whether the issuer is on the policy's list.</td></tr>
+<tr><td><code>get_policy_assets(policy_id)</code></td><td>The assets registered to the policy.</td></tr>
+<tr><td><code>is_nullifier_used(nullifier)</code></td><td>Whether a document fingerprint has been used.</td></tr>
+<tr><td><code>compute_wallet_hash(investor)</code></td><td>The wallet hash a proof must contain for this address.</td></tr>
+<tr><td><code>admin()</code></td><td>The admin address.</td></tr>
+</table></div>
+
+<h2>Wallet actions</h2>
+<div class="tbl"><table>
+<tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>verify_and_authorize(proof, public_inputs, investor, rwa_asset_contract)</code></td><td>Checks a proof and issues a Pass. If an asset is given, authorizes the trustline. The wallet must sign.</td></tr>
+<tr><td><code>authorize_asset(investor, policy_id, asset)</code></td><td>Authorizes another asset registered to the policy for a wallet that already holds a Pass. The wallet must sign.</td></tr>
+<tr><td><code>sync_authorization(investor, policy_id)</code></td><td>Switches off authorization on the policy's assets if the Pass is expired or revoked. Anyone can call it. Returns how many assets changed.</td></tr>
+</table></div>
+
+<h2>Admin actions</h2>
+<div class="tbl"><table>
+<tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>set_policy(policy_id, active, validity_secs)</code></td><td>Creates or updates a policy. Validity is counted from the document's signing date.</td></tr>
+<tr><td><code>set_approved_issuer(policy_id, issuer_hash, approved)</code></td><td>Adds or removes an issuer for a policy.</td></tr>
+<tr><td><code>set_policy_asset(policy_id, asset, enabled)</code></td><td>Registers an asset to a policy. An asset can belong to only one policy.</td></tr>
+<tr><td><code>update_program_vkey(program_vkey_hash)</code></td><td>Changes the accepted program key.</td></tr>
+<tr><td><code>revoke_credential(investor, policy_id)</code></td><td>Revokes a Pass and switches off its assets.</td></tr>
+<tr><td><code>reinstate_credential(investor, policy_id)</code></td><td>Clears a revocation.</td></tr>
+</table></div>
+<p>The admin, the verifying key and the program key are set in the constructor at deploy, so there is no window to take over an uninitialised contract.</p>
+
+<h2>Events</h2>
+<div class="tbl"><table>
+<tr><th>Event</th><th>Fields</th></tr>
+<tr><td><code>CredentialVerified</code></td><td>investor, policy_id, expires_at</td></tr>
+<tr><td><code>CredentialRevoked</code></td><td>investor, policy_id</td></tr>
+<tr><td><code>CredentialReinstated</code></td><td>investor, policy_id</td></tr>
+<tr><td><code>AuthorizationSynced</code></td><td>investor, policy_id, assets_deauthorized</td></tr>
+</table></div>
+
+<h2 id="errors">Errors</h2>
+<div class="tbl"><table>
+<tr><th>Code</th><th>Name</th><th>Meaning</th></tr>
+<tr><td>0</td><td>MalformedVerifyingKey</td><td>The stored verifying key is invalid.</td></tr>
+<tr><td>1</td><td>NullifierAlreadyUsed</td><td>This document was already used.</td></tr>
+<tr><td>2</td><td>DocumentExpired</td><td>Signing date plus validity is in the past.</td></tr>
+<tr><td>3</td><td>InvalidZKProof</td><td>The proof does not verify.</td></tr>
+<tr><td>4</td><td>ContractNotInitialized</td><td>The gate has no keys set.</td></tr>
+<tr><td>5</td><td>CredentialExpired</td><td>The wallet's Pass has expired.</td></tr>
+<tr><td>6</td><td>AlreadyInitialized</td><td>The gate is already set up.</td></tr>
+<tr><td>7</td><td>PolicyNotFound</td><td>Unknown policy ID.</td></tr>
+<tr><td>8</td><td>PolicyInactive</td><td>The policy is switched off.</td></tr>
+<tr><td>9</td><td>IssuerNotApproved</td><td>The signer is not on the policy's list.</td></tr>
+<tr><td>10</td><td>WalletMismatch</td><td>The proof was made for a different wallet.</td></tr>
+<tr><td>11</td><td>InvalidDocumentTimestamp</td><td>The signing date is too far in the future.</td></tr>
+<tr><td>12</td><td>AssetNotRegistered</td><td>The asset is not registered to this policy.</td></tr>
+<tr><td>13</td><td>CredentialRevoked</td><td>The Pass is revoked.</td></tr>
+<tr><td>14</td><td>NotAuthorized</td><td>The caller is not allowed to do this.</td></tr>
+<tr><td>15</td><td>AssetAlreadyAssigned</td><td>The asset belongs to a different policy.</td></tr>
+</table></div>

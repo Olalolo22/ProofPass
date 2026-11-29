@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two Passes · ProofPass Docs</title>
+<meta name="description" content="The Accredited Investor Pass and the Licensed Pharmacist Pass: what each accepts, proves and unlocks.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/passes/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="The two Passes · ProofPass Docs">
+<meta property="og:description" content="The Accredited Investor Pass and the Licensed Pharmacist Pass: what each accepts, proves and unlocks.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/passes/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/" aria-current="page">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Learn</p><h1>The two Passes</h1>
+<div class="prose">
+<p class="lead">ProofPass ships two Passes. They share one gate and one program but never unlock each other's markets.</p>
+
+<h2 id="pass-1-accredited-investor">Pass #1: Accredited Investor<a class="a" href="#pass-1-accredited-investor" aria-label="Link to this section">#</a></h2>
+<p><strong>Policy ID:</strong> <code>1</code></p>
+<h3 id="what-it-accepts">What it accepts<a class="a" href="#what-it-accepts" aria-label="Link to this section">#</a></h3>
+<p>A PDF with a valid digital signature. On Testnet, the gate trusts DocuSign's signing certificate (<code>CN=DocuSign, Inc.</code>), which chains to the DigiCert Trusted Root G4 certificate authority. Anyone with a real DocuSign-signed document can try it.</p>
+<h3 id="what-it-proves">What it proves<a class="a" href="#what-it-proves" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The signature on the PDF is valid over the whole file.</li>
+<li>The signer's certificate chains to the trusted root and was valid when it signed.</li>
+<li>The document contains the affirmative sentence: <em>"I confirm that the investor has an individual net worth in excess of $1,000,000, excluding the value of their primary residence."</em> A negative statement such as "does not have a net worth exceeding..." is rejected.</li>
+<li>The document has not already been used (nullifier) and its signing date is not in the future.</li>
+<li>The proof is bound to the wallet you named when you generated it.</li>
+</ul>
+<h3 id="what-it-unlocks">What it unlocks<a class="a" href="#what-it-unlocks" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Market 1: sTBILL Treasury Vault</li>
+<li>Market 2: Cross-Border Yield Vault</li>
+</ul>
+<p>One Pass opens both. You do not prove again.</p>
+
+<h2 id="pass-2-licensed-pharmacist">Pass #2: Licensed Pharmacist<a class="a" href="#pass-2-licensed-pharmacist" aria-label="Link to this section">#</a></h2>
+<p><strong>Policy ID:</strong> <code>2</code></p>
+<div class="callout warn"><p><strong>Testnet mock.</strong> Policy 2 uses a clearly labelled mock pharmacy board certificate authority made for the demo. It is not a real licensing body and is not for production.</p></div>
+<h3 id="what-it-accepts-2">What it accepts<a class="a" href="#what-it-accepts-2" aria-label="Link to this section">#</a></h3>
+<p>A PDF signed under the Testnet mock Pharmacy Board CA. In production, each policy would list real issuers, such as a national pharmacy board.</p>
+<h3 id="what-it-proves-2">What it proves<a class="a" href="#what-it-proves-2" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The same signature, certificate chain, date and single-use checks as Pass #1.</li>
+<li>The document contains: <em>"certifies that the bearer is a licensed pharmacist currently registered and in good standing."</em></li>
+</ul>
+<h3 id="what-it-unlocks-2">What it unlocks<a class="a" href="#what-it-unlocks-2" aria-label="Link to this section">#</a></h3>
+<ul><li>Market 3: Regulated Medical Supply Checkout</li></ul>
+<p>Pass #1 does not open Market 3, and Pass #2 does not open Markets 1 and 2. The gate keeps each policy separate.</p>
+
+<h2 id="side-by-side">Side by side<a class="a" href="#side-by-side" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th></th><th>Pass #1</th><th>Pass #2</th></tr>
+<tr><td>Policy ID</td><td>1</td><td>2</td></tr>
+<tr><td>Subject</td><td>Accredited investor (SEC Rule 501(a) net worth)</td><td>Licensed pharmacist</td></tr>
+<tr><td>Issuer on Testnet</td><td>DocuSign (real)</td><td>Mock Pharmacy Board (labelled mock)</td></tr>
+<tr><td>Valid for</td><td>365 days from signing</td><td>365 days from signing</td></tr>
+<tr><td>Markets</td><td>1 and 2</td><td>3</td></tr>
+</table></div></div>
+<p>The validity period is set per policy by the gate's admin. 365 days is what the deploy script sets.</p>
+
+<h2 id="adding-a-new-pass">Adding a new Pass<a class="a" href="#adding-a-new-pass" aria-label="Link to this section">#</a></h2>
+<p>A new Pass is a new policy. The admin turns it on with <code>set_policy</code> and lists approved issuers with <code>set_approved_issuer</code>. The required sentence and trusted root live in the zero-knowledge program, so a new document type means a new program version and a new program key. See the <a href="/docs/reference/contract/">contract API</a>.</p>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/concepts/"><span>Previous</span>Concepts</a><a class="next" href="/docs/trust-model/"><span>Next</span>Trust model</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/passes.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#pass-1-accredited-investor">Pass #1: Accredited Investor</a><a class="h3" href="#what-it-accepts">What it accepts</a><a class="h3" href="#what-it-proves">What it proves</a><a class="h3" href="#what-it-unlocks">What it unlocks</a><a class="h2" href="#pass-2-licensed-pharmacist">Pass #2: Licensed Pharmacist</a><a class="h3" href="#what-it-accepts-2">What it accepts</a><a class="h3" href="#what-it-proves-2">What it proves</a><a class="h3" href="#what-it-unlocks-2">What it unlocks</a><a class="h2" href="#side-by-side">Side by side</a><a class="h2" href="#adding-a-new-pass">Adding a new Pass</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

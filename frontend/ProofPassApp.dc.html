@@ -3,6 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Passes · ProofPass</title>
+<meta name="description" content="Load a proof, get a Pass, and open the gated markets it belongs to. ProofPass on Stellar Testnet.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/app">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="Your Passes · ProofPass">
+<meta property="og:description" content="Load a proof, get a Pass, and open the gated markets it belongs to. ProofPass on Stellar Testnet.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/app">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Passes · ProofPass">
+<meta name="twitter:description" content="Load a proof, get a Pass, and open the gated markets it belongs to. ProofPass on Stellar Testnet.">
+<meta name="twitter:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="robots" content="noindex, follow">
 <script src="./support.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk/dist/stellar-sdk.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@stellar/freighter-api/build/index.min.js"></script>
@@ -23,22 +45,23 @@
   @keyframes ppfade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
   @keyframes ppblink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
   @keyframes ppspin{to{transform:rotate(360deg);}}
+  @keyframes ppunlock{0%{box-shadow:0 0 0 0 rgba(62,142,90,0.45);}100%{box-shadow:0 0 0 16px rgba(62,142,90,0);}}
+  .pp-link{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;}
+  .pp-link:hover{color:#16140F;}
+  .pp-cmd{margin:0;padding:12px 16px;background:#16140F;color:#E9E3D3;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all;}
+  @media (prefers-reduced-motion: reduce){ .pp-card{animation:none !important;} }
 
   @media (max-width: 768px) {
     nav > div { padding: 12px 16px !important; gap: 12px !important; }
     main { padding: 24px 16px 48px !important; }
     .pp-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
     .pp-panel { padding: 12px 16px 24px !important; }
-    .pp-step { grid-template-columns: 28px 1fr !important; gap: 12px !important; padding: 18px 0 !important; }
+    .pp-step { grid-template-columns: 28px 1fr !important; gap: 12px !important; padding: 20px 0 !important; }
     .pp-verifier-panel { position: static !important; }
     .pp-verifier-body { padding: 20px 16px !important; }
   }
 
   @media (max-width: 480px) {
-    nav > div { padding: 10px 12px !important; }
-    .pp-badge-text { display: none !important; }
-    .pp-back-text { display: none !important; }
-    .pp-back-link { font-size: 10px !important; }
     .pp-connect-btns { width: 100% !important; flex-direction: column !important; align-items: stretch !important; }
     .pp-connect-btns button { width: 100% !important; justify-content: center !important; text-align: center !important; }
     .pp-submit-btn { width: 100% !important; justify-content: center !important; }
@@ -47,70 +70,89 @@
   }
 
   .pp-card{background:#F8F5EE;border:1px solid #DFD9C9;border-radius:6px;}
-  .pp-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:#F8F4EC;background:#16140F;border:1px solid #16140F;padding:9px 15px;border-radius:999px;cursor:pointer;transition:all .2s;}
+  .pp-btn{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#F8F4EC;background:#16140F;border:1px solid #16140F;padding:8px 16px;border-radius:6px;cursor:pointer;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1),opacity .2s cubic-bezier(0.22,1,0.36,1),transform .2s cubic-bezier(0.22,1,0.36,1);}
   .pp-btn:hover:not(:disabled){background:#C24E2C;border-color:#C24E2C;}
   .pp-btn:disabled{opacity:.38;cursor:not-allowed;}
   .pp-btn-ghost{background:transparent;color:#16140F;border-color:#C6C0B0;}
   .pp-btn-ghost:hover:not(:disabled){background:transparent;color:#C24E2C;border-color:#C24E2C;}
-  .pp-input{font-family:'IBM Plex Mono',monospace;font-size:13px;padding:8px 10px;border:1px solid #D6D0C0;border-radius:6px;background:#FBF9F3;color:#16140F;width:110px;}
+  .pp-input{font-family:'IBM Plex Mono',monospace;font-size:13px;padding:8px 12px;border:1px solid #D6D0C0;border-radius:6px;background:#FBF9F3;color:#16140F;width:110px;}
+
+  /* shared nav */
+  .pp-navbar{position:sticky;top:0;z-index:50;background:#F3F1EA;border-bottom:1px solid #E1DCCE;}
+  .pp-navbar-inner{max-width:1300px;margin:0 auto;padding:12px 40px;display:flex;align-items:center;gap:32px;}
+  .pp-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#16140F;margin-right:auto;}
+  .pp-brand span{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;letter-spacing:-0.01em;}
+  .pp-links{display:flex;align-items:center;gap:4px;}
+  .pp-links a,.pp-menu-panel a{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;color:#514D42;text-decoration:none;padding:8px 12px;border-radius:6px;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1);}
+  .pp-links a:hover,.pp-menu-panel a:hover{color:#16140F;background:rgba(22,20,15,0.06);}
+  .pp-links a:focus-visible,.pp-menu summary:focus-visible,.pp-launch:focus-visible{outline:2px solid #C24E2C;outline-offset:2px;}
+  .pp-tag{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#514D42;}
+  .pp-tag i{width:7px;height:7px;border-radius:50%;background:#3E8E5A;box-shadow:0 0 0 3px rgba(62,142,90,0.16);display:block;}
+  .pp-launch{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#F8F4EC;background:#C24E2C;text-decoration:none;padding:10px 16px;border-radius:6px;border:1px solid #C24E2C;white-space:nowrap;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1);}
+  .pp-launch:hover{background:#16140F;border-color:#16140F;}
+  .pp-menu{display:none;position:relative;}
+  .pp-menu summary{list-style:none;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #D6D0C0;color:#16140F;}
+  .pp-menu summary::-webkit-details-marker{display:none;}
+  .pp-menu .x{display:none;}
+  .pp-menu[open] .x{display:block;} .pp-menu[open] .b{display:none;}
+  .pp-menu-panel{position:absolute;right:0;top:48px;min-width:220px;background:#F8F5EE;border:1px solid #DFD9C9;border-radius:6px;padding:8px;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(22,20,15,0.12);}
+  @media (max-width: 860px){
+    .pp-navbar-inner{padding:12px 20px;gap:12px;}
+    .pp-links,.pp-tag{display:none;}
+    .pp-menu{display:block;}
+  }
 </style>
 </helmet>
 <div style="min-height:100vh;background:#F3F1EA;color:#16140F;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;">
 
   <!-- NAV -->
-  <nav style="border-bottom:1px solid #E1DCCE;background:rgba(243,241,234,0.86);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20;">
-    <div style="max-width:1220px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
-      <a href="ProofPass.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#16140F;">
-        <span style="width:22px;height:22px;border:1.5px solid #16140F;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;">
-          <span style="width:7px;height:7px;background:#C24E2C;border-radius:50%;"></span>
-        </span>
-        <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;letter-spacing:-0.01em;">proofpass</span>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9A937F;letter-spacing:0.08em;">/app</span>
-      </a>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#514D42;border:1px solid #D6D0C0;padding:7px 13px;border-radius:999px;">
-          <span style="width:7px;height:7px;border-radius:50%;background:#3E8E5A;box-shadow:0 0 0 3px rgba(62,142,90,0.16);"></span><span class="pp-badge-text">Stellar </span>Testnet
-        </span>
-        <a href="ProofPass.dc.html" class="pp-back-link" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#16140F;text-decoration:none;">&#8592; Back<span class="pp-back-text"> to site</span></a>
-      </div>
+  <nav class="pp-navbar" aria-label="Main">
+    <div class="pp-navbar-inner">
+      <a class="pp-brand" href="ProofPass.dc.html"><img src="logo.svg" width="24" height="24" alt="" style="display:block;flex:none;"><span>proofpass</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;">/app</span></a>
+      <div class="pp-links"><a href="ProofPass.dc.html">Site</a><a href="/docs/">Docs</a><a href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a></div>
+      <span class="pp-tag"><i></i>Testnet</span>
+      
+      <details class="pp-menu"><summary aria-label="Menu"><svg class="b" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 12.5h12"/></svg><svg class="x" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></summary><div class="pp-menu-panel"><a href="ProofPass.dc.html">Site</a><a href="/docs/">Docs</a><a href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a></div></details>
     </div>
   </nav>
+
 
   <!-- BODY -->
   <!-- BODY -->
   <main style="flex:1;width:100%;max-width:1220px;margin:0 auto;padding:44px 32px 64px;">
-    <div style="margin-bottom:30px;animation:ppfade .6s ease both;">
+    <div style="margin-bottom:32px;animation:ppfade .6s ease both;">
       <h1 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.02;letter-spacing:-0.02em;">Your Passes</h1>
-      <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#575346;max-width:640px;">One proof, one Pass. Each Pass unlocks only the markets it belongs to. Your document stays in this browser; the chain only keeps an expiry date and a revoked flag.</p>
+      <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#575346;max-width:640px;">One proof, one Pass. Each Pass unlocks only the markets it belongs to. Your document is checked on your own machine and never reaches this page. The chain keeps only an expiry date and a revoked flag.</p>
     </div>
 
     <!-- NOTICE -->
     <sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:22px;padding:13px 16px;border-radius:6px;border:1px solid {{ noticeBorder }};background:{{ noticeBg }};animation:ppfade .3s ease both;">
+      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:24px;padding:12px 16px;border-radius:6px;border:1px solid {{ noticeBorder }};background:{{ noticeBg }};animation:ppfade .3s ease both;">
         <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:{{ noticeCol }};flex:none;">{{ noticeIcon }}</span>
         <div style="flex:1;font-size:13.5px;line-height:1.5;color:#2B281F;">{{ noticeText }}
-          <sc-if value="{{ hasNoticeLink }}" hint-placeholder-val="{{ false }}"><a href="{{ noticeLink }}" target="_blank" rel="noopener" style="margin-left:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#C24E2C;text-decoration:underline;">view tx &#8599;</a></sc-if>
+          <sc-if value="{{ hasNoticeLink }}" hint-placeholder-val="{{ false }}"><a href="{{ noticeLink }}" target="_blank" rel="noopener" style="margin-left:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;text-decoration:underline;">view tx &#8599;</a></sc-if>
         </div>
-        <a onClick="{{ dismissNotice }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8A8474;cursor:pointer;">dismiss</a>
+        <a onClick="{{ dismissNotice }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;cursor:pointer;">dismiss</a>
       </div>
     </sc-if>
 
     <!-- PASS STRIP -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px),1fr));gap:16px;margin-bottom:12px;">
       <sc-for list="{{ passCards }}" as="pc" hint-placeholder-count="2">
-        <div class="pp-card" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#9A937F;text-transform:uppercase;">Pass #{{ pc.id }}</span>
-            <span style="display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;padding:5px 11px;border-radius:999px;background:{{ pc.badgeBg }};color:{{ pc.badgeCol }};border:1px solid {{ pc.badgeBorder }};"><span style="width:7px;height:7px;border-radius:50%;background:{{ pc.dot }};"></span>{{ pc.badge }}</span>
+        <div class="pp-card" style="padding:20px 20px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;">Pass #{{ pc.id }}</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;padding:4px 12px;border-radius:999px;background:{{ pc.badgeBg }};color:{{ pc.badgeCol }};border:1px solid {{ pc.badgeBorder }};"><span style="width:7px;height:7px;border-radius:50%;background:{{ pc.dot }};"></span>{{ pc.badge }}</span>
           </div>
           <div style="font-family:'Newsreader',Georgia,serif;font-size:1.4rem;line-height:1.1;">{{ pc.name }}</div>
           <div style="font-size:12.5px;line-height:1.5;color:#6E6A5A;">{{ pc.detail }}</div>
+          <sc-if value="{{ pc.showCta }}" hint-placeholder-val="{{ true }}"><div style="margin-top:4px;"><button class="pp-link" onClick="{{ pc.getIt }}">{{ pc.ctaText }} &rarr;</button></div></sc-if>
         </div>
       </sc-for>
     </div>
 
     <sc-if value="{{ wallet }}" hint-placeholder-val="{{ false }}">
-      <div class="pp-card" style="padding:12px 18px;margin-bottom:34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div class="pp-card" style="padding:12px 20px;margin-bottom:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#514D42;">sTBILL trustline: <strong style="color:{{ trustCol }};">{{ trustText }}</strong> &middot; demo USDC: <strong>{{ usdcText }}</strong> &middot; sTBILL: <strong>{{ stbillText }}</strong></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <sc-if value="{{ needTrustline }}" hint-placeholder-val="{{ false }}"><button class="pp-btn" onClick="{{ openTrustline }}" disabled="{{ actionBusy }}">Open trustlines</button></sc-if>
@@ -119,71 +161,81 @@
         </div>
       </div>
     </sc-if>
-    <sc-if value="{{ notConnected }}" hint-placeholder-val="{{ true }}"><div style="margin-bottom:34px;"></div></sc-if>
+    <sc-if value="{{ notConnected }}" hint-placeholder-val="{{ true }}"><div style="margin-bottom:36px;"></div></sc-if>
 
     <div class="pp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 340px),1fr));gap:24px;align-items:start;">
 
       <!-- LEFT: CONSOLE -->
-      <section class="pp-panel" style="background:#F8F5EE;border:1px solid #DFD9C9;border-radius:6px;padding:8px 34px 34px;animation:ppfade .7s ease .05s both;">
+      <section class="pp-panel" style="background:#F8F5EE;border:1px solid #DFD9C9;border-radius:6px;padding:8px 36px 36px;animation:ppfade .7s ease .05s both;">
 
         <!-- STEP 1 -->
-        <div class="pp-step" style="display:grid;grid-template-columns:38px 1fr;gap:18px;padding:30px 0 26px;border-bottom:1px solid #E7E1D2;">
-          <div ref="{{ setStep1 }}" style="width:30px;height:30px;border-radius:50%;border:1.5px solid #C6C0B0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A8474;transition:all .3s;">1</div>
+        <div class="pp-step" style="display:grid;grid-template-columns:38px 1fr;gap:16px;padding:32px 0 28px;border-bottom:1px solid #E7E1D2;">
+          <div ref="{{ setStep1 }}" style="width:30px;height:30px;border-radius:50%;border:1.5px solid #C6C0B0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;transition:background-color .3s cubic-bezier(0.22,1,0.36,1),border-color .3s cubic-bezier(0.22,1,0.36,1),color .3s cubic-bezier(0.22,1,0.36,1),opacity .3s cubic-bezier(0.22,1,0.36,1),transform .3s cubic-bezier(0.22,1,0.36,1);">1</div>
           <div>
             <div style="font-family:'Newsreader',Georgia,serif;font-size:1.35rem;line-height:1.15;margin-bottom:4px;">Connect Freighter</div>
             <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#6E6A5A;">Your Stellar wallet signs the transactions.</p>
             <sc-if value="{{ notConnected }}" hint-placeholder-val="{{ true }}">
               <div class="pp-connect-btns" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-                <button onClick="{{ connect }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#F8F4EC;background:#16140F;border:1px solid #16140F;padding:12px 20px;border-radius:999px;cursor:pointer;transition:all .2s;" style-hover="background:#C24E2C;border-color:#C24E2C;">Connect Freighter</button>
-                <button onClick="{{ enableMock }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:#8A8474;background:transparent;border:1px dashed #C6C0B0;padding:11px 16px;border-radius:999px;cursor:pointer;" style-hover="border-color:#C24E2C;color:#C24E2C;">Demo Mode</button>
+                <button onClick="{{ connect }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#F8F4EC;background:#16140F;border:1px solid #16140F;padding:12px 20px;border-radius:6px;cursor:pointer;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1),opacity .2s cubic-bezier(0.22,1,0.36,1),transform .2s cubic-bezier(0.22,1,0.36,1);" style-hover="background:#C24E2C;border-color:#C24E2C;">Connect Freighter</button>
+                <button onClick="{{ enableMock }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;background:transparent;border:1px dashed #C6C0B0;padding:12px 16px;border-radius:6px;cursor:pointer;" style-hover="border-color:#C24E2C;color:#B14728;">Demo Mode</button>
               </div>
-              <div style="margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8A8474;line-height:1.45;">
-                <span style="color:#C24E2C;">&#9679;</span> On mobile or without Freighter? Tap <strong>Demo Mode</strong> to walk through everything instantly.
+              <div style="margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;line-height:1.45;">
+                <span style="color:#B14728;">&#9679;</span> On mobile or without Freighter? Tap <strong>Demo Mode</strong> to walk through everything instantly.
               </div>
             </sc-if>
             <sc-if value="{{ wallet }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                <div style="display:inline-flex;align-items:center;gap:10px;background:#EEF3EF;border:1px solid #CBE0D1;border-radius:999px;padding:9px 15px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <div style="display:inline-flex;align-items:center;gap:8px;background:#EEF3EF;border:1px solid #CBE0D1;border-radius:999px;padding:8px 16px;">
                   <span style="width:8px;height:8px;border-radius:50%;background:#3E8E5A;"></span>
                   <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#2C6B44;">{{ walletShort }}</span>
                 </div>
-                <sc-if value="{{ isDemo }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#C24E2C;border:1px dashed #E3B9A8;border-radius:999px;padding:6px 11px;">demo mode &middot; simulated chain</span></sc-if>
+                <sc-if value="{{ isDemo }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B14728;border:1px dashed #E3B9A8;border-radius:999px;padding:8px 12px;">demo mode &middot; simulated chain</span></sc-if>
               </div>
             </sc-if>
           </div>
         </div>
 
         <!-- STEP 2 -->
-        <div class="pp-step" style="display:grid;grid-template-columns:38px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid #E7E1D2;">
-          <div ref="{{ setStep2 }}" style="width:30px;height:30px;border-radius:50%;border:1.5px solid #C6C0B0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A8474;transition:all .3s;">2</div>
+        <div class="pp-step" style="display:grid;grid-template-columns:38px 1fr;gap:16px;padding:28px 0;border-bottom:1px solid #E7E1D2;">
+          <div ref="{{ setStep2 }}" style="width:30px;height:30px;border-radius:50%;border:1.5px solid #C6C0B0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;transition:background-color .3s cubic-bezier(0.22,1,0.36,1),border-color .3s cubic-bezier(0.22,1,0.36,1),color .3s cubic-bezier(0.22,1,0.36,1),opacity .3s cubic-bezier(0.22,1,0.36,1),transform .3s cubic-bezier(0.22,1,0.36,1);">2</div>
           <div>
-            <div style="font-family:'Newsreader',Georgia,serif;font-size:1.35rem;line-height:1.15;margin-bottom:4px;">Choose a Pass &amp; load its proof</div>
-            <p style="margin:0 0 14px;font-size:13.5px;line-height:1.55;color:#6E6A5A;">Proofs are produced offline by the SP1 zkVM. Public inputs shown below are exactly what goes on-chain.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-              <button onClick="{{ pickPolicy1 }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;padding:8px 13px;border-radius:999px;cursor:pointer;border:1px solid {{ tab1Border }};background:{{ tab1Bg }};color:{{ tab1Col }};">Pass 1 &middot; Accredited Investor</button>
-              <button onClick="{{ pickPolicy2 }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;padding:8px 13px;border-radius:999px;cursor:pointer;border:1px solid {{ tab2Border }};background:{{ tab2Bg }};color:{{ tab2Col }};">Pass 2 &middot; Licensed Pharmacist</button>
+            <div style="font-family:'Newsreader',Georgia,serif;font-size:1.35rem;line-height:1.15;margin-bottom:4px;">Make your proof, then load it</div>
+            <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#6E6A5A;">A small program checks your signed document on your own machine and writes a proof file. Nothing is uploaded.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+              <button onClick="{{ pickPolicy1 }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;padding:8px 12px;border-radius:6px;cursor:pointer;border:1px solid {{ tab1Border }};background:{{ tab1Bg }};color:{{ tab1Col }};">Pass 1 &middot; Accredited Investor</button>
+              <button onClick="{{ pickPolicy2 }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;padding:8px 12px;border-radius:6px;cursor:pointer;border:1px solid {{ tab2Border }};background:{{ tab2Bg }};color:{{ tab2Col }};">Pass 2 &middot; Licensed Pharmacist</button>
             </div>
-            <div style="margin:-4px 0 14px;font-size:12px;line-height:1.5;color:#8A8474;">{{ policyNote }}</div>
+            <div style="margin:-4px 0 16px;font-size:12px;line-height:1.5;color:#6E6A5A;">{{ policyNote }}</div>
             <sc-if value="{{ noProof }}" hint-placeholder-val="{{ true }}">
               <div>
-                <label ref="{{ setDrop }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:1.5px dashed #C6C0B0;border-radius:6px;padding:24px 20px;cursor:pointer;transition:all .2s;background:#FBF9F3;">
-                  <span style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:#C24E2C;">{ }</span>
+                <div style="border:1px solid #DFD9C9;border-radius:6px;background:#FBF9F3;padding:16px 16px 12px;margin-bottom:12px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                    <span style="font-size:13px;font-weight:500;color:#16140F;">A. Run the prover on your machine</span>
+                    <button class="pp-btn pp-btn-ghost" style="padding:4px 12px;" onClick="{{ copyCmd }}">{{ copyLabel }}</button>
+                  </div>
+                  <pre class="pp-cmd">{{ proveCmd }}</pre>
+                  <p style="margin:12px 0 4px;font-size:12.5px;line-height:1.55;color:#575346;">Takes about 12 minutes on an 8-core computer. You can close this page while it runs, then come back, connect the same wallet and load the file.</p>
+                  <p style="margin:0;font-size:12.5px;line-height:1.55;color:#575346;">{{ walletHint }} <a href="/docs/build/generate-a-proof/" target="_blank" rel="noopener" style="color:#B14728;">Set up the prover</a> &middot; <a href="/docs/using-proofpass/" target="_blank" rel="noopener" style="color:#B14728;">Full guide</a></p>
+                </div>
+                <div style="font-size:13px;font-weight:500;color:#16140F;margin:0 0 8px;">B. Load the file it makes</div>
+                <label ref="{{ setDrop }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:1.5px dashed #C6C0B0;border-radius:6px;padding:24px 20px;cursor:pointer;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1),opacity .2s cubic-bezier(0.22,1,0.36,1),transform .2s cubic-bezier(0.22,1,0.36,1);background:#FBF9F3;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:#B14728;">{ }</span>
                   <span style="font-size:13px;color:#575346;">Drop <code style="font-family:'IBM Plex Mono',monospace;">proof.json</code> or click to browse</span>
                   <input type="file" accept="application/json,.json" onChange="{{ onFile }}" style="display:none;">
                 </label>
-                <div style="margin-top:12px;font-size:12.5px;color:#8A8474;">No file handy? <a onClick="{{ loadSample }}" style="color:#C24E2C;text-decoration:underline;cursor:pointer;">Load the bundled demo proof for {{ policyShort }}</a></div>
+                <div style="margin-top:12px;font-size:12.5px;color:#6E6A5A;">Just exploring? <a onClick="{{ loadSample }}" style="color:#B14728;text-decoration:underline;cursor:pointer;">Load the bundled sample proof for {{ policyShort }}</a></div>
               </div>
             </sc-if>
             <sc-if value="{{ proof }}" hint-placeholder-val="{{ false }}">
               <div style="border:1px solid #DFD9C9;border-radius:6px;overflow:hidden;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#EFEBE0;border-bottom:1px solid #DFD9C9;">
-                  <span style="display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16140F;"><span style="color:#C24E2C;">&#9679;</span> proof.json <span style="color:#9A937F;">&middot; {{ proofSize }}</span></span>
-                  <a onClick="{{ clearProof }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8A8474;cursor:pointer;text-decoration:underline;">replace</a>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#EFEBE0;border-bottom:1px solid #DFD9C9;">
+                  <span style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#16140F;"><span style="color:#B14728;">&#9679;</span> proof.json <span style="color:#6E6A5A;">&middot; {{ proofSize }}</span></span>
+                  <a onClick="{{ clearProof }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;cursor:pointer;text-decoration:underline;">replace</a>
                 </div>
-                <div style="padding:6px 14px 10px;">
+                <div style="padding:8px 16px 12px;">
                   <sc-for list="{{ signals }}" as="sig" hint-placeholder-count="6">
-                    <div class="pp-signals-row" style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #F0ECE0;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;color:#9A937F;text-transform:uppercase;">{{ sig.k }}</span>
+                    <div class="pp-signals-row" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #F0ECE0;">
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;">{{ sig.k }}</span>
                       <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3B382E;text-align:right;word-break:break-all;">{{ sig.v }}</span>
                     </div>
                   </sc-for>
@@ -194,17 +246,25 @@
         </div>
 
         <!-- STEP 3 -->
-        <div class="pp-step" style="display:grid;grid-template-columns:38px 1fr;gap:18px;padding:26px 0 6px;">
-          <div ref="{{ setStep3 }}" style="width:30px;height:30px;border-radius:50%;border:1.5px solid #C6C0B0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A8474;transition:all .3s;">3</div>
+        <div class="pp-step" style="display:grid;grid-template-columns:38px 1fr;gap:16px;padding:28px 0 8px;">
+          <div ref="{{ setStep3 }}" style="width:30px;height:30px;border-radius:50%;border:1.5px solid #C6C0B0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;transition:background-color .3s cubic-bezier(0.22,1,0.36,1),border-color .3s cubic-bezier(0.22,1,0.36,1),color .3s cubic-bezier(0.22,1,0.36,1),opacity .3s cubic-bezier(0.22,1,0.36,1),transform .3s cubic-bezier(0.22,1,0.36,1);">3</div>
           <div>
             <div style="font-family:'Newsreader',Georgia,serif;font-size:1.35rem;line-height:1.15;margin-bottom:4px;">Submit to Soroban</div>
-            <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#6E6A5A;">The contract checks the BN254 pairing on-chain, then issues your Pass.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-              <button class="pp-submit-btn" onClick="{{ submit }}" disabled="{{ submitDisabled }}" ref="{{ setSubmitBtn }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;padding:13px 22px;border-radius:999px;cursor:pointer;transition:all .2s;border:1px solid #C24E2C;background:#C24E2C;color:#F8F4EC;display:inline-flex;align-items:center;gap:10px;" style-hover="background:#16140F;border-color:#16140F;">
+            <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#6E6A5A;">The contract checks the proof on-chain, then issues your Pass.</p>
+            <sc-if value="{{ showOnchain }}" hint-placeholder-val="{{ false }}">
+              <div style="margin:0 0 16px;border:1px solid #DFD9C9;border-radius:6px;background:#FBF9F3;padding:12px 16px;font-size:12.5px;line-height:1.6;color:#3B382E;">
+                <div><strong>Public on Stellar:</strong> your wallet address, which Pass this is, a fingerprint of the issuer, a one-time tag for this document and its signing date.</div>
+                <div style="margin-top:4px;"><strong>Stays with you:</strong> the document and everything written in it.</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ unlockedNow }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#2C6B44;">{{ unlockText }}</p></sc-if>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button class="pp-submit-btn" onClick="{{ submit }}" disabled="{{ submitDisabled }}" ref="{{ setSubmitBtn }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;padding:12px 24px;border-radius:6px;cursor:pointer;transition:background-color .2s cubic-bezier(0.22,1,0.36,1),border-color .2s cubic-bezier(0.22,1,0.36,1),color .2s cubic-bezier(0.22,1,0.36,1),opacity .2s cubic-bezier(0.22,1,0.36,1),transform .2s cubic-bezier(0.22,1,0.36,1);border:1px solid #C24E2C;background:#C24E2C;color:#F8F4EC;display:inline-flex;align-items:center;gap:8px;" style-hover="background:#16140F;border-color:#16140F;">
                 <span>{{ submitLabel }}</span>
                 <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;border:2px solid rgba(248,244,236,0.4);border-top-color:#F8F4EC;border-radius:50%;display:inline-block;animation:ppspin .7s linear infinite;"></span></sc-if>
               </button>
               <sc-if value="{{ canReplay }}" hint-placeholder-val="{{ false }}"><button class="pp-btn pp-btn-ghost" onClick="{{ replay }}" disabled="{{ actionBusy }}">Test replay attack</button></sc-if>
+              <sc-if value="{{ canNext }}" hint-placeholder-val="{{ false }}"><button class="pp-btn" onClick="{{ goMarkets }}">See unlocked markets</button></sc-if>
               <sc-if value="{{ canNext }}" hint-placeholder-val="{{ false }}"><button class="pp-btn pp-btn-ghost" onClick="{{ nextPass }}">Verify another Pass</button></sc-if>
             </div>
           </div>
@@ -215,53 +275,53 @@
       <section class="pp-verifier-panel" style="background:#16140F;border:1px solid #16140F;border-radius:6px;overflow:hidden;color:#F3F1EA;animation:ppfade .7s ease .12s both;position:sticky;top:92px;">
         <div style="position:relative;height:300px;">
           <div ref="{{ setHost }}" style="position:absolute;inset:0;"></div>
-          <div style="position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.28em;color:#6E6A5A;text-transform:uppercase;">Verifier</div>
+          <div style="position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;">Verifier</div>
         </div>
-        <div class="pp-verifier-body" style="padding:26px 30px 30px;border-top:1px solid #2A271F;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;">
-            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8A8474;text-transform:uppercase;">Status</div>
-            <div ref="{{ setStatusPill }}" style="display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.06em;padding:7px 14px;border-radius:999px;border:1px solid #504B3E;color:#B8B2A0;transition:all .3s;">
-              <span ref="{{ setStatusDot }}" style="width:8px;height:8px;border-radius:50%;background:#6E6A5A;transition:all .3s;"></span>
+        <div class="pp-verifier-body" style="padding:28px 32px 32px;border-top:1px solid #2A271F;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;">Status</div>
+            <div ref="{{ setStatusPill }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.01em;padding:8px 16px;border-radius:999px;border:1px solid #504B3E;color:#B8B2A0;transition:background-color .3s cubic-bezier(0.22,1,0.36,1),border-color .3s cubic-bezier(0.22,1,0.36,1),color .3s cubic-bezier(0.22,1,0.36,1),opacity .3s cubic-bezier(0.22,1,0.36,1),transform .3s cubic-bezier(0.22,1,0.36,1);">
+              <span ref="{{ setStatusDot }}" style="width:8px;height:8px;border-radius:50%;background:#6E6A5A;transition:background-color .3s cubic-bezier(0.22,1,0.36,1),border-color .3s cubic-bezier(0.22,1,0.36,1),color .3s cubic-bezier(0.22,1,0.36,1),opacity .3s cubic-bezier(0.22,1,0.36,1),transform .3s cubic-bezier(0.22,1,0.36,1);"></span>
               <span ref="{{ setStatusText }}">Idle</span>
             </div>
           </div>
 
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8A8474;text-transform:uppercase;margin-bottom:12px;">Pass &amp; trustline</div>
-          <div style="display:flex;align-items:stretch;gap:12px;margin-bottom:22px;">
-            <div style="flex:1;border:1px solid #2A271F;border-radius:5px;padding:14px;background:#1C1A13;">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#6E6A5A;text-transform:uppercase;margin-bottom:8px;">Before</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;margin-bottom:12px;">Pass &amp; trustline</div>
+          <div style="display:flex;align-items:stretch;gap:12px;margin-bottom:24px;">
+            <div style="flex:1;border:1px solid #2A271F;border-radius:5px;padding:16px;background:#1C1A13;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;margin-bottom:8px;">Before</div>
               <div style="display:inline-flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#B5573B;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#D8A28E;">no_pass</span></div>
             </div>
-            <div style="display:flex;align-items:center;color:#6E6A5A;font-size:18px;">&#8594;</div>
-            <div ref="{{ setAfterCard }}" style="flex:1;border:1px solid #2A271F;border-radius:5px;padding:14px;background:#1C1A13;transition:all .4s;">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#6E6A5A;text-transform:uppercase;margin-bottom:8px;">After</div>
-              <div ref="{{ setAfterVal }}" style="display:inline-flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#3A362B;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#6E6A5A;">pending&hellip;</span></div>
+            <div style="display:flex;align-items:center;color:#8A8474;font-size:18px;">&#8594;</div>
+            <div ref="{{ setAfterCard }}" style="flex:1;border:1px solid #2A271F;border-radius:5px;padding:16px;background:#1C1A13;transition:background-color .4s cubic-bezier(0.22,1,0.36,1),border-color .4s cubic-bezier(0.22,1,0.36,1),color .4s cubic-bezier(0.22,1,0.36,1),opacity .4s cubic-bezier(0.22,1,0.36,1),transform .4s cubic-bezier(0.22,1,0.36,1);">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;margin-bottom:8px;">After</div>
+              <div ref="{{ setAfterVal }}" style="display:inline-flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#3A362B;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8A8474;">pending&hellip;</span></div>
             </div>
           </div>
 
-          <div ref="{{ setTxRow }}" style="display:none;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #2A271F;padding-top:18px;">
+          <div ref="{{ setTxRow }}" style="display:none;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #2A271F;padding-top:20px;">
             <div>
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#6E6A5A;text-transform:uppercase;margin-bottom:5px;">Transaction</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;margin-bottom:4px;">Transaction</div>
               <span ref="{{ setTxHash }}" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#B8B2A0;">&mdash;</span>
             </div>
-            <a ref="{{ setTxLink }}" href="#" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#E8A07E;text-decoration:none;border:1px solid #504B3E;padding:9px 14px;border-radius:999px;white-space:nowrap;" style-hover="border-color:#E8A07E;">View on Explorer &#8599;</a>
+            <a ref="{{ setTxLink }}" href="#" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#E8A07E;text-decoration:none;border:1px solid #504B3E;padding:8px 16px;border-radius:6px;white-space:nowrap;" style-hover="border-color:#E8A07E;">View on Explorer &#8599;</a>
           </div>
 
-          <div ref="{{ setErrBox }}" style="display:none;align-items:flex-start;gap:10px;border-top:1px solid #2A271F;padding-top:16px;margin-top:2px;">
-            <span style="color:#D9663F;font-family:'IBM Plex Mono',monospace;font-size:12px;flex:none;">!</span>
+          <div ref="{{ setErrBox }}" style="display:none;align-items:flex-start;gap:8px;border-top:1px solid #2A271F;padding-top:16px;margin-top:2px;">
+            <span style="color:#E8A07E;font-family:'IBM Plex Mono',monospace;font-size:12px;flex:none;">!</span>
             <span ref="{{ setErrText }}" style="font-size:12.5px;line-height:1.5;color:#D8A28E;"></span>
           </div>
 
           <div ref="{{ setResetRow }}" style="display:none;margin-top:16px;text-align:center;">
-            <a onClick="{{ reset }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#8A8474;cursor:pointer;text-decoration:underline;">Reset demo</a>
+            <a onClick="{{ reset }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#8A8474;cursor:pointer;text-decoration:underline;">Reset demo</a>
           </div>
         </div>
       </section>
     </div>
 
     <!-- MARKETS -->
-    <div style="margin:64px 0 22px;">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;color:#C24E2C;text-transform:uppercase;margin-bottom:14px;">Gated markets</div>
+    <div id="markets" style="margin:64px 0 24px;scroll-margin-top:96px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#B14728;margin-bottom:16px;">Gated markets</div>
       <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.05;letter-spacing:-0.02em;">Three markets. Two passes. Checked live on every action.</h2>
       <p style="margin:12px 0 0;font-size:14.5px;line-height:1.6;color:#575346;max-width:640px;">Each market asks the gate &ldquo;does this wallet hold an active Pass?&rdquo; at the moment you act. Revoke or expire a Pass and its markets close instantly, while your other Pass keeps working.</p>
     </div>
@@ -269,66 +329,75 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 340px),1fr));gap:20px;align-items:start;">
 
       <!-- MARKET 1 -->
-      <div class="pp-card" style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#9A937F;text-transform:uppercase;">Market 1 &middot; needs Pass #1</span>
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 11px;border-radius:999px;background:{{ m1BadgeBg }};color:{{ m1BadgeCol }};">{{ m1Badge }}</span>
+      <div class="pp-card" style="padding:24px 24px 24px;display:flex;flex-direction:column;gap:12px;border-color:{{ m1Border }};animation:{{ m1Anim }};transition:border-color .3s cubic-bezier(0.22,1,0.36,1);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;">Market 1 &middot; needs Pass #1</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 12px;border-radius:999px;background:{{ m1BadgeBg }};color:{{ m1BadgeCol }};">{{ m1Badge }}</span>
         </div>
         <div style="font-family:'Newsreader',Georgia,serif;font-size:1.5rem;line-height:1.1;">sTBILL Treasury Vault</div>
         <p style="margin:0;font-size:13px;line-height:1.55;color:#6E6A5A;">Deposit USDC, receive permissioned tokenized T-bill shares (sTBILL) that only an authorized trustline can hold.</p>
+        <sc-if value="{{ m1Locked }}" hint-placeholder-val="{{ true }}"><div style="border:1px dashed #E0B6A5;background:#FBF1EC;border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:13px;line-height:1.5;color:#7C3F28;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:8px;"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{ m1LockText }}</div><sc-if value="{{ m1ShowCta }}" hint-placeholder-val="{{ true }}"><div><button class="pp-btn" onClick="{{ m1Cta }}">{{ m1CtaText }}</button></div></sc-if></div></sc-if><sc-if value="{{ m1Unlocked }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2C6B44;">{{ m1UnlockedText }}</div></sc-if>
+        <div style="display:flex;flex-direction:column;gap:12px;opacity:{{ m1Dim }};transition:opacity .3s cubic-bezier(0.22,1,0.36,1);">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3B382E;">Your principal: <strong>{{ m1Principal }}</strong> USDC</div>
         <div style="display:flex;gap:8px;">
           <input type="number" min="1" value="{{ m1AmtVal }}" onChange="{{ onM1Amt }}" class="pp-input">
           <button class="pp-btn" onClick="{{ m1Deposit }}" disabled="{{ m1DepositDisabled }}">Deposit</button>
           <button class="pp-btn pp-btn-ghost" onClick="{{ m1Redeem }}" disabled="{{ actionBusy }}">Redeem</button>
         </div>
-        <sc-if value="{{ m1Locked }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#9A5A3F;">&#128274; Locked &mdash; load Pass #1 above to unlock.</div></sc-if>
+        </div>
+        
       </div>
 
       <!-- MARKET 2 -->
-      <div class="pp-card" style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#9A937F;text-transform:uppercase;">Market 2 &middot; needs Pass #1</span>
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 11px;border-radius:999px;background:{{ m2BadgeBg }};color:{{ m2BadgeCol }};">{{ m2Badge }}</span>
+      <div class="pp-card" style="padding:24px 24px 24px;display:flex;flex-direction:column;gap:12px;border-color:{{ m2Border }};animation:{{ m2Anim }};transition:border-color .3s cubic-bezier(0.22,1,0.36,1);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;">Market 2 &middot; needs Pass #1</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 12px;border-radius:999px;background:{{ m2BadgeBg }};color:{{ m2BadgeCol }};">{{ m2Badge }}</span>
         </div>
-        <div style="font-family:'Newsreader',Georgia,serif;font-size:1.5rem;line-height:1.1;">Cross-Border Yield Vault <span style="font-size:1rem;color:#C24E2C;">{{ apyText }}</span></div>
+        <div style="font-family:'Newsreader',Georgia,serif;font-size:1.5rem;line-height:1.1;">Cross-Border Yield Vault <span style="font-size:1rem;color:#B14728;">{{ apyText }}</span></div>
         <p style="margin:0;font-size:13px;line-height:1.55;color:#6E6A5A;">Same Pass, second protocol. Earn yield on USDC. You can always take your principal back, even after your Pass expires.</p>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3B382E;line-height:1.7;">Principal: <strong>{{ m2Principal }}</strong> USDC<br>Accrued yield: <strong style="color:#3E8E5A;">{{ m2Yield }}</strong> USDC</div>
+        <sc-if value="{{ m2Locked }}" hint-placeholder-val="{{ true }}"><div style="border:1px dashed #E0B6A5;background:#FBF1EC;border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:13px;line-height:1.5;color:#7C3F28;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:8px;"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{ m2LockText }}</div><sc-if value="{{ m2ShowCta }}" hint-placeholder-val="{{ true }}"><div><button class="pp-btn" onClick="{{ m2Cta }}">{{ m2CtaText }}</button></div></sc-if></div></sc-if><sc-if value="{{ m2Unlocked }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2C6B44;">{{ m2UnlockedText }}</div></sc-if>
+        <div style="display:flex;flex-direction:column;gap:12px;opacity:{{ m2Dim }};transition:opacity .3s cubic-bezier(0.22,1,0.36,1);">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3B382E;line-height:1.7;">Principal: <strong>{{ m2Principal }}</strong> USDC<br>Accrued yield: <strong style="color:#2C6B44;">{{ m2Yield }}</strong> USDC</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <input type="number" min="1" value="{{ m2AmtVal }}" onChange="{{ onM2Amt }}" class="pp-input">
           <button class="pp-btn" onClick="{{ m2Deposit }}" disabled="{{ m2DepositDisabled }}">Deposit</button>
           <button class="pp-btn" onClick="{{ m2Claim }}" disabled="{{ m2DepositDisabled }}">Claim yield</button>
           <button class="pp-btn pp-btn-ghost" onClick="{{ m2Redeem }}" disabled="{{ actionBusy }}">Redeem</button>
         </div>
-        <sc-if value="{{ isDemo }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;color:#8A8474;font-family:'IBM Plex Mono',monospace;">demo time-lapse: 1 second = 1 day of yield</div></sc-if>
-        <sc-if value="{{ m2Locked }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#9A5A3F;">&#128274; Locked &mdash; Pass #1 unlocks this market too.</div></sc-if>
+        <sc-if value="{{ isDemo }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#6E6A5A;font-family:'IBM Plex Mono',monospace;">demo time-lapse: 1 second = 1 day of yield</div></sc-if>
+        </div>
+        
       </div>
 
       <!-- MARKET 3 -->
-      <div class="pp-card" style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#9A937F;text-transform:uppercase;">Market 3 &middot; needs Pass #2</span>
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 11px;border-radius:999px;background:{{ m3BadgeBg }};color:{{ m3BadgeCol }};">{{ m3Badge }}</span>
+      <div class="pp-card" style="padding:24px 24px 24px;display:flex;flex-direction:column;gap:12px;border-color:{{ m3Border }};animation:{{ m3Anim }};transition:border-color .3s cubic-bezier(0.22,1,0.36,1);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#6E6A5A;">Market 3 &middot; needs Pass #2</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 12px;border-radius:999px;background:{{ m3BadgeBg }};color:{{ m3BadgeCol }};">{{ m3Badge }}</span>
         </div>
         <div style="font-family:'Newsreader',Georgia,serif;font-size:1.5rem;line-height:1.1;">Regulated Medical Supply Checkout</div>
         <p style="margin:0;font-size:13px;line-height:1.55;color:#6E6A5A;">Wholesale medicines, sold only to licensed pharmacists. Strict isolation: an investor Pass does <em>not</em> open this door.</p>
+        <sc-if value="{{ m3Locked }}" hint-placeholder-val="{{ true }}"><div style="border:1px dashed #E0B6A5;background:#FBF1EC;border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:13px;line-height:1.5;color:#7C3F28;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:8px;"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{ m3LockText }}</div><sc-if value="{{ m3ShowCta }}" hint-placeholder-val="{{ true }}"><div><button class="pp-btn" onClick="{{ m3Cta }}">{{ m3CtaText }}</button></div></sc-if></div></sc-if><sc-if value="{{ m3Unlocked }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2C6B44;">{{ m3UnlockedText }}</div></sc-if>
+        <div style="display:flex;flex-direction:column;gap:12px;opacity:{{ m3Dim }};transition:opacity .3s cubic-bezier(0.22,1,0.36,1);">
         <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3B382E;">Quantity <input type="number" min="1" value="{{ qtyVal }}" onChange="{{ onQty }}" class="pp-input" style="width:70px;"></div>
         <sc-for list="{{ skuRows }}" as="sku" hint-placeholder-count="2">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #E7E1D2;border-radius:6px;background:#FBF9F3;">
-            <div style="font-size:12.5px;line-height:1.4;">{{ sku.label }}<br><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8A8474;">{{ sku.price }} USDC &middot; {{ sku.stock }} in stock</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px;border:1px solid #E7E1D2;border-radius:6px;background:#FBF9F3;">
+            <div style="font-size:12.5px;line-height:1.4;">{{ sku.label }}<br><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6A5A;">{{ sku.price }} USDC &middot; {{ sku.stock }} in stock</span></div>
             <button class="pp-btn" onClick="{{ sku.buy }}" disabled="{{ m3Disabled }}">Buy</button>
           </div>
         </sc-for>
-        <sc-if value="{{ hasOrder }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#2C6B44;background:#EEF3EF;border:1px solid #CBE0D1;border-radius:6px;padding:9px 12px;">Receipt #{{ orderId }}: {{ orderText }}</div></sc-if>
-        <sc-if value="{{ m3Locked }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#9A5A3F;">&#128274; Locked &mdash; needs Pass #2 (Licensed Pharmacist).</div></sc-if>
+        <sc-if value="{{ hasOrder }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2C6B44;background:#EEF3EF;border:1px solid #CBE0D1;border-radius:6px;padding:8px 12px;">Receipt #{{ orderId }}: {{ orderText }}</div></sc-if>
+        </div>
+        
       </div>
     </div>
 
     <!-- ADMIN -->
-    <div style="margin-top:56px;border-top:1px solid #D6D0C0;padding-top:22px;">
-      <a onClick="{{ toggleAdmin }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#16140F;cursor:pointer;">{{ adminToggleText }}</a>
+    <div style="margin-top:56px;border-top:1px solid #D6D0C0;padding-top:24px;">
+      <a onClick="{{ toggleAdmin }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.01em;color:#16140F;cursor:pointer;">{{ adminToggleText }}</a>
       <sc-if value="{{ adminOpen }}" hint-placeholder-val="{{ false }}">
-        <div class="pp-card" style="margin-top:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;">
+        <div class="pp-card" style="margin-top:16px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;">
           <p style="margin:0;font-size:13px;line-height:1.55;color:#6E6A5A;">Compliance controls. Only the gate admin can revoke or reinstate; anyone can sync expired passes. In this panel the target is the connected wallet. {{ adminHint }}</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button class="pp-btn" onClick="{{ revoke1 }}" disabled="{{ actionBusy }}">Revoke Pass #1</button>
@@ -342,7 +411,7 @@
       </sc-if>
     </div>
 
-    <p style="margin:34px 0 0;font-size:12.5px;line-height:1.6;color:#8A8474;max-width:720px;">Privacy note: no PDF or personal data leaves your device. The contract stores only an expiry date and a revoked flag per Pass. The proof&rsquo;s public inputs (including the issuer fingerprint and a one-time replay tag) are visible in the transaction itself; hiding those too is on our roadmap.</p>
+    <p style="margin:36px 0 0;font-size:12.5px;line-height:1.6;color:#6E6A5A;max-width:720px;">Privacy note: no PDF or personal data leaves your device. The contract stores only an expiry date and a revoked flag per Pass. The proof&rsquo;s public inputs (including the issuer fingerprint and a one-time replay tag) are visible in the transaction itself; hiding those too is on our roadmap.</p>
   </main>
 </div>
 </x-dc>
@@ -357,6 +426,7 @@ class Component extends DCLogic {
     skus: [], lastOrder: null,
     notice: null, actionBusy: false, adminOpen: false, verifiedOnce: false,
     m1Amt: '500', m2Amt: '1000', qty: '1',
+    copied: false, flashPolicy: 0, errorHint: '',
   };
 
   setHost = (el) => { this.host = el; };
@@ -381,6 +451,19 @@ class Component extends DCLogic {
   onQty = (e) => this.setState({ qty: e.target.value });
 
   _api() { return this.api || window.proofpassApi; }
+  _hint(code) {
+    const h = {
+      1: 'Each signed document works once. Use a different document.',
+      2: 'Get a newer signed document and generate a new proof.',
+      3: 'The proof must come from the prover version the gate expects.',
+      8: 'This Pass type is switched off right now.',
+      9: 'Use a document signed by an approved issuer for this Pass.',
+      10: 'Generate the proof again using the wallet you are connected with.',
+      11: 'Check the document date and your computer clock.',
+      13: 'Only the compliance admin can reinstate this Pass.',
+    };
+    return h[code] || '';
+  }
   _msg(e) { return (e && e.message) ? e.message : String(e); }
   _num(val, dflt) { const v = Number(val); return (isFinite(v) && v > 0) ? v : dflt; }
 
@@ -431,6 +514,31 @@ class Component extends DCLogic {
   };
   loadSample = () => { const api = this._api(); if (api) this._parse(api.sampleProof(this.state.policy)); };
   clearProof = () => this.setState({ proof: null });
+
+  _scrollTo(el) {
+    if (!el) return;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+  }
+  _proveCmd() {
+    const w = this.state.wallet || 'YOUR_STELLAR_ADDRESS';
+    return 'cargo run --release --bin prove --features sp1 -- \\\n  --pdf your-document.pdf --policy-id ' + this.state.policy + ' \\\n  --wallet ' + w + ' --out proof.json';
+  }
+  copyCmd = async () => {
+    try { await navigator.clipboard.writeText(this._proveCmd()); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1600); }
+    catch (e) { this.setState({ notice: { kind: 'err', text: 'Could not copy. Select the command and copy it by hand.' } }); }
+  };
+  _getPass(policy) {
+    const s = this.state;
+    if (!s.wallet) { this._scrollTo(this.step1); return; }
+    const fresh = s.status === 'verified' || s.status === 'error';
+    this._orb = fresh ? 'idle' : this._orb;
+    this.setState({ policy, proof: null, ...(fresh ? { status: 'idle', busy: false, txHash: null, explorerUrl: null, errorMsg: null, errorHint: '' } : {}) });
+    setTimeout(() => this._scrollTo(this.step2), 60);
+  }
+  getPass1 = () => this._getPass(1);
+  getPass2 = () => this._getPass(2);
+  goMarkets = () => { const el = document.getElementById('markets'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   pickPolicy1 = () => this.setState({ policy: 1, proof: null });
   pickPolicy2 = () => this.setState({ policy: 2, proof: null });
 
@@ -446,12 +554,14 @@ class Component extends DCLogic {
         (stage) => { if (stage === 'pending' || stage === 'verifying') { this._orb = stage; this.setState({ status: stage }); } }
       );
       this._orb = 'verified';
-      this.setState({ status: 'verified', busy: false, txHash: res.txHash, explorerUrl: res.explorerUrl, verifiedOnce: true, lastProof: this.state.proof });
+      const pid = this.state.proof.policyId === 2 ? 2 : 1;
+      this.setState({ status: 'verified', busy: false, txHash: res.txHash, explorerUrl: res.explorerUrl, verifiedOnce: true, lastProof: this.state.proof, flashPolicy: pid, errorHint: '' });
+      setTimeout(() => this.setState({ flashPolicy: 0 }), 2600);
       this._refresh();
     } catch (e) {
       this._orb = 'idle';
       const err = api.decodeError(e, 'gate');
-      this.setState({ status: 'error', busy: false, errorMsg: err.message });
+      this.setState({ status: 'error', busy: false, errorMsg: err.message, errorHint: this._hint(err.code) });
     }
   };
 
@@ -472,7 +582,7 @@ class Component extends DCLogic {
 
   nextPass = () => {
     this._orb = 'idle';
-    this.setState({ proof: null, status: 'idle', busy: false, txHash: null, explorerUrl: null, errorMsg: null, policy: this.state.policy === 1 ? 2 : 1 });
+    this.setState({ proof: null, status: 'idle', busy: false, txHash: null, explorerUrl: null, errorMsg: null, errorHint: '', policy: this.state.policy === 1 ? 2 : 1 });
   };
 
   reset = () => {
@@ -577,14 +687,26 @@ class Component extends DCLogic {
     // pass cards
     const names = { 1: 'Accredited Investor', 2: 'Licensed Pharmacist' };
     const issuers = { 1: 'Issuer: DocuSign (AATL)', 2: 'Issuer: Mock Pharmacy Board (Testnet stand-in)' };
+    const timeLeft = (ts) => {
+      const d = Math.floor((ts * 1000 - Date.now()) / 86400000);
+      if (d < 0) return '';
+      return d >= 60 ? 'about ' + Math.round(d / 30) + ' months left' : d + (d === 1 ? ' day left' : ' days left');
+    };
+    const daysLeft = (ts) => Math.floor((ts * 1000 - Date.now()) / 86400000);
     const passCards = [1, 2].map((id) => {
       const p = s.passes[id];
       let badge = 'Locked', bg = '#EFEBE0', col = '#6E6A5A', border = '#DFD9C9', dot = '#B5AE9A';
       let detail = s.wallet ? 'No Pass yet. ' + issuers[id] : 'Connect a wallet to see your Pass. ' + issuers[id];
       if (p && p.revoked) { badge = 'Revoked'; bg = '#F7E3DC'; col = '#9A3F22'; border = '#E8B9A9'; dot = '#C24E2C'; detail = 'Revoked by the compliance admin. ' + issuers[id]; }
-      else if (p && p.authorized) { badge = 'Active'; bg = '#EEF3EF'; col = '#2C6B44'; border = '#CBE0D1'; dot = '#3E8E5A'; detail = 'Expires ' + this._fmtDate(p.expiresAt) + '. ' + issuers[id]; }
+      else if (p && p.authorized) { badge = 'Active'; bg = '#EEF3EF'; col = '#2C6B44'; border = '#CBE0D1'; dot = '#3E8E5A'; detail = 'Expires ' + this._fmtDate(p.expiresAt) + ' (' + timeLeft(p.expiresAt) + '). ' + (daysLeft(p.expiresAt) < 30 ? 'Renew soon with a proof from a newer document. ' : '') + issuers[id]; }
       else if (p && p.expired) { badge = 'Expired'; bg = '#F6EBD3'; col = '#8A6416'; border = '#E6D3A4'; dot = '#C9962B'; detail = 'Expired ' + this._fmtDate(p.expiresAt) + '. Submit a fresh proof. ' + issuers[id]; }
-      return { id, name: names[id], badge, badgeBg: bg, badgeCol: col, badgeBorder: border, dot, detail };
+      const soon = !!(p && p.authorized && daysLeft(p.expiresAt) < 30);
+      const expired = !!(p && p.expired);
+      const revoked = !!(p && p.revoked);
+      const active = !!(p && p.authorized);
+      const showCta = !revoked && (!active || soon);
+      const ctaText = !s.wallet ? 'Connect a wallet to start' : (expired || soon ? 'Renew this Pass' : 'Get this Pass');
+      return { id, name: names[id], badge, badgeBg: bg, badgeCol: col, badgeBorder: border, dot, detail, showCta, ctaText, getIt: id === 1 ? this.getPass1 : this.getPass2 };
     });
 
     const act = (id) => !!(s.passes[id] && s.passes[id].authorized);
@@ -609,6 +731,32 @@ class Component extends DCLogic {
     const trustText = !trust.open ? 'not opened' : (trust.authorized ? 'authorized' : 'open, frozen');
     const trustCol = trust.authorized ? '#2C6B44' : (trust.open ? '#8A6416' : '#6E6A5A');
 
+    const need = {
+      1: 'Needs Pass #1 (Accredited Investor): a signed attestation that your net worth is over $1,000,000, excluding your home. You prove it once and keep the document.',
+      2: 'Needs Pass #2 (Licensed Pharmacist): a signed statement that you are a registered pharmacist in good standing. Pass #1 does not open this market.',
+    };
+    const mv = (key, id, firstOrOnly) => {
+      const p = s.passes[id];
+      const unlocked = !!(p && p.authorized);
+      const revoked = !!(p && p.revoked);
+      const expired = !!(p && p.expired);
+      let text = need[id];
+      if (key === 'm2' && !p) text = 'Needs Pass #1, the same Pass that opens the Treasury Vault. You do not prove again.';
+      if (revoked) text = 'Your Pass #' + id + ' was revoked by the compliance admin, so this market is closed.';
+      else if (expired) text = 'Your Pass #' + id + ' expired on ' + this._fmtDate(p.expiresAt) + '. Submit a proof from a newer document to reopen this market.';
+      const cta = id === 1 ? this.getPass1 : this.getPass2;
+      return {
+        [key + 'LockText']: text,
+        [key + 'ShowCta']: !revoked,
+        [key + 'CtaText']: !s.wallet ? 'Connect a wallet to start' : (expired ? 'Renew Pass #' + id : 'Get Pass #' + id),
+        [key + 'Cta']: cta,
+        [key + 'Unlocked']: unlocked,
+        [key + 'UnlockedText']: unlocked ? 'Unlocked by Pass #' + id + ' \u00b7 expires ' + this._fmtDate(p.expiresAt) : '',
+        [key + 'Dim']: unlocked ? '1' : '0.45',
+        [key + 'Border']: unlocked ? '#CBE0D1' : '#DFD9C9',
+        [key + 'Anim']: (s.flashPolicy === id) ? 'ppunlock 1.4s cubic-bezier(0.22,1,0.36,1) 2' : 'none',
+      };
+    };
     const apy = s.v2 && s.v2.apyPct ? '\u00b7 ' + s.v2.apyPct.toFixed(1) + '% APY' : '';
     const lo = s.lastOrder;
 
@@ -639,6 +787,14 @@ class Component extends DCLogic {
       m2DepositDisabled: s.actionBusy || !act(1), apyText: apy,
       m3Badge: b3.t, m3BadgeBg: b3.bg, m3BadgeCol: b3.c, m3Locked: !act(2), m3Disabled: s.actionBusy || !act(2),
       skuRows, hasOrder: !!lo, orderId: lo ? lo.order_id : '', orderText: lo ? (lo.quantity + ' x ' + lo.label + ' for ' + fmt(lo.total, 0) + ' USDC') : '',
+      ...mv('m1', 1), ...mv('m2', 1), ...mv('m3', 2),
+      // proof handoff + step 3 extras
+      proveCmd: this._proveCmd(), copyLabel: s.copied ? 'Copied' : 'Copy', copyCmd: this.copyCmd,
+      walletHint: s.wallet ? 'The command already has your wallet address in it.' : 'Connect your wallet first and the command will include your address.',
+      showOnchain: !!proof && s.status !== 'verified',
+      unlockedNow: s.status === 'verified',
+      unlockText: s.status === 'verified' && s.lastProof ? (s.lastProof.policyId === 2 ? 'Pass #2 is active. Market 3 is unlocked.' : 'Pass #1 is active. Markets 1 and 2 are unlocked.') : '',
+      goMarkets: this.goMarkets,
       // admin
       adminOpen: s.adminOpen, adminToggleText: s.adminOpen ? '\u2212 Hide compliance controls' : '+ Issuer / compliance controls',
       adminHint: s.mock ? '(Demo mode: you are the admin.)' : '(On Testnet this only works from the admin wallet.)',
@@ -722,7 +878,7 @@ class Component extends DCLogic {
     if (this.afterVal) {
       this.afterVal.innerHTML = verified
         ? '<span style="width:8px;height:8px;border-radius:50%;background:#4FB776;"></span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:12.5px;color:#7FD09B;">pass_active</span>'
-        : '<span style="width:8px;height:8px;border-radius:50%;background:#3A362B;"></span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:12.5px;color:#6E6A5A;">pending\u2026</span>';
+        : '<span style="width:8px;height:8px;border-radius:50%;background:#3A362B;"></span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:12.5px;color:#8A8474;">pending\u2026</span>';
     }
 
     if (this.txRow) this.txRow.style.display = verified ? 'flex' : 'none';
@@ -732,7 +888,16 @@ class Component extends DCLogic {
       if (this.txLink) this.txLink.href = s.explorerUrl || ('https://stellar.expert/explorer/testnet/tx/' + s.txHash);
     }
     if (this.errBox) {
-      if (s.status === 'error' && s.errorMsg) { this.errBox.style.display = 'flex'; if (this.errText) this.errText.textContent = s.errorMsg; }
+      if (s.status === 'error' && s.errorMsg) {
+        this.errBox.style.display = 'flex';
+        if (this.errText) {
+          this.errText.textContent = s.errorMsg + (s.errorHint ? ' ' + s.errorHint : '') + ' ';
+          const a = document.createElement('a');
+          a.href = '/docs/using-proofpass/#if-something-fails'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'More help';
+          a.style.color = '#E8A07E';
+          this.errText.appendChild(a);
+        }
+      }
       else { this.errBox.style.display = 'none'; }
     }
   }

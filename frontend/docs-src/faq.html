@@ -1,0 +1,29 @@
+<h2>Does ProofPass see my document?</h2>
+<p>No. The proof is made on your machine. The app, the contract and the markets only receive the proof and its public values.</p>
+
+<h2>Is it private if my wallet address is public?</h2>
+<p>The document is private. The fact that your wallet holds a Pass for a policy is public. Use a wallet that is not linked to your identity if that matters to you.</p>
+
+<h2>Why does proving take about 12 minutes?</h2>
+<p>The prover checks a full RSA signature and certificate chain inside a zero-knowledge machine, then compresses the result into a small proof. A GPU is faster. You only do it once per document.</p>
+
+<h2>Can I use the same document twice?</h2>
+<p>No. Each document has a one-time fingerprint that the gate remembers.</p>
+
+<h2>How long does a Pass last?</h2>
+<p>The validity period counted from the date the document was signed. The deploy script sets 365 days for both policies. An older document gives a shorter Pass.</p>
+
+<h2>What if the issuer loses their licence or I stop qualifying?</h2>
+<p>The admin can revoke a Pass and markets stop accepting it at once. There is no automatic check against the issuer, so someone has to notice and act.</p>
+
+<h2>Is this real money?</h2>
+<p>No. Everything is on Stellar Testnet with test assets.</p>
+
+<h2>Who can approve new issuers or policies?</h2>
+<p>Only the gate's admin. Adding a new type of document also needs a new version of the program. See <a href="/docs/passes/#adding-a-new-pass">Adding a new Pass</a>.</p>
+
+<h2>Can I use ProofPass for something other than investors?</h2>
+<p>Yes, that is what policies are for. Policy 2 (pharmacist) shows a second use. Any signed document with a standard sentence could become a policy.</p>
+
+<h2>Where is the code?</h2>
+<p><a href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">github.com/Olalolo22/ProofPass</a>. The whitepaper is in the repository root.</p>

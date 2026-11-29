@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is ProofPass · ProofPass Docs</title>
+<meta name="description" content="What ProofPass does, who it is for, and what stays private, explained with one worked example.">
+<link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/what-is-proofpass/">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProofPass">
+<meta property="og:title" content="What is ProofPass · ProofPass Docs">
+<meta property="og:description" content="What ProofPass does, who it is for, and what stays private, explained with one worked example.">
+<meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/what-is-proofpass/">
+<meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('pp-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="top-in">
+<button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
+<a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+</div></header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Documentation">
+<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a href="/docs/">Overview</a>
+<h4>Learn</h4>
+<a href="/docs/what-is-proofpass/" aria-current="page">What is ProofPass</a>
+<a href="/docs/concepts/">Concepts</a>
+<a href="/docs/passes/">The two Passes</a>
+<a href="/docs/trust-model/">Trust model</a>
+<h4>Use</h4>
+<a href="/docs/using-proofpass/">Get a Pass</a>
+<h4>Build</h4>
+<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/proof-format/">Proof format</a>
+<a href="/docs/build/generate-a-proof/">Generate a proof</a>
+<h4>Reference</h4>
+<a href="/docs/reference/network/">Network and contracts</a>
+<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/security/">Security and limits</a>
+<a href="/docs/faq/">FAQ</a>
+</nav>
+<main class="main" id="content">
+<p class="crumb">Learn</p><h1>What is ProofPass</h1>
+<div class="prose">
+<p class="lead">ProofPass lets a person prove that a signed document says what a regulated market needs it to say, without sending that document to the market.</p>
+
+<h2 id="the-problem">The problem<a class="a" href="#the-problem" aria-label="Link to this section">#</a></h2>
+<p>Regulated markets need to know who qualifies. Today that usually means sending a passport, a licence or an accountant's letter to every platform. Each platform keeps a copy. Every copy is a leak waiting to happen, and every new platform starts the process again.</p>
+<p>Many on-chain "compliance" tools only move the problem. They ask you to tick a box and wrap the box in cryptography. Nobody trusted vouched for the claim.</p>
+
+<h2 id="the-idea">The idea<a class="a" href="#the-idea" aria-label="Link to this section">#</a></h2>
+<p>ProofPass checks the real document, on your own machine, inside a zero-knowledge program. The program confirms the document was signed by an approved issuer, is still within its date window, and contains the required sentence. It then produces a small proof.</p>
+<p>The Stellar network verifies the proof and records a <strong>Pass</strong>: for your wallet and one policy, an expiry date and a revoked flag. That is all the chain keeps. Markets ask the gate whether your wallet holds a Pass. They never see the document.</p>
+
+<h2 id="a-worked-example">A worked example<a class="a" href="#a-worked-example" aria-label="Link to this section">#</a></h2>
+<p>Ada wants to deposit into a tokenized treasury-bill vault that is open only to accredited investors.</p>
+<ol>
+<li>Her CPA signs a letter through DocuSign. The letter says she has a net worth above $1,000,000, excluding her primary residence.</li>
+<li>Ada runs the ProofPass prover on her laptop with her Stellar wallet address and the letter. This takes about 12 minutes on an 8-core CPU, or less with a GPU.</li>
+<li>She opens the app, connects Freighter and submits the proof.</li>
+<li>The gate verifies the proof and issues Ada a Pass #1. It is valid for 365 days from the date the letter was signed.</li>
+<li>The vault asks the gate whether Ada holds Pass #1 each time she acts. It does, so she can deposit.</li>
+</ol>
+<p>The vault never saw the letter. It does not know who Ada's accountant is.</p>
+
+<h2 id="what-stays-private-and-what-is-public">What stays private and what is public<a class="a" href="#what-stays-private-and-what-is-public" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><div class="tbl"><table>
+<tr><th>Item</th><th>Who can see it</th></tr>
+<tr><td>The document and everything in it</td><td>Only you. It never leaves your machine.</td></tr>
+<tr><td>Your wallet address</td><td>Everyone. It is a normal Stellar transaction.</td></tr>
+<tr><td>Which policy you proved (for example "accredited investor")</td><td>Everyone.</td></tr>
+<tr><td>A fingerprint of the issuer's certificate, a one-time document fingerprint (the nullifier) and the document's signing date</td><td>Visible in the transaction you submit. The contract does not keep the issuer fingerprint or signing date afterwards.</td></tr>
+<tr><td>Pass expiry and revoked flag</td><td>Everyone, through the contract.</td></tr>
+</table></div></div>
+<div class="callout"><p><strong>Be precise about "private".</strong> ProofPass hides the document. It does not hide that your wallet holds a Pass. See the <a href="/docs/trust-model/">trust model</a> for details.</p></div>
+
+<h2 id="why-this-is-different-from-a-checkbox">Why this is different from a checkbox<a class="a" href="#why-this-is-different-from-a-checkbox" aria-label="Link to this section">#</a></h2>
+<p>The proof covers a real signed document, checked back to a trusted certificate authority. The question changes from "do you say you qualify?" to "can you show that a trusted party already vouched for this?", and the cryptography answers it.</p>
+
+<h2 id="next">Next<a class="a" href="#next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/passes/">The two Passes</a>: what each accepts and unlocks.</li>
+<li><a href="/docs/using-proofpass/">Get a Pass</a>: do it yourself on Testnet.</li>
+<li><a href="/docs/trust-model/">Trust model</a>: what you are trusting.</li>
+</ul>
+
+</div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/"><span>Previous</span>Overview</a><a class="next" href="/docs/concepts/"><span>Next</span>Concepts</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/what-is-proofpass.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+</main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#the-problem">The problem</a><a class="h2" href="#the-idea">The idea</a><a class="h2" href="#a-worked-example">A worked example</a><a class="h2" href="#what-stays-private-and-what-is-public">What stays private and what is public</a><a class="h2" href="#why-this-is-different-from-a-checkbox">Why this is different from a checkbox</a><a class="h2" href="#next">Next</a></aside>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>
