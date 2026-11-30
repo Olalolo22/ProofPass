@@ -6,6 +6,7 @@ On-chain apps can settle USDC and tokenized assets in seconds — until a real-w
 
 Most ZK compliance demos only prove that a user clicked a self-reported checkbox. **ProofPass proves something stronger:** that a real, cryptographically signed PDF — issued by a trusted authority and chained back to a recognized certificate root — contains the required statutory credential language, is within its validity window, and is bound to the submitting Stellar wallet. The document never leaves the user's device, and any Soroban contract can check the resulting Pass in a single call.
 
+- 🎬 **Demo Video (2m 49s, Live Stellar Testnet):** [Watch on YouTube](https://youtu.be/hF7x0rEffBM)
 - 🌐 **Live App (Testnet + Demo Mode):** [proof-pass-roan.vercel.app](https://proof-pass-roan.vercel.app) ([`/app`](https://proof-pass-roan.vercel.app/app) interactive multi-pass & 3-market console)
 - 📚 **Documentation Site:** [proof-pass-roan.vercel.app/docs](https://proof-pass-roan.vercel.app/docs/) (API reference, trust model, security limits & developer guides)
 - 📋 **Detailed Status & Architecture:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
@@ -32,9 +33,9 @@ Every market calls `ZkInvestorGate::is_authorized(wallet, policy_id)` **live on 
 
 | Market | Required Pass | What It Demonstrates | Live Testnet Contract |
 |---|---|---|---|
-| **Market 1 — `sTBILL` Treasury Vault** | **Pass #1** (`ACCREDITED_INVESTOR`) | Deposit USDC and receive 1:1 `AUTH_REQUIRED` / `AUTH_REVOCABLE` `sTBILL` shares whose trustline is authorized and revoked automatically by the gate | [`CARQIV...D6S37`](https://stellar.expert/explorer/testnet/contract/CARQIVAXOS4RA2YIBHT6DPVECNZTXMJ7ZVFRUT2SYX2QB4VXVB5D6S37) |
-| **Market 2 — Cross-Border Yield Vault (`sYIELD`, 8.4% illustrative APY)** | **Pass #1** (`ACCREDITED_INVESTOR`) | **Same Pass, Second Protocol:** one verified Pass unlocks a second independent vault; principal `redeem` remains safe even after expiry or revocation | [`CBH2KI...XNJX`](https://stellar.expert/explorer/testnet/contract/CBH2KI7D7SP3YTRGF4LJFOFF7ASZSCXZECVE4PVESBMGSCGUTET6XNJX) |
-| **Market 3 — Regulated Medical Supply B2B Checkout** | **Pass #2** (`LICENSED_PHARMACIST`) | **Strict Policy Isolation:** wholesale cold-chain insulin & antimalarial USDC checkout — stays **locked** even for Pass #1 holders and unlocks only with a valid Pharmacist Pass | [`CCDFM4...NPHN`](https://stellar.expert/explorer/testnet/contract/CCDFM4P5CS56BAVXUFBPD6AC4B7IVMI7MX5SEXMWSZVAK2KOAZERNPHN) |
+| **Market 1 — `sTBILL` Treasury Vault** | **Pass #1** (`ACCREDITED_INVESTOR`) | Deposit USDC and receive 1:1 `AUTH_REQUIRED` / `AUTH_REVOCABLE` `sTBILL` shares whose trustline is authorized and revoked automatically by the gate | [`CAKBYH...R5NB3`](https://stellar.expert/explorer/testnet/contract/CAKBYHAVLR2BHNTVQQZ72JNLWACDYW2NHJCWM7URSZHD6CZTQMTR5NB3) |
+| **Market 2 — Cross-Border Yield Vault (`sYIELD`, 8.4% illustrative APY)** | **Pass #1** (`ACCREDITED_INVESTOR`) | **Same Pass, Second Protocol:** one verified Pass unlocks a second independent vault; principal `redeem` remains safe even after expiry or revocation | [`CA4OXV...JN7J4`](https://stellar.expert/explorer/testnet/contract/CA4OXV2G7XGVVHYY4SM74K77HYUUD7PPFCLGNT6CYCF7JHBKSBVJN7J4) |
+| **Market 3 — Regulated Medical Supply B2B Checkout** | **Pass #2** (`LICENSED_PHARMACIST`) | **Strict Policy Isolation:** wholesale cold-chain insulin & antimalarial USDC checkout — stays **locked** even for Pass #1 holders and unlocks only with a valid Pharmacist Pass | [`CB3CBG...EI7XT`](https://stellar.expert/explorer/testnet/contract/CB3CBGOC2YFTB6JR2ICWUY6NPJW2RDUAC5GPDGMXLRLIBVVHKLZEI7XT) |
 
 ---
 
@@ -42,28 +43,27 @@ Every market calls `ZkInvestorGate::is_authorized(wallet, policy_id)` **live on 
 
 | Component | Stellar Testnet Identifier | Details |
 |---|---|---|
-| **`ZkInvestorGate` v2** | [`CA2EX2NHHNZYLHCRYL5N7LLDMCPJGB2ERJ3XFTGVJNTACLLQ2GBXLSRS`](https://stellar.expert/explorer/testnet/contract/CA2EX2NHHNZYLHCRYL5N7LLDMCPJGB2ERJ3XFTGVJNTACLLQ2GBXLSRS) | Atomic constructor, SP1 v6 BN254 pairing verifier, Policies 1 & 2 active, privacy-minimized storage, sticky revocation, permissionless sync |
+| **`ZkInvestorGate` v2** | [`CA5ZMY3HBFWMI2ZB6LNZ5OOIRPXU3ZUV62ASXVGUZXG2RQKEVVWGFRT4`](https://stellar.expert/explorer/testnet/contract/CA5ZMY3HBFWMI2ZB6LNZ5OOIRPXU3ZUV62ASXVGUZXG2RQKEVVWGFRT4) | Atomic constructor (frozen v2 program hash `0x00ab001b...72a66`), SP1 v6 BN254 pairing verifier, Policies 1 & 2 active, privacy-minimized storage, sticky revocation, permissionless sync |
 | **Testnet USDC SAC** | [`CCZ7OZ4IVSPIYEM4IBE2GF36HWZIZBLJCGLFK3WUUYUQL66EKGWEGUYQ`](https://stellar.expert/explorer/testnet/contract/CCZ7OZ4IVSPIYEM4IBE2GF36HWZIZBLJCGLFK3WUUYUQL66EKGWEGUYQ) | Deposit & B2B settlement asset across all 3 markets |
-| **`sTBILL` SAC (`AUTH_REQUIRED` + `AUTH_REVOCABLE`)** | [`CAABDRDLOY6QFON2D5HE3EN6WEM5TCTHVYGLEXIM7OC7H52DWF6B3MK5`](https://stellar.expert/explorer/testnet/contract/CAABDRDLOY6QFON2D5HE3EN6WEM5TCTHVYGLEXIM7OC7H52DWF6B3MK5) | Administered by `ZkInvestorGate` v2 for automatic trustline authorization & revocation |
-| **v2 Program VKey Update Tx** | [`a27396f86c06c741...6cb091a5a`](https://stellar.expert/explorer/testnet/tx/a27396f86c06c741764721dc80afff5e3dbbea285cc06132490c86d6cb091a5a) | Locks the frozen v2 multi-policy SP1 guest (`0x00ab001b...72a66`) on-chain |
+| **`sTBILL` SAC (`AUTH_REQUIRED` + `AUTH_REVOCABLE`)** | [`CD3PGJJAGUGWNTYXCLCSI6GKOE6B77WXQVFAGUU4GDIVIU2THHNODGLW`](https://stellar.expert/explorer/testnet/contract/CD3PGJJAGUGWNTYXCLCSI6GKOE6B77WXQVFAGUU4GDIVIU2THHNODGLW) | Administered by `ZkInvestorGate` v2 for automatic trustline authorization & revocation |
 
-### Live End-to-End Testnet Verification Trail (Nov 29, 2026 — 10/10 Confirmed)
+### Live End-to-End Testnet Verification Trail (Recorded Live in [Demo Video](https://youtu.be/hF7x0rEffBM) — Nov 30, 2026)
 
 Every step below ran live on Stellar Testnet from `/app` using real offline-generated SP1 v6 Groth16 proofs bound to wallet `GBRX...DXYW`:
 
 | Step | Action Verified On-Chain | Stellar Expert Tx |
 |---|---|---|
-| **1. Pass #2 Verify** | Real SP1 v6 Licensed Pharmacist proof verified on Protocol 26 → expires `25 Nov 2027` | [`574f9b6d...2465fd62`](https://stellar.expert/explorer/testnet/tx/574f9b6d8aebeda7a4742c12228220d11d4e3aa44bd806166cf78db12455fd62) |
-| **2. Market 3 Order #1** | Purchased 1 × Cold-Chain Insulin Pen Pack (`120 USDC`) while Markets 1 & 2 stayed **locked** | [`cff22771...051c65c1`](https://stellar.expert/explorer/testnet/tx/cff22771b76707d1a9ebd057a158e77347bfb21d04c23979546e2791051c65c1) |
-| **3. Pass #1 Verify** | Real DocuSign CPA proof verified on Protocol 26 → expires `26 Jun 2027` + auto-authorized `sTBILL` trustline | [`781f358c...d7b775d99`](https://stellar.expert/explorer/testnet/tx/781f358cab4a8294dbf15b668a69e01cff9c75531b971dba6eb5125d7b775d99) |
-| **4. Market 1 Deposit** | Deposited `500 USDC` into `sTBILL` Treasury Vault → received `500 sTBILL` shares 1:1 | [`ee8474c9...c468c838`](https://stellar.expert/explorer/testnet/tx/ee8474c9b4021bec6960d0089322091ade6c7b284d8fe76773bc74b7c468c838) |
-| **5. Market 2 Deposit** | Deposited `1,000 USDC` into Cross-Border Yield Vault using the **same Pass #1** | [`3af71384...62162dc7`](https://stellar.expert/explorer/testnet/tx/3af71384c2dc00464ebf8bc675867d3e8ce46b24e6d3e6a4e000b68f62162dc7) |
-| **6. Market 2 Yield Claim** | Claimed live on-chain accrued yield from funded reserve | [`ddf13944...47110459`](https://stellar.expert/explorer/testnet/tx/ddf139445953d1687a0c1c3b00b5ec437d8e40e46054c4778783b0fb47110459) |
-| **7. Replay Attack** | Re-submitted `proof_investor.json` → **blocked on-chain** with `#1 NullifierAlreadyUsed` | Rejected pre-submission |
-| **8. Market 1 Redeem** | Redeemed `100 sTBILL` → `100 USDC` while trustline authorized | [`5ec66783...b3abfbf5`](https://stellar.expert/explorer/testnet/tx/5ec66783d2eb8e3fedc41926ec874499c540d9000dd92c5babbd9806b3abfbf5) |
-| **9. Admin Revoke Pass #1** | Revoked Policy 1 → froze `sTBILL` trustline (`is_authorized = false`) & locked Markets 1 & 2 | [`0daba618...2d9b2aa`](https://stellar.expert/explorer/testnet/tx/0daba61892b167ab7807cccbc4013c2bd49f51469dd5cb5c675d9c52a2d9b2aa) |
-| **10. Market 3 Order #2** | Purchased 1 × Artemether-Lumefantrine Case (`85 USDC`) **while Pass #1 revoked** (policy isolation) | [`f1e3ac0f...5917d6e0f`](https://stellar.expert/explorer/testnet/tx/f1e3ac0fc959f2117542d525f828c4ad224c37ec44b62d0791520505917d6e0f) |
-| **11. Market 2 Safe Exit** | Redeemed full `1,000 USDC` principal **while Pass #1 revoked** (funds never trapped) | [`288ac3bb...1a9a31620`](https://stellar.expert/explorer/testnet/tx/288ac3bb8ed788a62893ddb1bcedd15d0d8ba51d756d76e6f2ae9cb1a9a31620) |
+| **1. Pass #2 Verify** | Real SP1 v6 Licensed Pharmacist proof verified on Protocol 26 → expires `25 Nov 2027` | [`f3ad23c6...589c7ebb`](https://stellar.expert/explorer/testnet/tx/f3ad23c65765d72b0ed32649d8ea5013e108bc8efbcf07cc046bc2c2589c7ebb) |
+| **2. Market 3 Order #1** | Purchased Cold-Chain Insulin Pen Pack in Testnet USDC while Markets 1 & 2 stayed **locked** | [`101776e0...25629155`](https://stellar.expert/explorer/testnet/tx/101776e0a00d20de43b6b5687d5ac8e14d604185c0f4826c041c283c25629155) |
+| **3. Open `sTBILL` Trustline** | Opened `AUTH_REQUIRED` / `AUTH_REVOCABLE` `sTBILL` trustline from `/app` | [`107df128...bc31af4f`](https://stellar.expert/explorer/testnet/tx/107df1283d4e692a9a1c914b9e64c9a8f0ef085b89c51b232e25eb77bc31af4f) |
+| **4. Pass #1 Verify** | Real DocuSign CPA proof verified on Protocol 26 → expires `26 Jun 2027` + auto-authorized `sTBILL` trustline | [`7dfd0cdd...3e2d4fcd`](https://stellar.expert/explorer/testnet/tx/7dfd0cdd61a77681ffd6d8115eb4252cd8972f437174e8403d2ec0403e2d4fcd) |
+| **5. Market 1 Deposit** | Deposited Testnet USDC into `sTBILL` Treasury Vault → received `sTBILL` shares 1:1 | [`041086ec...0b6bd8cd`](https://stellar.expert/explorer/testnet/tx/041086ecc024c4e64ef1962cb59c91058a8015d9d12431bc09d9dd150b6bd8cd) |
+| **6. Market 2 Deposit** | Deposited Testnet USDC into Cross-Border Yield Vault using the **same Pass #1** (no second KYC) | [`2830ad0c...763a7795`](https://stellar.expert/explorer/testnet/tx/2830ad0c1e442c8aeed183c11122707e3f153392626e5c3edc74b295763a7795) |
+| **7. Market 2 Yield Claim** | Claimed live on-chain accrued yield from funded reserve | [`ec2b4f35...e2b357b5`](https://stellar.expert/explorer/testnet/tx/ec2b4f35c08ea89f67096c214db20a9151b6870788bc917766f41ef1e2b357b5) |
+| **8. Replay Attack** | Re-submitted `proof_investor.json` → **blocked on-chain** with `#1 NullifierAlreadyUsed` | Rejected pre-submission |
+| **9. Admin Revoke Pass #1** | Revoked Policy 1 → froze `sTBILL` trustline (`is_authorized = false`) & locked Markets 1 & 2 | [`0b3004b3...678e76b4`](https://stellar.expert/explorer/testnet/tx/0b3004b34bcc9fee6053d04066d83e9bdb0010bc933c3219647f0a3e678e76b4) |
+| **10. Market 2 Safe Exit** | Redeemed full principal **while Pass #1 revoked** (funds never trapped) | [`e758ded8...060d14f8`](https://stellar.expert/explorer/testnet/tx/e758ded895711e505c295e993edc3ce728477159dc76913598263e10060d14f8) |
+| **11. Market 3 Order #2** | Placed a second wholesale order **while Pass #1 revoked** (strict policy isolation) | [`52e6d59b...4bd57d1e`](https://stellar.expert/explorer/testnet/tx/52e6d59b9a31926d0517864f1454a537cdca11570caa9ef6854115cf4bd57d1e) |
 
 ---
 
