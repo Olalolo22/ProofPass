@@ -1,10 +1,10 @@
 # ProofPass
 
-**Privacy-preserving, multi-policy compliance passes on Stellar Soroban — turning digitally signed real-world credentials into reusable on-chain access without storing personal documents.**
+**A zero-knowledge compliance layer and developer stack on Stellar Soroban — turning digitally signed real-world credentials into reusable on-chain Passes without storing sensitive documents.**
 
-Stablecoin apps across Nigeria, Ghana, and emerging markets can already move USDC in seconds — until a real-world rule shows up. Sell wholesale medicine only to licensed pharmacists, or offer tokenized T-bills and global yield only to eligible investors, and today you face two bad options: build a slow, leak-prone KYC document honeypot, or stay locked out of regulated markets.
+On-chain apps can settle USDC and tokenized assets in seconds — until a real-world eligibility rule shows up. Smart contracts cannot read signed paperwork, so any regulated vault, payment app, or gated B2B marketplace has to make users re-upload raw PDFs, wait through manual checks, and trust yet another centralized database with sensitive files.
 
-Most ZK compliance demos prove that a user clicked a self-reported checkbox. **ProofPass proves something stronger:** that a real, cryptographically signed PDF — issued by a trusted authority and chained back to a recognized certificate root — contains the required statutory credential language, is within its validity window, and is bound to the submitting Stellar wallet. The document never leaves the user's device.
+Most ZK compliance demos only prove that a user clicked a self-reported checkbox. **ProofPass proves something stronger:** that a real, cryptographically signed PDF — issued by a trusted authority and chained back to a recognized certificate root — contains the required statutory credential language, is within its validity window, and is bound to the submitting Stellar wallet. The document never leaves the user's device, and any Soroban contract can check the resulting Pass in a single call.
 
 - 🌐 **Live App (Testnet + Demo Mode):** [proof-pass-roan.vercel.app](https://proof-pass-roan.vercel.app) ([`/app`](https://proof-pass-roan.vercel.app/app) interactive multi-pass & 3-market console)
 - 📚 **Documentation Site:** [proof-pass-roan.vercel.app/docs](https://proof-pass-roan.vercel.app/docs/) (API reference, trust model, security limits & developer guides)
@@ -14,13 +14,13 @@ Most ZK compliance demos prove that a user clicked a self-reported checkbox. **P
 
 ---
 
-## Who ProofPass Is Built For (Nigeria, Ghana & Cross-Border Markets)
+## Built as a Shared Compliance & Developer Stack
 
-ProofPass is not another wallet or off-ramp — it is the **shared compliance layer** that payment apps, B2B marketplaces, and tokenized asset platforms on Stellar can plug into:
+ProofPass is not another wallet or off-ramp — it is the **reusable compliance layer** that any RWA platform, payment app, or regulated B2B marketplace on Stellar can plug into with one contract call. On Testnet today, the exact same gate powers both cross-border investment vaults and emerging-market licensed B2B commerce:
 
-1. **Regulated B2B Commerce (Nigeria & Ghana):** Wholesale pharmaceutical distributors and licensed pharmacies (e.g., Pharmacy Council of Nigeria and Pharmacy Council of Ghana licensing workflows) settling controlled medical stock in USDC without emailing raw license PDFs to every vendor or exposing themselves to counterfeit-license fraud.
-2. **African RWA & Cross-Border Yield Platforms:** Stablecoin wealth apps bringing tokenized US T-bills, global equities, and yield pools to eligible investors — letting one verified Pass unlock multiple protocols while enforcing native Stellar asset-level authorization and instant revocation.
-3. **Compliance Admins & Issuers:** Regulators, licensed distributors, and fund issuers who need document-date-anchored expiry, one-time replay protection, and instant on-chain revocation across every connected asset — without holding a breachable database of customer PDFs.
+1. **RWA & Cross-Border Yield Platforms:** Tokenized US T-bills, global equities, and yield apps — letting one verified Investor Pass unlock multiple protocols while enforcing native Stellar asset-level authorization and instant revocation, without platforms storing customer net-worth letters.
+2. **Regulated B2B Commerce (Emerging Markets — e.g., Nigeria & Ghana):** Wholesale distributors and licensed businesses (modeled on Pharmacy Council of Nigeria and Pharmacy Council of Ghana licensing workflows) settling controlled stock in USDC using verifiable, revocable on-chain credentials instead of manual PDF email reviews and forgery risk.
+3. **Developers, Issuers & Compliance Admins:** Teams shipping gated Soroban contracts without building custom KYC backends, plus issuers and regulators who need document-date-anchored expiry, one-time replay protection, and instant on-chain revocation across every connected market.
 
 Supporting a new country or licensing body (Pharmacy Council of Nigeria, Pharmacy Council of Ghana, SEC Nigeria, CAC) keeps the **same deployed gate contract** (adding a policy ID and approved issuer certificate hash); if the new authority uses different license wording, that ships as a proof program update via `update_program_vkey`.
 
@@ -83,6 +83,11 @@ For full transparency with judges and reviewers:
 - **Production path:** Each policy allowlists specific licensed issuers' certificates — e.g., a CPA firm, VerifyInvestor, Pharmacy Council of Nigeria, or Pharmacy Council of Ghana — under standard AATL/national PKI roots; the gate contract stays the same, and any new license wording ships as a proof program update (`update_program_vkey`).
 - **Privacy scope (accurate disclosure):** Zero personal PII or PDFs ever leave the user's device, and `Credential` storage/events persist only `expires_at` and `revoked`. Note two current privacy limits: (1) the `verify_and_authorize` transaction arguments (`issuer_hash`, `doc_timestamp`, `nullifier`) remain publicly visible on block explorers; and (2) because `nullifier` is derived as `sha256(rsa_signature)`, anyone who holds the signed PDF — including the issuing CPA firm or pharmacy council — can compute the same nullifier, locate the transaction on-chain, and link that wallet to that person. Checking issuers against a Merkle root inside the guest and blinding issuer-linkable nullifiers are on the post-buildathon roadmap.
 - **Known guest prototype limits:** (1) affirmative sentence matching uses whitespace-normalized substring matching (extra qualifying clauses appended *after* the full sentence are not parsed semantically), and (2) leaf certificate Extended Key Usage (`id-kp-documentSigning`) is not separately enforced in-guest beyond the per-policy `issuer_hash` allowlist.
+
+### Road to Mainnet
+- **Faster, lighter client-side proving:** Moving beyond local CLI proving toward fast browser or background client-side proving so end users can generate a Pass in seconds on consumer devices.
+- **Turnkey developer & B2B stack:** Packaging drop-in SDKs, policy templates, and gated-contract starters so any Stellar app, vault, or B2B marketplace can require a ProofPass with minimal integration effort.
+- **Production issuers & live partner markets:** Onboarding real licensing bodies and verification issuers alongside live mainnet RWA vaults, DeFi pools, and cross-border B2B platforms.
 
 ---
 
