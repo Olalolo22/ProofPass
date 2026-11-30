@@ -23,7 +23,7 @@
 <li><strong>Document, not person.</strong> The checks do not tie a document to a named individual. The first valid proof of a document gets the Pass.</li>
 <li><strong>Sentence matching</strong> uses text matching after whitespace is normalised, so clauses written after the required sentence are not interpreted.</li>
 <li><strong>Extended key usage</strong> (document signing) on the signer's certificate is not checked in the program beyond the approved issuer list.</li>
-<li><strong>Visible link.</strong> A wallet's Pass for a policy is public. See the <a href="/docs/trust-model/">trust model</a>.</li>
+<li><strong>Visible link &amp; issuer linkability.</strong> A wallet's Pass for a policy is public, and because the nullifier hashes the PDF's RSA signature, an issuer holding a copy of the signed document can cross-check that transaction on-chain. Blinding nullifiers is on the post-buildathon roadmap. See the <a href="/docs/trust-model/">trust model</a>.</li>
 <li><strong>Proving time.</strong> A CPU proof takes about 12 to 13 minutes on 8 cores. Plan for it.</li>
 </ul>
 

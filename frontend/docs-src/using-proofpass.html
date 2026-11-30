@@ -4,12 +4,12 @@
 <h2>Before you start</h2>
 <ul>
 <li>A signed document that fits a policy. See <a href="/docs/passes/">The two Passes</a>.</li>
-<li>The <a href="https://www.freighter.app/" target="_blank" rel="noopener">Freighter</a> browser wallet, set to Testnet and funded with test XLM from the Stellar Testnet friendbot.</li>
+<li>The <a href="https://www.freighter.app/" target="_blank" rel="noopener">Varial (formerly Freighter)</a> wallet — desktop extension or mobile WalletConnect v2 — set to Testnet and funded with test XLM from the Stellar Testnet friendbot.</li>
 <li>The prover, built on your machine. See <a href="/docs/build/generate-a-proof/">Generate a proof</a>.</li>
 </ul>
 
 <h2>1. Generate your proof</h2>
-<p>Run the prover with your document, the policy ID and <em>your own Freighter address</em>. The proof is tied to that address, so a proof made for another wallet will be rejected.</p>
+<p>Run the prover with your document, the policy ID and <em>your own Stellar wallet address</em>. The proof is tied to that address, so a proof made for another wallet will be rejected.</p>
 <pre><code>cargo run --release --bin prove --features sp1 -- \
   --pdf attestation.pdf \
   --policy-id 1 \
@@ -18,13 +18,13 @@
 <p>On an 8-core CPU this took about 12 to 13 minutes in our test. A GPU is faster. Your document is read locally and is not uploaded anywhere.</p>
 
 <h2>2. Connect your wallet</h2>
-<p>Open the app and choose <strong>Connect Freighter</strong>.</p>
+<p>Open the app and connect with <strong>Varial (Freighter)</strong> on desktop or <strong>Connect Mobile</strong> (WalletConnect v2 QR / deep link).</p>
 
 <h2>3. Choose a Pass and load the proof</h2>
 <p>Pick Pass #1 or Pass #2, then load your <code>proof.json</code> file. The app shows the public output so you can see exactly what goes on-chain before you sign.</p>
 
 <h2>4. Submit to the network</h2>
-<p>Press submit and approve the transaction in Freighter. The contract checks the proof and records your Pass. The app shows the transaction link on the explorer.</p>
+<p>Press submit and approve the transaction in your wallet. The contract checks the proof and records your Pass. The app shows the transaction link on the explorer.</p>
 
 <h2>5. Use a market</h2>
 <p>With a Pass, the matching markets unlock. For the sTBILL vault you also need a trustline for the asset. The app has buttons to open and authorize it. Pass #1 opens Markets 1 and 2. Pass #2 opens Market 3.</p>

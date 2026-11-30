@@ -5,7 +5,7 @@
 <p>The document is private. The fact that your wallet holds a Pass for a policy is public. Use a wallet that is not linked to your identity if that matters to you.</p>
 
 <h2>Why does proving take about 12 minutes?</h2>
-<p>The prover checks a full RSA signature and certificate chain inside a zero-knowledge machine, then compresses the result into a small proof. A GPU is faster. You only do it once per document.</p>
+<p>The prover checks a full RSA signature and certificate chain inside a zero-knowledge machine, then compresses the result into a small proof. A GPU is faster, and you only do it once per document. Moving to faster, lighter client-side proving in the browser is our top post-buildathon milestone.</p>
 
 <h2>Can I use the same document twice?</h2>
 <p>No. Each document has a one-time fingerprint that the gate remembers.</p>
@@ -24,6 +24,9 @@
 
 <h2>Can I use ProofPass for something other than investors?</h2>
 <p>Yes, that is what policies are for. Policy 2 (pharmacist) shows a second use. Any signed document with a standard sentence could become a policy.</p>
+
+<h2>What is on the roadmap for Mainnet?</h2>
+<p>Four milestones: (1) faster, cheaper client-side proving right in the browser, (2) a drop-in B2B and developer SDK so any Stellar app can gate contracts in minutes, (3) integrations with live Stellar DeFi and RWA venues such as Blend and Soroswap, and (4) onboarding real national signing roots — including Nigeria's National PKI under the 2026 NIMC Act — alongside an external security audit.</p>
 
 <h2>Where is the code?</h2>
 <p><a href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">github.com/Olalolo22/ProofPass</a>. The whitepaper is in the repository root.</p>

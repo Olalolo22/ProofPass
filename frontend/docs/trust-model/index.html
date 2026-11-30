@@ -103,6 +103,7 @@
 <li><strong>One document, one Pass.</strong> The gate remembers each document's fingerprint, so the same document cannot be used twice. The checks do not tie a document to a named person, so whoever proves a document first gets the Pass.</li>
 <li><strong>Sentence matching is simple.</strong> The required sentence is found by text matching after whitespace is normalised. Extra qualifying clauses written after the sentence are not understood.</li>
 <li><strong>Extended key usage</strong> (document signing) on the signer's certificate is not checked separately. The approved issuer list covers it.</li>
+<li><strong>Issuer linkability.</strong> Because the one-time document tag hashes the document's RSA signature, anyone who holds a copy of the signed PDF — including the issuing firm or authority — can compute the same tag and match it to the on-chain transaction. Blinding issuer-linkable tags is planned for a future circuit upgrade.</li>
 <li><strong>Policy 2 is a mock.</strong> It is there to show that policies are isolated.</li>
 <li><strong>Testnet only.</strong> See <a href="/docs/reference/security/">Security and limits</a>.</li>
 </ul>
