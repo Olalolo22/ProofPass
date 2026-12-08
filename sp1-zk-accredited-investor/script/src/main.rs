@@ -200,21 +200,29 @@ async fn run_prover(
         return;
     }
 
-    let t0 = Instant::now();
+    // Baseline timing: setup (proving-key generation, a one-time cost per program
+    // version) is measured separately from proving itself, so we can see how much
+    // of the total wall-clock time is reusable work vs. per-proof work.
+    let t_total = Instant::now();
+    let t_setup = Instant::now();
     let pk = client
         .setup(sp1_sdk::Elf::from(elf))
         .await
         .expect("SP1 setup failed");
+    let setup_elapsed = t_setup.elapsed();
     let vk = pk.verifying_key();
     let program_vkey_hex = vk.bytes32();
     println!("Program VK hash (for Soroban initialize / update_program_vkey): {}", program_vkey_hex);
+    println!("  Setup time:        {:.2?}", setup_elapsed);
 
+    let t_prove = Instant::now();
     let proof: SP1ProofWithPublicValues = client
         .prove(&pk, stdin)
         .groth16()
         .await
         .expect("SP1 Groth16 proof generation failed");
-    let elapsed = t0.elapsed();
+    let prove_elapsed = t_prove.elapsed();
+    let elapsed = t_total.elapsed();
 
     assert_eq!(
         proof.public_values.as_slice(),
@@ -230,7 +238,9 @@ async fn run_prover(
     .unwrap_or_else(|e| panic!("Failed to write {}: {}", cli.out_path, e));
 
     println!("\n=== SOROBAN v2 PROOF GENERATED ===");
-    println!("  Prove time:        {:.2?}", elapsed);
+    println!("  Setup time:        {:.2?}  (one-time per program version)", setup_elapsed);
+    println!("  Prove time:        {:.2?}  (per proof, incl. Groth16 wrap)", prove_elapsed);
+    println!("  Total time:        {:.2?}", elapsed);
     println!("  Output file:       {}", cli.out_path);
     println!("  program_vkey_hash: {}", soroban_proof.program_vkey_hash);
     println!("  pi_a (G1, 64B):    {}...", &soroban_proof.pi_a[..18]);
