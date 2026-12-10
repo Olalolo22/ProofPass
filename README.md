@@ -67,6 +67,12 @@ Every step below ran live on Stellar Testnet from `/app` using real offline-gene
 
 ---
 
+## Stellar Hacks: Full Orbit (Dec 14–29, 2026) — Prior Work
+
+ProofPass existed before Full Orbit. Everything built before the window, and what we are adding during it, is listed in [FULL_ORBIT_PRIOR_WORK.md](FULL_ORBIT_PRIOR_WORK.md).
+
+---
+
 ## Stellar Buildathon 2026 — Prior Work & Build Week Disclosure
 
 For full transparency with judges and reviewers:
