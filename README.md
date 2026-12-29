@@ -1,5 +1,7 @@
 # ProofPass
 
+[![CI](https://github.com/Olalolo22/ProofPass/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Olalolo22/ProofPass/actions/workflows/ci.yml)
+
 ProofPass lets someone prove they meet an eligibility rule without handing over the document that proves it. They prove it once, from a digitally signed PDF, on their own computer. Their wallet then holds a Pass, and any Stellar contract can check that Pass with one call.
 
 **Status:** live on Stellar testnet with test assets only. Not audited. Not ready for real funds: read [Security status](#security-status) first.
@@ -72,7 +74,7 @@ Still being discussed: how to treat a document signed before its issuer was remo
 - **A Pass belongs to a wallet, not a named person.** Whoever proves a document first gets the Pass.
 - **The document is private, but the Pass is public.** The proof's public values (issuer fingerprint, signing time and one-time document tag) are visible in the transaction. Anyone who has the PDF, including the issuer, can link it to the wallet.
 - **Wording checks are literal.** The prover looks for the required sentence. It does not interpret clauses added after it.
-- **Proving is slow:** about 12 to 13 minutes on an 8-core CPU.
+- **Proving is slow and heavy:** about 12 to 13 minutes on an 8-core CPU, with about 40 GB of memory. Most laptops can't do it yet.
 
 More detail: [trust model](https://proof-pass-roan.vercel.app/docs/trust-model/) and [security and limits](https://proof-pass-roan.vercel.app/docs/reference/security/). To report a problem, open an issue marked as security-related and leave out exploit details.
 
@@ -86,6 +88,12 @@ More detail: [trust model](https://proof-pass-roan.vercel.app/docs/trust-model/)
 | Medical checkout | Example wholesaler, pharmacist Pass required | [`CB3CBGOC…LZEI7XT`](https://stellar.expert/explorer/testnet/contract/CB3CBGOC2YFTB6JR2ICWUY6NPJW2RDUAC5GPDGMXLRLIBVVHKLZEI7XT) |
 
 The full sequence has run on testnet: issue, use, revoke, and withdraw while revoked. Every transaction is linked in [docs/TESTNET_EVIDENCE.md](docs/TESTNET_EVIDENCE.md).
+
+## ProofPass on ME Network
+
+[ProofPass-me](https://github.com/Olalolo22/ProofPass-me) is a separate version for ME Network, live on its testnet. It uses the same prover, so the same kind of signed document works on both networks. The difference is who holds the Pass: here it belongs to a wallet, and there it belongs to a verified ME ID.
+
+It has its own contracts and is not part of the Stellar proposal. It checks the same type of proof, so the BN254 point under [Security status](#security-status) applies to it too.
 
 ## Repository layout
 
